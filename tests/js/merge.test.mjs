@@ -56,3 +56,7 @@ test('mergeItems stops when aborted', async () => {
   ctrl.abort();
   await assert.rejects(mergeItems([{ kind: 'pdf', bytes: await makePdf([100]), name: 'a.pdf' }], { signal: ctrl.signal }), (err) => err.code === 'aborted');
 });
+
+test('mergeItems refuses an empty list', async () => {
+  await assert.rejects(mergeItems([]), (err) => err instanceof PdfToolError && err.code === 'noPages');
+});

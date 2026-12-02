@@ -65,3 +65,42 @@ test('organizePages refuses an empty result', async () => {
   const src = await openPdf(await makePdf(widths(2)));
   await assert.rejects(organizePages(src, []), (err) => err.code === 'noPages');
 });
+
+test('organizePages normalises rotations to quarter turns', async () => {
+  const src = await openPdf(await makePdf(widths(1)));
+  const out = await organizePages(src, [
+    { index: 0, rotate: -90 },
+    { index: 0, rotate: 450 },
+    { index: 0, rotate: 44 },
+    { index: 0, rotate: 46 },
+    { index: 0, rotate: 90.0000001 },
+    { index: 0, rotate: NaN },
+    { index: 0 },
+    { index: 0, rotate: null },
+    { index: 0, rotate: 720 },
+  ]);
+  assert.deepEqual(await pageRotations(out), [270, 90, 0, 90, 90, 0, 0, 0, 0]);
+});
+
+test('organizePages normalises a source /Rotate that is not a quarter turn', async () => {
+  const { PDFDocument, PDFName, PDFNumber } = await getPdfLib();
+  const doc = await PDFDocument.load(await makePdf(widths(3)));
+  doc.getPage(0).node.set(PDFName.of('Rotate'), PDFNumber.of(45));
+  doc.getPage(1).node.set(PDFName.of('Rotate'), PDFNumber.of(-90));
+  doc.getPage(2).node.set(PDFName.of('Rotate'), PDFNumber.of(100));
+  const src = await openPdf(await doc.save());
+  const out = await organizePages(src, [
+    { index: 0, rotate: 0 },
+    { index: 0, rotate: 90 },
+    { index: 1, rotate: 0 },
+    { index: 2, rotate: 180 },
+  ]);
+  assert.deepEqual(await pageRotations(out), [90, 180, 270, 270]);
+});
+
+test('organizePages rejects page indices outside the document', async () => {
+  const src = await openPdf(await makePdf(widths(3)));
+  for (const index of [3, -1, 1.5, NaN, undefined, '1']) {
+    await assert.rejects(organizePages(src, [{ index: 0 }, { index }]), (err) => err.code === 'noPages', `index ${index}`);
+  }
+});

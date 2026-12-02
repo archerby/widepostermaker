@@ -29,11 +29,13 @@ function dosDateTime(date) {
 }
 
 /**
+ * The archive as a list of chunks (local header, file data, … central directory, end record),
+ * ready for `new Blob(parts)` without a second full copy. File data arrays are passed through.
  * @param {{ name: string, bytes: Uint8Array }[]} entries  names must be unique
  * @param {Date} [date]
- * @returns {Uint8Array}
+ * @returns {Uint8Array[]}
  */
-export function makeZip(entries, date = new Date()) {
+export function makeZipParts(entries, date = new Date()) {
   if (entries.length > 0xffff) throw new Error('zip: too many entries');
   const seen = new Set();
   const enc = new TextEncoder();
@@ -94,11 +96,21 @@ export function makeZip(entries, date = new Date()) {
   ev.setUint32(12, centralSize, true);
   ev.setUint32(16, offset, true);
 
-  const out = new Uint8Array(offset + centralSize + end.length);
+  return [...parts, ...centrals, end];
+}
+
+/**
+ * @param {{ name: string, bytes: Uint8Array }[]} entries  names must be unique
+ * @param {Date} [date]
+ * @returns {Uint8Array}
+ */
+export function makeZip(entries, date = new Date()) {
+  const chunks = makeZipParts(entries, date);
+  const out = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
   let pos = 0;
-  for (const part of [...parts, ...centrals, end]) {
-    out.set(part, pos);
-    pos += part.length;
+  for (const chunk of chunks) {
+    out.set(chunk, pos);
+    pos += chunk.length;
   }
   return out;
 }

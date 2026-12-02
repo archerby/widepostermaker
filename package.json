@@ -3,6 +3,6 @@
   "type": "module",
   "description": "Not a Node package: marks src/js and tests/js as ES modules for node --test.",
   "scripts": {
-    "test:js": "node --test tests/js/"
+    "test:js": "node --test tests/js/*.test.mjs"
   }
 }

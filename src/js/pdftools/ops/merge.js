@@ -29,6 +29,7 @@ export function imagePlacement(imgW, imgH, { pageSize = 'fit', orientation = 'au
  * @returns {Promise<Uint8Array>}
  */
 export async function mergeItems(items, opts = {}) {
+  if (!items?.length) throw new PdfToolError('noPages');
   const out = await newPdf();
   if (opts.title) out.setTitle(opts.title);
   for (let i = 0; i < items.length; i += 1) {

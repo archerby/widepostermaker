@@ -9,10 +9,11 @@ const TOKEN_RE = /^(\d+)(?:\s*(-)\s*(\d*))?$/;
 
 export function parseRanges(text, pageCount) {
   const tokens = String(text ?? '')
-    .replace(/[–—]/g, '-')
+    .replace(/[‐-―−]/g, '-')
     .split(',')
     .map((t) => t.trim())
     .filter((t) => t.length > 0);
+  if (!Number.isInteger(pageCount) || pageCount < 1) return { ok: false, code: 'outOfRange', token: tokens[0] ?? '' };
   if (tokens.length === 0) return { ok: false, code: 'empty', token: '' };
 
   const ranges = [];

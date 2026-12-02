@@ -35,3 +35,39 @@ test('formatBytes and fill', () => {
   assert.equal(fill('Pages {start}–{end}', { start: 1, end: 3 }), 'Pages 1–3');
   assert.equal(fill('{missing} stays', {}), '{missing} stays');
 });
+
+test('uniqueNames never emits a name twice, even against names already in the list', () => {
+  assert.deepEqual(uniqueNames(['x.pdf', 'x(2).pdf', 'x.pdf']), ['x.pdf', 'x(2).pdf', 'x(3).pdf']);
+  assert.deepEqual(uniqueNames(['a.pdf', 'a.pdf', 'a(2).pdf']), ['a.pdf', 'a(3).pdf', 'a(2).pdf']);
+  assert.deepEqual(uniqueNames(['doc', 'doc', 'doc(2)']), ['doc', 'doc(3)', 'doc(2)']);
+  const many = uniqueNames(['p.pdf', 'p(2).pdf', 'p(3).pdf', 'p.pdf', 'p.pdf', 'p(2).pdf']);
+  assert.equal(new Set(many).size, many.length, many.join(' '));
+});
+
+test('baseName strips only file-type extensions and caps the length', () => {
+  assert.equal(baseName('Report v1.2'), 'Report v1.2');
+  assert.equal(baseName('Report v1.2.pdf'), 'Report v1.2');
+  assert.equal(baseName('scan.JPEG'), 'scan');
+  assert.equal(baseName('photo.heic'), 'photo');
+  assert.equal(baseName('map.tif'), 'map');
+  assert.equal(baseName('notes.final'), 'notes.final');
+  assert.equal(baseName('x'.repeat(300) + '.pdf'), 'x'.repeat(120));
+  assert.equal(baseName('😀'.repeat(130) + '.pdf'), '😀'.repeat(120));
+});
+
+test('formatBytes picks the unit after rounding and survives bad input', () => {
+  assert.equal(formatBytes(1048575, 'en'), '1 MB');
+  assert.equal(formatBytes(1023, 'en'), '1,023 B');
+  assert.equal(formatBytes(1024 * 1024 - 52, 'en'), '1,023.9 KB');
+  assert.equal(formatBytes(2048, ''), '2 KB');
+  assert.equal(formatBytes(2048, undefined), '2 KB');
+  assert.equal(formatBytes(NaN, 'en'), '—');
+  assert.equal(formatBytes(Infinity, 'en'), '—');
+  assert.equal(formatBytes(undefined, 'en'), '—');
+});
+
+test('fill only uses own properties', () => {
+  assert.equal(fill('{constructor} {toString} {n}', { n: 1 }), '{constructor} {toString} 1');
+  assert.equal(fill('{n}', null), '{n}');
+  assert.equal(fill('{n}', { n: 0 }), '0');
+});

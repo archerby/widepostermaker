@@ -29,3 +29,17 @@ test('reports the offending token', () => {
 test('rangesToIndices expands to 0-based indices in order, keeping duplicates', () => {
   assert.deepEqual(rangesToIndices([{ start: 3, end: 4 }, { start: 1, end: 1 }, { start: 3, end: 3 }]), [2, 3, 0, 2]);
 });
+
+test('a page count that is not a positive integer is out of range', () => {
+  assert.deepEqual(parseRanges('1-2, 4', 0), { ok: false, code: 'outOfRange', token: '1-2' });
+  assert.deepEqual(parseRanges('3', NaN), { ok: false, code: 'outOfRange', token: '3' });
+  assert.deepEqual(parseRanges('3', 2.5), { ok: false, code: 'outOfRange', token: '3' });
+  assert.deepEqual(parseRanges('', undefined), { ok: false, code: 'outOfRange', token: '' });
+  assert.deepEqual(parseRanges('1-', -1), { ok: false, code: 'outOfRange', token: '1-' });
+});
+
+test('accepts every Unicode dash and the minus sign', () => {
+  for (const dash of ['‐', '‑', '‒', '–', '—', '―', '−']) {
+    assert.deepEqual(parseRanges(`2${dash}4`, 9).ranges, [{ start: 2, end: 4 }], `U+${dash.codePointAt(0).toString(16)}`);
+  }
+});
