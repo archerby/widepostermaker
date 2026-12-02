@@ -80,7 +80,7 @@
     {
       "heading": "Limits",
       "paragraphs": [
-        "Encrypted or restricted PDFs are refused, including files that open without a password but block editing. Open such a file in a PDF viewer, choose Print → Save as PDF, and compress the saved copy. Very large files — hundreds of megabytes — can exhaust the browser's memory, especially on a phone.",
+        "Encrypted or restricted PDFs are refused, including files that open without a password but block editing. Open such a file in a PDF viewer, choose Print → Save as PDF, and compress the saved copy. Very large files — hundreds of megabytes — can exhaust the browser's memory, especially on a phone. Compressing a digitally signed PDF rewrites the file, so the signature is no longer valid.",
         "If one file still has to fit under a size limit after compression, Split PDF can cut it into parts that each stay below a given number of megabytes."
       ]
     }
@@ -96,7 +96,7 @@
     },
     {
       "q": "Will the text still be searchable?",
-      "a": "Yes on Light, Recommended and Strong: only the pictures change. On Maximum every page becomes an image, so text can no longer be selected or searched, and links and form fields are lost."
+      "a": "Yes on Light, Recommended and Strong: only the pictures change. On Maximum every page becomes an image, so text can no longer be selected or searched, and links, form fields and bookmarks are lost."
     },
     {
       "q": "Why did my PDF not get smaller?",

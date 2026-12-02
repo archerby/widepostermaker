@@ -214,7 +214,7 @@
       "level2": "Zalecana — obrazy 110 dpi, dobrze na ekranie i na papierze",
       "level3": "Mocna — obrazy 72 dpi, najmniejszy plik z zaznaczalnym tekstem",
       "level4": "Maksymalna — każda strona staje się obrazem 100 dpi",
-      "rasterWarning": "Tekst stanie się obrazem: nie da się go zaznaczyć ani przeszukać, a linki i pola formularzy znikną.",
+      "rasterWarning": "Tekst stanie się obrazem: nie da się go zaznaczyć ani przeszukać, a linki, pola formularzy i zakładki znikną.",
       "alreadyOptimized": "Już zoptymalizowany: kompresja nie zmniejszy pliku, więc nie ma czego pobrać.",
       "savedPct": "mniejszy o {pct}%",
       "compressFirst": "Najpierw skompresuj PDF"

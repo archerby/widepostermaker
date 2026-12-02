@@ -80,7 +80,7 @@
     {
       "heading": "Ograniczenia",
       "paragraphs": [
-        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję. Otwórz taki plik w czytniku PDF, wybierz Drukuj → Zapisz jako PDF i skompresuj zapisaną kopię. Bardzo duże pliki — setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie.",
+        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję. Otwórz taki plik w czytniku PDF, wybierz Drukuj → Zapisz jako PDF i skompresuj zapisaną kopię. Bardzo duże pliki — setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie. Kompresja zapisuje plik od nowa, więc podpis cyfrowy w PDF przestaje być ważny.",
         "Jeśli po kompresji jeden plik nadal musi zmieścić się w limicie rozmiaru, „Podziel PDF” potrafi pociąć go na części, z których każda nie przekroczy podanej liczby megabajtów."
       ]
     }
@@ -96,7 +96,7 @@
     },
     {
       "q": "Czy tekst nadal będzie można przeszukiwać?",
-      "a": "Tak na poziomach Lekka, Zalecana i Mocna: zmieniają się tylko obrazy. Na poziomie Maksymalna każda strona staje się obrazem, więc tekstu nie da się już zaznaczać ani przeszukiwać, a linki i pola formularzy znikają."
+      "a": "Tak na poziomach Lekka, Zalecana i Mocna: zmieniają się tylko obrazy. Na poziomie Maksymalna każda strona staje się obrazem, więc tekstu nie da się już zaznaczać ani przeszukiwać, a linki, pola formularzy i zakładki znikają."
     },
     {
       "q": "Dlaczego mój PDF się nie zmniejszył?",

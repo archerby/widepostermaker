@@ -80,7 +80,7 @@
     {
       "heading": "Grenzen",
       "paragraphs": [
-        "Verschlüsselte oder eingeschränkte PDFs werden abgelehnt, auch Dateien, die sich ohne Passwort öffnen lassen, aber das Bearbeiten sperren. Öffnen Sie eine solche Datei in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und komprimieren Sie die gespeicherte Kopie. Sehr große Dateien – mehrere hundert Megabyte – können den Arbeitsspeicher des Browsers erschöpfen, besonders auf dem Smartphone.",
+        "Verschlüsselte oder eingeschränkte PDFs werden abgelehnt, auch Dateien, die sich ohne Passwort öffnen lassen, aber das Bearbeiten sperren. Öffnen Sie eine solche Datei in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und komprimieren Sie die gespeicherte Kopie. Sehr große Dateien – mehrere hundert Megabyte – können den Arbeitsspeicher des Browsers erschöpfen, besonders auf dem Smartphone. Beim Komprimieren wird die Datei neu geschrieben, eine digitale Signatur im PDF ist danach nicht mehr gültig.",
         "Wenn eine Datei nach dem Komprimieren immer noch unter eine Größengrenze passen muss, kann „PDF aufteilen“ sie in Teile zerlegen, die jeweils unter einer vorgegebenen Zahl von Megabyte bleiben."
       ]
     }
@@ -96,7 +96,7 @@
     },
     {
       "q": "Bleibt der Text durchsuchbar?",
-      "a": "Ja, bei „Leicht“, „Empfohlen“ und „Stark“: Nur die Bilder ändern sich. Bei „Maximal“ wird jede Seite zum Bild; Text lässt sich dann weder markieren noch durchsuchen, und Links und Formularfelder gehen verloren."
+      "a": "Ja, bei „Leicht“, „Empfohlen“ und „Stark“: Nur die Bilder ändern sich. Bei „Maximal“ wird jede Seite zum Bild; Text lässt sich dann weder markieren noch durchsuchen, und Links, Formularfelder und Lesezeichen gehen verloren."
     },
     {
       "q": "Warum ist mein PDF nicht kleiner geworden?",

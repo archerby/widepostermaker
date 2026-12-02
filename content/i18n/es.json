@@ -214,7 +214,7 @@
       "level2": "Recomendada — imágenes a 110 ppp, bien en pantalla y en papel",
       "level3": "Fuerte — imágenes a 72 ppp, el archivo más pequeño con texto seleccionable",
       "level4": "Máxima — cada página se convierte en una imagen de 100 ppp",
-      "rasterWarning": "El texto se convierte en imagen: ya no se podrá seleccionar ni buscar, y se pierden los enlaces y los campos de formulario.",
+      "rasterWarning": "El texto se convierte en imagen: ya no se podrá seleccionar ni buscar, y se pierden los enlaces, los campos de formulario y los marcadores.",
       "alreadyOptimized": "Ya está optimizado: comprimirlo no lo haría más pequeño, así que no hay nada que descargar.",
       "savedPct": "{pct} % más pequeño",
       "compressFirst": "Comprime primero el PDF"

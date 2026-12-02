@@ -214,7 +214,7 @@
       "level2": "Recommended — images at 110 dpi, fine on screen and paper",
       "level3": "Strong — images at 72 dpi, smallest file with selectable text",
       "level4": "Maximum — every page becomes a 100 dpi image",
-      "rasterWarning": "Text becomes an image: it can no longer be selected or searched, and links and form fields are lost.",
+      "rasterWarning": "Text becomes an image: it can no longer be selected or searched, and links, form fields and bookmarks are lost.",
       "alreadyOptimized": "Already optimized: compressing it would not make it smaller, so there is nothing to download.",
       "savedPct": "{pct}% smaller",
       "compressFirst": "Compress the PDF first"

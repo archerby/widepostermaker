@@ -80,7 +80,7 @@
     {
       "heading": "Límites",
       "paragraphs": [
-        "Los PDF cifrados o con restricciones se rechazan, incluidos los que se abren sin contraseña pero impiden editar. Abre el archivo en un lector de PDF, elige Imprimir → Guardar como PDF y comprime la copia guardada. Los archivos muy grandes —cientos de megabytes— pueden agotar la memoria del navegador, sobre todo en un móvil.",
+        "Los PDF cifrados o con restricciones se rechazan, incluidos los que se abren sin contraseña pero impiden editar. Abre el archivo en un lector de PDF, elige Imprimir → Guardar como PDF y comprime la copia guardada. Los archivos muy grandes —cientos de megabytes— pueden agotar la memoria del navegador, sobre todo en un móvil. Al comprimir se reescribe el archivo, así que la firma digital de un PDF firmado deja de ser válida.",
         "Si tras comprimir un archivo sigue sin caber en el límite, «Dividir PDF» puede cortarlo en partes que no superen cierto número de megabytes."
       ]
     }
@@ -96,7 +96,7 @@
     },
     {
       "q": "¿Seguirá siendo posible buscar en el texto?",
-      "a": "Sí, con «Ligera», «Recomendada» y «Fuerte»: solo cambian las imágenes. Con «Máxima» cada página pasa a ser una imagen, así que el texto ya no se puede seleccionar ni buscar, y se pierden los enlaces y los campos de formulario."
+      "a": "Sí, con «Ligera», «Recomendada» y «Fuerte»: solo cambian las imágenes. Con «Máxima» cada página pasa a ser una imagen, así que el texto ya no se puede seleccionar ni buscar, y se pierden los enlaces, los campos de formulario y los marcadores."
     },
     {
       "q": "¿Por qué no se ha reducido mi PDF?",
