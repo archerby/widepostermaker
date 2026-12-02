@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-02-pdf-tools-design.md`. Stage 2 (compress) gets its own plan after this stage is merged.
 
+> **Execution note (2026-12-02):** Tasks 1–8 are implemented and were hardened after review (internal-link annotations dropped before `copyPages`, truncated PDFs rejected, split-by-size keeps one probe per part, `makeZipParts`, input validation, clearer `errEncrypted`/`oversize` strings). For Tasks 2–8 **the repository is authoritative** — do not re-transcribe those code blocks. Later tasks use the hardened APIs (see Task 14 shell: ZIP built from `makeZipParts`).
+
 **Deviations from the spec (decided while planning, keep them):**
 - The hub uses a new `hub` template, not `guide`: `templates/guide.html` hard-codes the poster-assembly SVG diagrams.
 - `core/download.js` is split into `core/names.js` (file names) + download links rendered by `ui/shell.js`; `core/thumbs.js` lives in `ui/thumbs.js` (it needs the DOM).
@@ -2083,7 +2085,7 @@ export function inputField(id, label, { type = 'text', value = '', placeholder =
  * run/cancel, progress, status line, result list with download links and a ZIP button.
  */
 import { fill, formatBytes } from '../core/format.js';
-import { makeZip } from '../core/zip.js';
+import { makeZipParts } from '../core/zip.js';
 import { el, button } from './dom.js';
 
 export const LARGE_BYTES = 300 * 1024 * 1024;
@@ -2148,8 +2150,9 @@ export function createShell(root, strings) {
     setStatus(t('working', { done, total }));
   }
 
-  function urlFor(bytes, type) {
-    const url = URL.createObjectURL(new Blob([bytes], { type }));
+  function urlFor(bytesOrParts, type) {
+    const parts = Array.isArray(bytesOrParts) ? bytesOrParts : [bytesOrParts];
+    const url = URL.createObjectURL(new Blob(parts, { type }));
     urls.push(url);
     return url;
   }
@@ -2184,9 +2187,9 @@ export function createShell(root, strings) {
     if (outputs.length > 1) {
       actions.append(
         button(t('downloadZip'), 'btn btn-secondary', () => {
-          const zip = makeZip(outputs.map((o) => ({ name: o.name, bytes: o.bytes })));
+          const parts = makeZipParts(outputs.map((o) => ({ name: o.name, bytes: o.bytes })));
           const a = document.createElement('a');
-          a.href = urlFor(zip, 'application/zip');
+          a.href = urlFor(parts, 'application/zip');
           a.download = zipName || 'pdf-files.zip';
           a.click();
         }, { action: 'zip' }),

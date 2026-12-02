@@ -50,8 +50,8 @@
     {
       "heading": "Limits",
       "paragraphs": [
-        "Password-protected PDFs cannot be merged; the tool names the protected file. Remove the password in the program that set it, then try again.",
-        "Bookmarks and fillable form fields of the source PDFs are not carried over to the merged file. Very large inputs — hundreds of megabytes in total — can make the browser run out of memory, especially on a phone. Nothing else is limited."
+        "Encrypted or restricted PDFs are refused, including files that open without a password but block editing; the tool names the file. Open it in a PDF viewer, choose Print → Save as PDF, and add the saved copy instead.",
+        "Bookmarks, fillable form fields and links that jump to another page are not carried over to the merged file; links to websites keep working. Very large inputs — hundreds of megabytes in total — can make the browser run out of memory, especially on a phone. Nothing else is limited."
       ]
     }
   ],

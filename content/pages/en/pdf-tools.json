@@ -55,8 +55,8 @@
       "a": "Yes. Open the tool page while you are online; after it has loaded you can disconnect and keep working in that tab."
     },
     {
-      "q": "Can I open password-protected PDFs?",
-      "a": "No. Encrypted PDFs are refused, and the tools do not remove passwords. Remove the password first."
+      "q": "Can I use password-protected or restricted PDFs?",
+      "a": "No. Encrypted PDFs are refused, including files that open without a password but block editing, and the tools do not remove passwords. Open such a file in a PDF viewer, choose Print → Save as PDF, and use the saved copy."
     }
   ]
 }

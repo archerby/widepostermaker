@@ -43,7 +43,7 @@
       "heading": "Limits",
       "paragraphs": [
         "Because photos are not recompressed, the PDF is about as large as the images together: twenty 5 MB photos make a PDF of roughly 100 MB. Very large batches — hundreds of megabytes — can exhaust the browser's memory, especially on a phone; make several smaller PDFs instead.",
-        "Password-protected PDFs in the list are refused; remove the password first."
+        "Encrypted or restricted PDFs in the list are refused; open such a file in a PDF viewer, use Print → Save as PDF and add the saved copy."
       ]
     }
   ],

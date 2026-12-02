@@ -42,7 +42,8 @@
     {
       "heading": "Limits",
       "paragraphs": [
-        "Password-protected PDFs are refused; remove the password first. Very large files — hundreds of megabytes — can exhaust the browser's memory, especially on a phone. Thumbnails are drawn as you scroll, so long documents can take a moment to fill in."
+        "Encrypted or restricted PDFs are refused, including files that open without a password but block editing. Open the file in a PDF viewer, choose Print → Save as PDF, and use the saved copy. Very large files — hundreds of megabytes — can exhaust the browser's memory, especially on a phone. Thumbnails are drawn as you scroll, so long documents can take a moment to fill in.",
+        "Links that jump to another page inside the PDF are removed from the result, because they would point to pages that are no longer there; links to websites keep working."
       ]
     }
   ],
