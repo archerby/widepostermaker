@@ -237,7 +237,8 @@ def render_trust_cards(trust: list[dict]) -> str:
     return "\n".join(cards)
 
 
-def build_json_ld(page: dict, i18n: dict) -> str:
+def build_json_ld(page: dict, i18n: dict, hub: dict | None = None) -> str:
+    """JSON-LD blocks for a page; `hub` (the PDF tools hub page) adds the middle breadcrumb on PDF tool pages."""
     domain = i18n["domain"].rstrip("/")
     canonical = f"{domain}{page['route']}"
     lang = i18n["lang"]
@@ -315,23 +316,17 @@ def build_json_ld(page: dict, i18n: dict) -> str:
 
     home_route = i18n["homeHref"]
     if page["route"] != home_route:
+        trail = [(i18n["siteName"], f"{domain}{home_route}")]
+        if page["template"] == "pdftool" and hub is not None:
+            trail.append((hub["breadcrumbTitle"], f"{domain}{hub['route']}"))
+        trail.append((page["breadcrumbTitle"], canonical))
         schemas.append(
             {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": i18n["siteName"],
-                        "item": f"{domain}{home_route}",
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": page["breadcrumbTitle"],
-                        "item": canonical,
-                    },
+                    {"@type": "ListItem", "position": i, "name": name, "item": item}
+                    for i, (name, item) in enumerate(trail, start=1)
                 ],
             }
         )
@@ -697,7 +692,7 @@ def main() -> None:
                 "HREFLANG_LINKS": render_hreflang_links(domain, page["slug"]),
                 "SITE_NAME": esc(i18n["siteName"]),
                 "DOMAIN": esc(domain),
-                "JSON_LD_BLOCKS": build_json_ld(page, i18n),
+                "JSON_LD_BLOCKS": build_json_ld(page, i18n, pages_by_loc[loc].get(HUB_SLUG)),
                 "PRESET_PAPER": esc(presets["paper"]),
                 "PRESET_UNITS": esc(presets["units"]),
                 "PRESET_MODE": esc(presets["mode"]),
