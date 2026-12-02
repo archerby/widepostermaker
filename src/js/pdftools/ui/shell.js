@@ -180,12 +180,22 @@ export function createShell(root, strings) {
     });
   }
   els.dropzone.addEventListener('dragleave', () => els.dropzone.classList.remove('is-dragover'));
-  // Files dropped anywhere on the page are taken (and never open as a new tab).
-  window.addEventListener('dragover', (e) => e.preventDefault());
+  // Files dropped anywhere on the page are taken (and never open as a new tab). Other drags keep their
+  // default, so text can still be dropped into a field; list reordering (text/x-pt-*) stays droppable.
+  const dragTypes = (e) => [...(e.dataTransfer?.types || [])];
+  const carriesFiles = (e) => dragTypes(e).includes('Files');
+  const isReorder = (e) => dragTypes(e).some((type) => type.startsWith('text/x-pt-'));
+  window.addEventListener('dragover', (e) => {
+    if (carriesFiles(e) || isReorder(e)) e.preventDefault();
+  });
   window.addEventListener('drop', (e) => {
-    e.preventDefault();
     els.dropzone.classList.remove('is-dragover');
-    if (e.dataTransfer?.files?.length) accept(e.dataTransfer.files);
+    if (!carriesFiles(e)) {
+      if (isReorder(e)) e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    accept(e.dataTransfer.files);
   });
 
   // Start over and "Add more files" are unavailable while a run is in progress.

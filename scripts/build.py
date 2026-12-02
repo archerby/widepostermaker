@@ -790,7 +790,7 @@ def main() -> None:
     llms_lines = [
         "# WidePosterMaker",
         "",
-        "> Free, open-source, 100% client-side web utility to split images (PNG, JPEG, WebP, SVG, GIF) and vector PDFs into printable multi-page A4, US Letter, A3, and Legal PDFs with crop marks, alignment crosshairs, glue overlap tabs, and a calibration assembly map.",
+        "> Free, open-source, 100% client-side web utility to split images (PNG, JPEG, WebP, SVG, GIF) and vector PDFs into printable multi-page A4, US Letter, A3, and Legal PDFs with crop marks, alignment crosshairs, glue overlap tabs, and a calibration assembly map. It also has in-browser PDF tools to merge PDFs, convert JPG and other images to PDF, split a PDF, and delete, rotate or reorder pages; files never leave the device.",
         "",
         "## Languages",
     ]
