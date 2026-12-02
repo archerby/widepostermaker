@@ -453,7 +453,7 @@ async function main() {
     for (const [path, names] of [['/compress-pdf/', ['many.pdf', 'photos.pdf']], ['/merge-pdf/', ['many.pdf', 'photos.pdf']]]) {
       const p = path === '/compress-pdf/' ? page : await openPage(path);
       const run = await startRun(p, names, path === '/compress-pdf/' ? 2 : 0);
-      for (const b of [...p.doc.querySelectorAll('.pt-file [data-action="remove"]')]) b.click();
+      for (let b; (b = p.doc.querySelector('.pt-file [data-action="remove"]'));) b.click(); // the list re-renders per click
       const r = { rowsLeft: p.doc.querySelectorAll('.pt-file').length, cancelDisabled: run.disabled, label: run.textContent };
       await idle(p);
       r.runDisabledAfter = runButton(p).disabled;
@@ -492,3 +492,13 @@ def test_raster_warning_describes_level_4(fx: pathlib.Path) -> None:
     rep = _ui(fx, "aria")
     assert rep["warningId"] == "pt-raster-warning"
     assert rep["describedBy"] == "pt-raster-warning"
+
+
+def test_removing_files_during_a_run_keeps_cancel(fx: pathlib.Path) -> None:
+    """Compress and merge: the list's "nothing to run" must not disable the Run button while it is Cancel."""
+    rep = _ui(fx, "remove")
+    for path in ("/compress-pdf/", "/merge-pdf/"):
+        r = rep[f"remove {path}"]
+        assert r["rowsLeft"] == 0, (path, r)
+        assert r["cancelDisabled"] is False, (path, r)
+        assert r["runDisabledAfter"] is True, (path, r)  # the list is empty now

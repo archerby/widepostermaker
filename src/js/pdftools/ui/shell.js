@@ -33,6 +33,7 @@ export function createShell(root, strings) {
   let filesCb = async () => {};
   let resetCb = async () => {};
   let runHandler = null;
+  let runWanted = false; // what the tool last asked for; Run (Cancel while running) shows it when idle
   let controller = null;
   let runStartedAt = 0;
   let queuedBytes = () => 0;
@@ -245,6 +246,7 @@ export function createShell(root, strings) {
     } finally {
       controller = null;
       els.run.textContent = runLabel;
+      els.run.disabled = !runWanted; // the list may have changed during the run
       setBusy(false);
       els.progress.hidden = true;
     }
@@ -257,6 +259,7 @@ export function createShell(root, strings) {
     setStatus('');
     els.files.replaceChildren();
     els.options.replaceChildren();
+    runWanted = false;
     els.run.disabled = true;
     els.workspace.hidden = true;
     els.dropzone.hidden = false;
@@ -276,7 +279,11 @@ export function createShell(root, strings) {
     /** Bytes already queued by the tool, added to each new batch for the large-file warning. */
     setQueuedBytes(fn) { queuedBytes = fn; },
     setRunHandler(fn) { runHandler = fn; },
-    setRunEnabled(on) { els.run.disabled = !on; },
+    /** Enable Run for the current list. Ignored for the button while a run is going: it is Cancel then. */
+    setRunEnabled(on) {
+      runWanted = Boolean(on);
+      if (!controller) els.run.disabled = !runWanted;
+    },
     isRunning() { return Boolean(controller); },
     openPicker() { els.input.click(); },
   };
