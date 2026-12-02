@@ -126,6 +126,37 @@ test('compressPdf refuses unknown levels and passes on pdf-io errors', async () 
   await assert.rejects(compressPdf(bytes.subarray(0, bytes.length - 40), { level: 2, codec: fakeCodec() }), (err) => err.code === 'corrupt');
 });
 
+test('images that are deleted anyway (removed page, thumbnail) never reach the codec nor the counts', async () => {
+  const { PDFDocument, PDFName } = await getPdfLib();
+  const spec = { w: 3000, h: 2250, data: BIG_JPEG, filter: 'DCTDecode', cs: 'DeviceRGB' };
+  const { bytes, nums } = await makeImagePdf([spec, spec]);
+  const doc = await PDFDocument.load(bytes);
+  doc.removePage(1); // its image stays in the file as an orphan, like an old revision's
+  const thumb = doc.context.register(doc.context.stream(BIG_JPEG, { Type: 'XObject', Subtype: 'Image', Width: 3000, Height: 2250, ColorSpace: 'DeviceRGB', BitsPerComponent: 8, Filter: 'DCTDecode' }));
+  doc.getPage(0).node.set(PDFName.of('Thumb'), thumb);
+  const codec = fakeCodec();
+  const seen = [];
+  const result = await compressPdf(await doc.save(), { level: 2, codec, onProgress: (d, t) => seen.push(`${d}/${t}`) });
+  assert.equal(codec.calls.length, 1);
+  assert.deepEqual([result.images, result.replaced], [1, 1]);
+  assert.deepEqual(seen, ['1/1']);
+  assert.equal((await imageInfo(result.bytes, nums[0])).contents.length, 100);
+  assert.equal(await imageInfo(result.bytes, nums[1]), null);
+  assert.equal(await imageInfo(result.bytes, thumb.objectNumber), null);
+});
+
+test('objects only a replaced image used (its ICC profile) are not left behind', async () => {
+  const { PDFDocument, PDFName, PDFRef } = await getPdfLib();
+  const { bytes, nums } = await makeImagePdf([{ w: 3000, h: 2250, data: BIG_JPEG, filter: 'DCTDecode', cs: 'ICC3' }]);
+  const src = await PDFDocument.load(bytes);
+  const cs = src.context.lookup(src.context.lookup(PDFRef.of(nums[0], 0)).dict.get(PDFName.of('ColorSpace')));
+  const profile = cs.get(1);
+  assert.ok(profile instanceof PDFRef);
+  const result = await compressPdf(bytes, { level: 2, codec: fakeCodec() });
+  assert.equal(result.replaced, 1);
+  assert.equal(await imageInfo(result.bytes, profile.objectNumber), null);
+});
+
 test('a page without any MediaBox does not fail the run', async () => {
   const { PDFDocument, PDFName } = await getPdfLib();
   const { bytes } = await makeImagePdf([{ w: 3000, h: 2250, data: BIG_JPEG, filter: 'DCTDecode', cs: 'DeviceRGB' }]);
