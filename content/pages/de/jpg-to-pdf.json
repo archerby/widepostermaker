@@ -19,7 +19,7 @@
       "list": [
         "Legen Sie die Bilder auf der Seite ab oder klicken Sie auf „Dateien auswählen“. JPG-, PNG-, WebP- und PDF-Dateien lassen sich in einer Liste mischen.",
         "Bringen Sie die Bilder per Ziehen oder mit den Schaltflächen ↑ und ↓ in die richtige Reihenfolge. Mit × („Entfernen“) nehmen Sie ein Bild heraus.",
-        "Wählen Sie „Seitengröße für Bilder“, „Ausrichtung“ und „Rand“.",
+        "Legen Sie „Seitengröße für Bilder“, „Ausrichtung“ und „Rand“ fest.",
         "Klicken Sie auf „PDF erstellen“.",
         "Klicken Sie auf „Herunterladen“, um das PDF zu speichern. Jedes Bild wird zu einer Seite."
       ]
@@ -28,8 +28,8 @@
       "heading": "Seitengröße, Ausrichtung und Rand",
       "paragraphs": [
         "„Wie das Bild“ macht jede Seite exakt so groß wie ihr Bild bei 96 dpi: Ein Pixel wird zu 0,75 Punkt. „A4“ (210 × 297 mm) und „US Letter“ (8,5 × 11 Zoll) ergeben Seiten, die sich normal drucken lassen; das Bild wird so skaliert, dass es in die Seite passt, und zentriert – nie verzerrt oder beschnitten.",
-        "„Ausrichtung“ bestimmt, wie A4- und US-Letter-Seiten stehen. „Wie das Bild“ nimmt Querformat für breite Bilder und Hochformat für hohe oder quadratische; „Hochformat“ und „Querformat“ erzwingen für alle Seiten eine Richtung. „Rand“ lässt rundum einen leeren Rand von 10 mm; „Kein Rand“ lässt das Bild bis an die Seitenkante reichen. Bei „Wie das Bild“ wird der Rand um das Bild herum hinzugefügt.",
-        "Rechenbeispiel: ein Foto mit 4000 × 3000 px. Auf A4 mit „Wie das Bild“ wird die Seite zu A4 quer (297 × 210 mm), und das Foto wird eingepasst: Ohne Rand füllt es die volle Höhe von 210 mm, ist 280 mm breit und sitzt zentriert zwischen zwei leeren Streifen von je 8,5 mm. Mit der Seitengröße „Wie das Bild“ ist die Seite 4000 × 3000 px bei 96 dpi = 3000 × 2250 pt ≈ 1058 × 794 mm – größer als ein A1-Bogen. Am Bildschirm ist das in Ordnung; für einen Drucker zu Hause wählen Sie A4 oder US Letter."
+        "„Ausrichtung“ bestimmt, wie A4- und US-Letter-Seiten stehen. „Wie das Bild“ wählt Querformat für breite Bilder und Hochformat für hohe oder quadratische; „Hochformat“ und „Querformat“ erzwingen für alle Seiten eine Richtung. Mit „Rand“ auf „10 mm“ bleibt rundum ein leerer Streifen von 10 mm frei; „Kein Rand“ lässt das Bild bis an die Seitenkante reichen. Bei der Seitengröße „Wie das Bild“ kommt der Rand um das Bild herum hinzu.",
+        "Rechenbeispiel: ein Foto mit 4000 × 3000 px. Auf A4 mit der Ausrichtung „Wie das Bild“ wird die Seite zu A4 quer (297 × 210 mm), und das Foto wird eingepasst: Ohne Rand füllt es die volle Höhe von 210 mm, ist 280 mm breit und sitzt zentriert zwischen zwei leeren Streifen von je 8,5 mm. Mit der Seitengröße „Wie das Bild“ ist die Seite 4000 × 3000 px bei 96 dpi = 3000 × 2250 pt ≈ 1058 × 794 mm – größer als ein A1-Bogen. Am Bildschirm ist das in Ordnung; für einen Drucker zu Hause wählen Sie A4 oder US Letter."
       ]
     },
     {

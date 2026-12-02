@@ -11,16 +11,16 @@
   "title": "PDF zusammenfügen offline – kostenlos, ohne Upload",
   "description": "PDF zusammenfügen und Bilder einbinden, direkt im Browser und ohne Upload. Reihenfolge per Ziehen ändern, JPG und PNG mischen. Kostenlos.",
   "h1": "PDF zusammenfügen, ohne die Dateien hochzuladen",
-  "lead": "PDF zusammenfügen offline: Verbinden Sie mehrere PDF-Dateien – und bei Bedarf Bilder – direkt im Browser zu einem einzigen PDF. Dateien ablegen, Reihenfolge festlegen und auf „PDF zusammenfügen“ klicken. Es wird nichts hochgeladen, Sie brauchen keine Anmeldung, das Ergebnis hat kein Wasserzeichen, und nach dem Laden der Seite funktioniert alles auch ohne Internet.",
+  "lead": "Hier können Sie PDF zusammenfügen, ohne etwas hochzuladen: Mehrere PDF-Dateien – und bei Bedarf Bilder – werden direkt im Browser zu einem einzigen PDF verbunden. Dateien ablegen, Reihenfolge festlegen und auf „PDF zusammenfügen“ klicken. Es wird nichts hochgeladen, Sie brauchen keine Anmeldung, das Ergebnis hat kein Wasserzeichen, und nach dem Laden der Seite funktioniert alles auch ohne Internet.",
   "sections": [
     {
       "heading": "So fügen Sie PDF-Dateien zusammen",
       "listType": "ol",
       "list": [
-        "Legen Sie Ihre PDFs und Bilder auf der Seite ab oder klicken Sie auf „Dateien auswählen“. Weitere Dateien fügen Sie später mit „Weitere Dateien hinzufügen“ hinzu.",
+        "Legen Sie Ihre PDFs und Bilder auf der Seite ab oder klicken Sie auf „Dateien auswählen“. Weitere Dateien kommen später über „Weitere Dateien hinzufügen“ dazu.",
         "Bringen Sie die Dateien in die richtige Reihenfolge: Ziehen Sie eine Zeile an eine neue Stelle oder nutzen Sie die Schaltflächen ↑ und ↓ („Nach oben“, „Nach unten“). Mit × („Entfernen“) nehmen Sie eine Datei aus der Liste.",
-        "Enthält die Liste Bilder, wählen Sie „Seitengröße für Bilder“, „Ausrichtung“ und „Rand“.",
-        "Klicken Sie auf „PDF zusammenfügen“ und warten Sie, bis der Fortschrittszähler fertig ist.",
+        "Enthält die Liste Bilder, legen Sie „Seitengröße für Bilder“, „Ausrichtung“ und „Rand“ fest.",
+        "Klicken Sie auf „PDF zusammenfügen“ und warten Sie, bis der Fortschrittszähler durchgelaufen ist.",
         "Klicken Sie auf „Herunterladen“. Die neue Datei trägt den Namen der ersten Datei in der Liste, zum Beispiel bericht_merged.pdf."
       ],
       "paragraphs": [

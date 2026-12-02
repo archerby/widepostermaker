@@ -27,7 +27,7 @@
     {
       "heading": "Löschen, drehen, neu anordnen",
       "paragraphs": [
-        "Löschen: × („Löschen“) graut eine Seite aus, statt sie sofort zu entfernen, damit Sie sehen, was wegfällt. Mit „Wiederherstellen“ holen Sie sie zurück; endgültig ist erst das Speichern. Mindestens eine Seite muss bleiben.",
+        "Löschen: × („Löschen“) graut eine Seite aus, statt sie sofort zu entfernen, damit Sie sehen, was wegfällt. Mit „Wiederherstellen“ holen Sie sie zurück; endgültig wird erst beim Speichern. Mindestens eine Seite muss bleiben.",
         "Drehen: ↻ („Um 90° drehen“) addiert 90° im Uhrzeigersinn zur aktuellen Drehung der Seite. Eine Seite, die schon um 90° gedreht ist, geht auf 180°, und nach vier Klicks steht sie wieder wie am Anfang.",
         "Neu anordnen: Ziehen Sie eine Vorschau an eine neue Stelle oder nutzen Sie die Schaltflächen ← und →, die auch per Tastatur und auf dem Smartphone funktionieren. „Alles zurücksetzen“ macht jedes Löschen, Drehen und Verschieben rückgängig.",
         "Beispiel: Ein Scan mit 12 Seiten hat eine leere Seite 4 und auf Seite 9 eine Querformat-Tabelle, die seitlich liegt. Löschen Sie Seite 4, klicken Sie bei Seite 9 einmal oder dreimal auf ↻, bis sie richtig lesbar ist, und speichern Sie ein PDF mit 11 Seiten."
@@ -62,7 +62,7 @@
     },
     {
       "q": "Verringert das Drehen einer Seite die Qualität?",
-      "a": "Nein. Das Drehen ändert nur die Drehungseinstellung der Seite im PDF; Text, Bilder und Zeichnungen werden weder neu gezeichnet noch neu komprimiert."
+      "a": "Nein. Das Drehen ändert nur den Drehwinkel, der für die Seite im PDF hinterlegt ist; Text, Bilder und Zeichnungen werden weder neu gezeichnet noch neu komprimiert."
     },
     {
       "q": "Kann ich eine gelöschte Seite zurückholen?",

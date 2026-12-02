@@ -14,13 +14,13 @@
   "title": "Kostenlose PDF-Tools – ohne Upload, direkt im Browser",
   "description": "PDF zusammenfügen, aufteilen, JPG in PDF umwandeln, Seiten löschen oder drehen – im Browser, ohne Upload, ohne Anmeldung, ohne Wasserzeichen.",
   "h1": "Kostenlose PDF-Tools, die in Ihrem Browser laufen",
-  "lead": "PDF zusammenfügen offline, Fotos in ein PDF umwandeln, ein PDF aufteilen sowie Seiten löschen, drehen oder neu anordnen. Jedes Werkzeug arbeitet im Tab Ihres Browsers: Es wird nichts hochgeladen, Sie brauchen kein Konto, und die Ergebnisse tragen kein Wasserzeichen.",
+  "lead": "Mit diesen kostenlosen PDF-Tools fügen Sie PDFs zusammen, wandeln Fotos in ein PDF um, teilen ein PDF in einzelne Dateien auf und löschen, drehen oder ordnen Seiten neu. Jedes Werkzeug arbeitet im Tab Ihres Browsers: Es wird nichts hochgeladen, Sie brauchen kein Konto, und die Ergebnisse tragen kein Wasserzeichen.",
   "sections": [
     {
       "heading": "Warum „ohne Upload“ wichtig ist",
       "paragraphs": [
         "Die meisten Online-Dienste für PDFs laden Ihre Datei hoch und verarbeiten sie auf ihrem Server. Bei Verträgen, Arztbriefen, Steuerunterlagen oder gescannten Ausweisen liegt dann eine weitere Kopie eines privaten Dokuments auf einem Rechner, den Sie nicht kontrollieren.",
-        "Diese Werkzeuge nutzen pdf-lib, eine quelloffene PDF-Bibliothek, und erledigen die Arbeit auf Ihrem eigenen Gerät. Sie können das im Netzwerk-Tab des Browsers nachprüfen: Keine Anfrage enthält Ihre Dateien. Sobald die Seite geladen ist, funktionieren die Werkzeuge auch ohne Internetverbindung. Ihre Originaldateien werden nie verändert; jedes Ergebnis ist eine neue Datei. Die Website ist Open Source unter der MIT-Lizenz, den GitHub-Link finden Sie in der Fußzeile."
+        "Diese Werkzeuge erledigen die Arbeit mit pdf-lib, einer quelloffenen PDF-Bibliothek, auf Ihrem eigenen Gerät. Sie können das im Netzwerk-Tab des Browsers nachprüfen: Keine Anfrage enthält Ihre Dateien. Sobald die Seite geladen ist, funktionieren die Werkzeuge auch ohne Internetverbindung. Ihre Originaldateien werden nie verändert; jedes Ergebnis ist eine neue Datei. Die Website ist Open Source unter der MIT-Lizenz, den GitHub-Link finden Sie in der Fußzeile."
       ]
     },
     {
