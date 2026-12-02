@@ -56,8 +56,11 @@ jobs:
       - name: Build static site
         run: python scripts/build.py
 
-      - name: Run build, SEO, and vendor SHA-256 verification tests
-        run: pytest -v tests/test_build_and_seo.py
+      - name: Show Node version (runs tests/js through pytest)
+        run: node --version
+
+      - name: Run build, SEO, vendor SHA-256 and JS unit tests
+        run: pytest -v tests/test_build_and_seo.py tests/test_js_units.py
 
   deploy:
     needs: [build, verify]
