@@ -50,6 +50,23 @@ test('Flate images are inflated and un-predicted before the codec sees them; gra
   assert.deepEqual([call.targetWidth, call.targetHeight], [600, 450]);
 });
 
+test('an image without any filter goes to the codec as it is stored, and is replaced', async () => {
+  const raw = gradient(700, 500, 3, 9);
+  const { bytes, nums } = await makeImagePdf([{ w: 700, h: 500, data: raw, cs: 'DeviceRGB' }]);
+  const codec = fakeCodec();
+  const result = await compressPdf(bytes, { level: 2, codec });
+  assert.equal(codec.calls.length, 1);
+  assert.deepEqual([codec.calls[0].kind, codec.calls[0].comps], ['raw', 3]);
+  assert.deepEqual(codec.calls[0].pixels, raw);
+  assert.deepEqual([result.images, result.replaced], [1, 1]);
+  const info = await imageInfo(result.bytes, nums[0]);
+  assert.deepEqual([info.filter, info.contents.length], ['/DCTDecode', 100]);
+  // Too few samples for its size: kept as it was.
+  const short = await makeImagePdf([{ w: 700, h: 500, data: raw.subarray(0, raw.length - 1), cs: 'DeviceRGB' }]);
+  const kept = await compressPdf(short.bytes, { level: 2, codec: fakeCodec() });
+  assert.equal(kept.replaced, 0);
+});
+
 test('a Flate image that does not inflate is skipped without failing the document', async () => {
   const { bytes, nums } = await makeImagePdf([
     { w: 300, h: 200, data: new Uint8Array([1, 2, 3, 4, 5]), filter: 'FlateDecode', cs: 'DeviceRGB' },

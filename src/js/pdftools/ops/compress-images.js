@@ -28,15 +28,18 @@ function colorComponents(lib, ctx, cs) {
   return 0;
 }
 
-/** A one-element array stands for its element; longer arrays return 'chain'. */
+/** A one-element array stands for its element, an empty one for nothing; longer arrays return 'chain'. */
 function single(lib, ctx, value) {
   if (!(value instanceof lib.PDFArray)) return value;
+  if (value.size() === 0) return undefined;
   return value.size() === 1 ? ctx.lookup(value.get(0)) : 'chain';
 }
 
 /**
  * What to do with an image XObject dictionary:
- * { kind: 'jpeg', width, height, comps } | { kind: 'raw', width, height, comps, predictor } | { skip: reason }.
+ * { kind: 'jpeg', width, height, comps } | { kind: 'raw', width, height, comps, predictor, inflate } | { skip: reason }.
+ * 'raw' is FlateDecode (inflate: true) or no filter at all (inflate: false): uncompressed samples are
+ * the most compressible images there are.
  */
 export function classifyImage(lib, ctx, dict) {
   const { PDFName, PDFArray, PDFNumber, PDFBool, PDFDict, PDFRawStream, PDFNull } = lib;
@@ -54,10 +57,11 @@ export function classifyImage(lib, ctx, dict) {
   const smask = get('SMask');
   if (smask instanceof PDFRawStream && smask.dict.get(PDFName.of('Matte')) !== undefined) return skip('matte');
   if (num('BitsPerComponent') !== 8) return skip('bits');
-  const filter = single(lib, ctx, get('Filter'));
+  let filter = single(lib, ctx, get('Filter'));
+  if (filter === PDFNull) filter = undefined;
   const isDct = filter === PDFName.of('DCTDecode');
   const isFlate = filter === PDFName.of('FlateDecode');
-  if (!isDct && !isFlate) return skip('filter');
+  if (!isDct && !isFlate && filter !== undefined) return skip('filter');
   const comps = colorComponents(lib, ctx, get('ColorSpace'));
   if (!comps) return skip('colorSpace');
   if (width * height > MAX_PIXELS) return skip('tooLarge');
@@ -68,6 +72,12 @@ export function classifyImage(lib, ctx, dict) {
     if (parms?.get(PDFName.of('ColorTransform')) !== undefined) return skip('colorTransform');
     return { kind: 'jpeg', width, height, comps };
   }
+  if (!isFlate) {
+    // Parameters without a filter to apply them to: a writer error we do not guess around. An empty
+    // dict says nothing (MuPDF leaves `/DecodeParms << >>` behind when it decompresses an image).
+    if (parms !== undefined && parms.keys().length > 0) return skip('decodeParms');
+    return { kind: 'raw', width, height, comps, predictor: false, inflate: false };
+  }
   const p = (key, fallback) => {
     const v = parms ? ctx.lookup(parms.get(PDFName.of(key))) : undefined;
     return v instanceof PDFNumber ? v.asNumber() : fallback;
@@ -77,7 +87,7 @@ export function classifyImage(lib, ctx, dict) {
     if (predictor < 10) return skip('predictor');
     if (p('Colors', 1) !== comps || p('BitsPerComponent', 8) !== 8 || p('Columns', 1) !== width) return skip('predictor');
   }
-  return { kind: 'raw', width, height, comps, predictor: predictor !== 1 };
+  return { kind: 'raw', width, height, comps, predictor: predictor !== 1, inflate: true };
 }
 
 /**
@@ -158,7 +168,7 @@ export async function inflate(bytes) {
 async function codecInput(stream, info) {
   if (info.kind === 'jpeg') return { kind: 'jpeg', bytes: stream.contents, comps: info.comps };
   const rowBytes = info.width * info.comps;
-  const inflated = await inflate(stream.contents);
+  const inflated = info.inflate ? await inflate(stream.contents) : stream.contents;
   const pixels = info.predictor ? unpredictPng(inflated, { rowBytes, bpp: info.comps, rows: info.height }) : inflated;
   if (pixels.length < rowBytes * info.height) throw new Error('image data too short');
   return { kind: 'raw', pixels: pixels.subarray(0, rowBytes * info.height), comps: info.comps };

@@ -25,11 +25,18 @@ test('eligible: DCT RGB/Gray/ICC1/ICC3 and 8-bit Flate RGB/Gray with or without 
     assert.equal(r.kind, 'jpeg', cs);
     assert.equal(r.comps, cs.endsWith('1') || cs === 'DeviceGray' ? 1 : 3, cs);
   }
-  assert.deepEqual(await classify({ w: 40, h: 30, data: flate(40, 30, 3), filter: 'FlateDecode', cs: 'DeviceRGB' }), { kind: 'raw', width: 40, height: 30, comps: 3, predictor: false });
+  assert.deepEqual(await classify({ w: 40, h: 30, data: flate(40, 30, 3), filter: 'FlateDecode', cs: 'DeviceRGB' }), { kind: 'raw', width: 40, height: 30, comps: 3, predictor: false, inflate: true });
   assert.deepEqual(
     await classify({ w: 40, h: 30, data: flate(40, 30, 1), filter: ['FlateDecode'], cs: 'DeviceGray', parms: { Predictor: 15, Colors: 1, Columns: 40, BitsPerComponent: 8 } }),
-    { kind: 'raw', width: 40, height: 30, comps: 1, predictor: true },
+    { kind: 'raw', width: 40, height: 30, comps: 1, predictor: true, inflate: true },
   );
+});
+
+test('eligible: 8-bit RGB/Gray images stored without any filter (raw samples, nothing to inflate)', async () => {
+  assert.deepEqual(await classify({ w: 40, h: 30, data: gradient(40, 30, 3), cs: 'DeviceRGB' }), { kind: 'raw', width: 40, height: 30, comps: 3, predictor: false, inflate: false });
+  assert.deepEqual(await classify({ w: 40, h: 30, data: gradient(40, 30, 1), filter: [], cs: 'ICC1' }), { kind: 'raw', width: 40, height: 30, comps: 1, predictor: false, inflate: false });
+  // An empty /DecodeParms (MuPDF writes one when it decompresses) changes nothing.
+  assert.deepEqual(await classify({ w: 40, h: 30, data: gradient(40, 30, 3), cs: 'ICC3', parms: {} }), { kind: 'raw', width: 40, height: 30, comps: 3, predictor: false, inflate: false });
 });
 
 test('skipped: CMYK, Indexed, CalRGB, ICC4, 16-bit, 1-bit, JBIG2, JPX, CCITT, chains, Decode, ImageMask, colour-key Mask', async () => {
@@ -51,6 +58,9 @@ test('skipped: CMYK, Indexed, CalRGB, ICC4, 16-bit, 1-bit, JBIG2, JPX, CCITT, ch
     [{ cs: 'DeviceRGB', filter: 'FlateDecode', parms: { Predictor: 2, Colors: 3, Columns: 40 } }, 'predictor'],
     [{ cs: 'DeviceRGB', filter: 'FlateDecode', parms: { Predictor: 12, Colors: 1, Columns: 40 } }, 'predictor'],
     [{ cs: 'DeviceRGB', filter: 'FlateDecode', parms: { Predictor: 12, Colors: 3, Columns: 39 } }, 'predictor'],
+    [{ cs: 'DeviceRGB', parms: { Predictor: 12, Colors: 3, Columns: 40 } }, 'decodeParms'],
+    [{ cs: 'DeviceCMYK' }, 'colorSpace'],
+    [{ cs: 'DeviceRGB', bpc: 16 }, 'bits'],
   ];
   for (const [spec, reason] of cases) {
     const r = await classify({ w: 40, h: 30, data: jpegish, ...spec });
