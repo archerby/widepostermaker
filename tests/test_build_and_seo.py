@@ -33,10 +33,10 @@ SLUGS = (
     "print-pdf-on-multiple-pages",
 )
 NEW_SLUGS = SLUGS[-4:]
-PDF_TOOL_SLUGS = ("merge-pdf", "jpg-to-pdf", "split-pdf", "delete-pdf-pages")
+PDF_TOOL_SLUGS = ("compress-pdf", "merge-pdf", "jpg-to-pdf", "split-pdf", "delete-pdf-pages")
 PDF_SLUGS = ("pdf-tools",) + PDF_TOOL_SLUGS
 ALL_SLUGS = SLUGS + PDF_SLUGS
-PDF_TOOL_KIND = {"merge-pdf": "merge", "jpg-to-pdf": "merge", "split-pdf": "split", "delete-pdf-pages": "organize"}
+PDF_TOOL_KIND = {"compress-pdf": "compress", "merge-pdf": "merge", "jpg-to-pdf": "merge", "split-pdf": "split", "delete-pdf-pages": "organize"}
 EXPECTED_CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self'; "
     "img-src 'self' blob: data:; worker-src 'self' blob:; "
@@ -177,6 +177,8 @@ def test_build_script_runs_and_emits_required_files() -> None:
         "js/pdftools/core/pdf-io.js",
         "js/pdftools/ops/merge.js",
         "js/pdftools/ui/shell.js",
+        "js/pdftools/ui/compress-ui.js",
+        "js/pdftools/compress-worker.js",
         "js/sample.js",
         "assets/favicon.svg",
         "assets/og-image.png",
@@ -530,7 +532,7 @@ def test_pdftool_pages_wire_the_right_tool() -> None:
             data = json.loads(re.search(r'<script id="pdftools-i18n" type="application/json">(.*?)</script>', t, re.S).group(1))
             assert data["lang"] == loc and data["homeHref"] == route_for(loc, "") and data["download"], (loc, slug)
             input_tag = re.search(r'<input id="pt-file-input"[^>]*>', t).group(0)
-            assert (" multiple" in input_tag) == (PDF_TOOL_KIND[slug] == "merge"), (loc, slug, input_tag)
+            assert (" multiple" in input_tag) == (PDF_TOOL_KIND[slug] in ("merge", "compress")), (loc, slug, input_tag)
             ld = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)]
             assert any(x.get("@type") == "WebApplication" for x in ld), (loc, slug)
         assert 'data-preset="images"' in (DIST / rel_file_for(route_for(loc, "jpg-to-pdf"))).read_text(encoding="utf-8")
@@ -599,3 +601,20 @@ def test_llms_txt_mentions_pdf_tools() -> None:
     assert "merge" in summary and "split" in summary and "PDF" in summary, summary
     for slug in PDF_SLUGS:
         assert f"{DOMAIN}{route_for('en', slug)}" in text, slug
+
+
+def test_compress_page_worker_url_versioned_and_links() -> None:
+    runner = (DIST / "js/pdftools/ui/compress-runner.js").read_text(encoding="utf-8")
+    assert re.search(r"new URL\('\.\./compress-worker\.js\?v=[0-9a-f]{10}'", runner), "worker URL is not cache-busted"
+    for loc in LOCALES:
+        page = (DIST / rel_file_for(route_for(loc, "compress-pdf"))).read_text(encoding="utf-8")
+        assert 'accept="application/pdf,.pdf"' in page, loc
+        for slug in ("merge-pdf", "split-pdf"):
+            data = json.loads(re.search(
+                r'<script id="pdftools-i18n" type="application/json">(.*?)</script>',
+                (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8"), re.S).group(1))
+            assert data["compressHref"] == route_for(loc, "compress-pdf"), (loc, slug)
+        for slug in ("merge-pdf", "split-pdf", ""):
+            html_text = (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8")
+            assert f'class="related-card" href="{route_for(loc, "compress-pdf")}"' in html_text, (loc, slug)
+    assert "compress" in (DIST / "llms.txt").read_text(encoding="utf-8").split("## Languages")[0].lower()

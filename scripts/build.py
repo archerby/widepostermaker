@@ -30,7 +30,7 @@ INDEXNOW_KEY_RE = re.compile(r"^[A-Za-z0-9-]{8,128}$")
 CF_SCRIPT_ORIGIN = "https://static.cloudflareinsights.com"
 CF_CONNECT_ORIGIN = "https://cloudflareinsights.com"
 DEFAULT_PRESETS = {"paper": "auto", "units": "auto", "mode": "sheets-width", "value": 3, "map": True}
-PDFTOOL_KINDS = {"merge", "split", "organize"}
+PDFTOOL_KINDS = {"merge", "split", "organize", "compress"}
 HUB_SLUG = "pdf-tools"
 
 
@@ -139,7 +139,7 @@ def render_related(slugs: list[str], loc_pages: dict[str, dict], i18n: dict) -> 
     )
 
 
-ASSET_IMPORT_RE = re.compile(r"""(from\s*|import\s*\(\s*)(['"])((?:\./|(?:\.\./)+)(?:[a-z0-9-]+/)*[a-z0-9-]+\.js)\2""")
+ASSET_IMPORT_RE = re.compile(r"""(from\s*|import\s*\(\s*|new URL\(\s*)(['"])((?:\./|(?:\.\./)+)(?:[a-z0-9-]+/)*[a-z0-9-]+\.js)\2""")
 ENTRY_SCRIPTS = ("/js/app.js", "/js/pdftools/main.js")
 
 
@@ -525,7 +525,7 @@ def pdftool_tokens(page: dict, i18n: dict, loc_pages: dict[str, dict]) -> dict[s
     if tool not in PDFTOOL_KINDS:
         raise ValueError(f"Unknown pdftool {tool!r} in {page['route']}")
     variant = "images" if preset == "images" else tool
-    many = tool == "merge"
+    many = tool in ("merge", "compress")
     hub = loc_pages[HUB_SLUG]
     tokens.update(
         {
@@ -534,11 +534,11 @@ def pdftool_tokens(page: dict, i18n: dict, loc_pages: dict[str, dict]) -> dict[s
             "HUB_HREF": esc(hub["route"]),
             "HUB_LABEL": esc(hub.get("navLabel") or hub["breadcrumbTitle"]),
             "PT_WORKSPACE_ARIA": esc(s["workspaceAria"]),
-            "PT_DROP_TITLE": esc(s["dropTitleImages"] if preset == "images" else s["dropTitleMany"] if many else s["dropTitleOne"]),
+            "PT_DROP_TITLE": esc(s["dropTitleImages"] if preset == "images" else s["dropTitleMany"] if tool == "merge" else s["dropTitlePdfs"] if tool == "compress" else s["dropTitleOne"]),
             "PT_DROP_TITLE_TOUCH": esc(s["dropTitleTouch"]),
             "PT_DROP_SUB": esc(s["dropSub"][variant]),
             "PT_CHOOSE": esc(s["chooseFiles"] if many else s["chooseFile"]),
-            "PT_ACCEPT": "image/*,application/pdf,.pdf" if many else "application/pdf,.pdf",
+            "PT_ACCEPT": "image/*,application/pdf,.pdf" if tool == "merge" else "application/pdf,.pdf",
             "PT_MULTIPLE": " multiple" if many else "",
             "PT_RUN": esc(s["run"][variant]),
             "PT_START_OVER": esc(s["startOver"]),
@@ -674,7 +674,12 @@ def main() -> None:
                 '  <script type="module" src="/js/app.js"></script>'
             )
         elif page["template"] == "pdftool":
-            pt_js = {**i18n["pdftools"]["js"], "lang": i18n["lang"], "homeHref": i18n["homeHref"]}
+            pt_js = {
+                **i18n["pdftools"]["js"],
+                "lang": i18n["lang"],
+                "homeHref": i18n["homeHref"],
+                "compressHref": pages_by_loc[loc].get("compress-pdf", {}).get("route", ""),
+            }
             extra_scripts = (
                 f'  <script id="pdftools-i18n" type="application/json">\n{safe_json_for_script(pt_js)}\n  </script>\n'
                 '  <script type="module" src="/js/pdftools/main.js"></script>'
@@ -785,7 +790,7 @@ def main() -> None:
     llms_lines = [
         "# WidePosterMaker",
         "",
-        "> Free, open-source, 100% client-side web utility to split images (PNG, JPEG, WebP, SVG, GIF) and vector PDFs into printable multi-page A4, US Letter, A3, and Legal PDFs with crop marks, alignment crosshairs, glue overlap tabs, and a calibration assembly map. It also has in-browser PDF tools to merge PDFs, convert JPG and other images to PDF, split a PDF, and delete, rotate or reorder pages; files never leave the device.",
+        "> Free, open-source, 100% client-side web utility to split images (PNG, JPEG, WebP, SVG, GIF) and vector PDFs into printable multi-page A4, US Letter, A3, and Legal PDFs with crop marks, alignment crosshairs, glue overlap tabs, and a calibration assembly map. It also has in-browser PDF tools to compress PDFs, merge PDFs, convert JPG and other images to PDF, split a PDF, and delete, rotate or reorder pages; files never leave the device.",
         "",
         "## Languages",
     ]
