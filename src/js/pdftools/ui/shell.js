@@ -135,7 +135,8 @@ export function createShell(root, strings) {
     const list = el('ul', 'pt-result-list');
     const downloadable = outputs.filter((o) => o.bytes);
     for (const out of outputs) {
-      const li = el('li', `pt-result${out.note ? ' has-note' : ''}${out.bytes ? '' : ' no-download'}`);
+      // a note is a warning (yellow row) unless the tool marks it as good news (noteKind 'ok')
+      const li = el('li', `pt-result${out.note && out.noteKind !== 'ok' ? ' has-note' : ''}${out.bytes ? '' : ' no-download'}`);
       const info = el('div', 'pt-result-info');
       info.append(el('strong', '', out.label || out.name));
       let size = '';
