@@ -28,7 +28,7 @@
       "paragraphs": [
         "Page ranges: type pages and ranges separated by commas, for example 1-3, 5, 8-. Here 8- means page 8 to the end. With One file per range, a 12-page PDF gives three files: pages 1–3, page 5 and pages 8–12, named like contract_p1-3.pdf. With All selected pages in one file, you get one 9-page PDF; pages appear in the order you typed them, and a page typed twice appears twice.",
         "Every N pages: each file gets N pages, and the last one may be shorter. A 25-page PDF split every 10 pages gives pages 1–10, 11–20 and 21–25. Enter 1 to get one file per page.",
-        "File size: enter the maximum MB per file. Each part is the longest run of pages, from where the previous part ended, that still fits under the limit. Parts can come out smaller than you expect, because fonts and images used by many pages have to be copied into every part. A single page that is larger than the limit on its own gets its own file and is marked in the results.",
+        "File size: enter the maximum MB per file. Each part is the longest run of pages, from where the previous part ended, that still fits under the limit. Parts can come out smaller than you expect, because fonts and images used by many pages have to be copied into every part. A single page that is larger than the limit on its own gets its own file and is marked in the results. Compress the PDF first if you need it smaller.",
         "To print one big page across several sheets, use the PDF poster splitter instead — it tiles a page for printing rather than cutting the document into files."
       ]
     },
@@ -69,6 +69,7 @@
     }
   ],
   "related": [
+    "compress-pdf",
     "delete-pdf-pages",
     "merge-pdf",
     "pdf-poster-splitter"

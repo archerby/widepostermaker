@@ -3,6 +3,7 @@
   "route": "/pdf-tools/",
   "template": "hub",
   "hubCards": [
+    "compress-pdf",
     "merge-pdf",
     "jpg-to-pdf",
     "split-pdf",
@@ -12,9 +13,9 @@
   "navLabel": "PDF Tools",
   "breadcrumbTitle": "PDF Tools",
   "title": "Free PDF Tools That Never Upload Your Files",
-  "description": "Merge, split, convert JPG to PDF and delete or rotate pages in your browser. No upload, no sign-up, no watermark; works offline once loaded.",
+  "description": "Compress, merge and split PDFs, convert JPG to PDF, delete or rotate pages — in your browser. No upload, no sign-up, works offline.",
   "h1": "Free PDF tools that work in your browser",
-  "lead": "Merge PDFs, turn photos into a PDF, split a PDF into separate files, and delete, rotate or reorder pages. Every tool runs inside your browser tab: nothing is uploaded, there is no account, and the results carry no watermark.",
+  "lead": "Compress PDFs, merge them, turn photos into a PDF, split a PDF into separate files, and delete, rotate or reorder pages. Every tool runs inside your browser tab: nothing is uploaded, there is no account, and the results carry no watermark.",
   "sections": [
     {
       "heading": "Why no upload matters",
@@ -27,6 +28,7 @@
       "heading": "Which tool do I need?",
       "listType": "ul",
       "list": [
+        "Make a PDF smaller for email or an upload portal: Compress PDF.",
         "Join several PDFs, or PDFs and images, into one file: Merge PDF.",
         "Turn photos and scans into one PDF: JPG to PDF.",
         "Pull out a few pages, cut a PDF every N pages, or keep each file under an email size limit: Split PDF.",

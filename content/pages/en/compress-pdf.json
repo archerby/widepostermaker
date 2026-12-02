@@ -1,0 +1,115 @@
+{
+  "slug": "compress-pdf",
+  "route": "/compress-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "compress",
+    "preset": ""
+  },
+  "navLabel": "Compress PDF",
+  "breadcrumbTitle": "Compress PDF",
+  "title": "Compress PDF Without Uploading — Free, Works Offline",
+  "description": "Make a PDF smaller right in your browser: images are recompressed on your device and nothing is uploaded. Four levels, before → after size.",
+  "h1": "Compress a PDF without uploading it",
+  "lead": "Make scanned documents and photo-heavy PDFs small enough to email or upload to a portal. The PDF is compressed inside your browser tab: nothing is uploaded, there is no sign-up and no watermark, and the text stays selectable on every level except Maximum.",
+  "sections": [
+    {
+      "heading": "How to compress a PDF",
+      "listType": "ol",
+      "list": [
+        "Drop one or more PDFs onto the page, or click Choose files.",
+        "Pick a compression level. Recommended suits most files.",
+        "Click Compress PDF.",
+        "Check the before → after size of each file and download the smaller copy. With several files you can also download them all as one ZIP."
+      ]
+    },
+    {
+      "heading": "The four levels",
+      "paragraphs": [
+        "Most of the weight of a PDF is usually in its pictures: scanned pages, photos, screenshots. Levels 1 to 3 re-encode those pictures as JPEG at a lower resolution and leave everything else — text, fonts, vector drawings, links, bookmarks and form fields — exactly as it was. Level 4 turns each whole page into one picture."
+      ],
+      "table": {
+        "headers": [
+          "Level",
+          "Pictures",
+          "Text",
+          "Good for"
+        ],
+        "rows": [
+          [
+            "Light",
+            "150 dpi, high JPEG quality",
+            "Selectable",
+            "Documents you will print"
+          ],
+          [
+            "Recommended",
+            "110 dpi, good JPEG quality",
+            "Selectable",
+            "Email, upload portals, reading on screen"
+          ],
+          [
+            "Strong",
+            "72 dpi, lower JPEG quality",
+            "Selectable",
+            "The smallest file that keeps its text"
+          ],
+          [
+            "Maximum",
+            "Whole page as a 100 dpi image",
+            "Becomes part of the image",
+            "Files that must get under a hard size limit"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "What gets smaller, and what does not",
+      "paragraphs": [
+        "Scans and photo PDFs shrink the most. A page scanned at 300 dpi and saved at Recommended keeps about (110 ÷ 300)² ≈ 13 % of its pixels, so a 20 MB scan often ends up at a few megabytes. Pictures that are already at or below the target resolution are only re-encoded, and a picture is replaced only when the new version is at least 10 % smaller.",
+        "Text-only PDFs — reports, invoices, e-books exported from a word processor — contain little to compress. If the result would not be at least 1 % smaller, the tool says the file is already optimized and offers no download, so you never get a bigger file.",
+        "Some kinds of pictures are left untouched on purpose: black-and-white scans stored as JBIG2 or CCITT (already very small), JPEG 2000, CMYK and other print colour spaces, 16-bit images, and masks that define transparency. Page thumbnails embedded by some scanners and leftovers of earlier edits are removed."
+      ]
+    },
+    {
+      "heading": "What happens to your files",
+      "paragraphs": [
+        "Compression runs in this tab: levels 1 to 3 in a background thread with pdf-lib, an open-source PDF library, and the browser's own image encoder; Maximum renders the pages with pdf.js. Nothing is uploaded — the browser's Network tab shows no request carrying your file — and once the page has loaded you can disconnect and keep working. Your original PDF is not changed."
+      ]
+    },
+    {
+      "heading": "Limits",
+      "paragraphs": [
+        "Encrypted or restricted PDFs are refused, including files that open without a password but block editing. Open such a file in a PDF viewer, choose Print → Save as PDF, and compress the saved copy. Very large files — hundreds of megabytes — can exhaust the browser's memory, especially on a phone.",
+        "If one file still has to fit under a size limit after compression, Split PDF can cut it into parts that each stay below a given number of megabytes."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is my PDF uploaded anywhere?",
+      "a": "No. The PDF is read and compressed inside your browser tab and never sent to a server. When you close the tab it is gone from memory."
+    },
+    {
+      "q": "Is it free?",
+      "a": "Yes. No sign-up, no watermark and no limit on files or pages from our side."
+    },
+    {
+      "q": "Will the text still be searchable?",
+      "a": "Yes on Light, Recommended and Strong: only the pictures change. On Maximum every page becomes an image, so text can no longer be selected or searched, and links and form fields are lost."
+    },
+    {
+      "q": "Why did my PDF not get smaller?",
+      "a": "Its size is probably in text, fonts or vector drawings rather than pictures, or its pictures are already compressed or of a kind the tool leaves alone, such as black-and-white JBIG2 scans. Try Strong, or Maximum if you can do without selectable text."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes. Open the page while online; after it has loaded you can disconnect and keep compressing PDFs in the same tab."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

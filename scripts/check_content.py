@@ -29,8 +29,8 @@ MIN_WORDS_NEW = 380  # page-specific text (lead + sections + FAQ); the tool UI a
 MIN_WORDS_ANY = 280
 REQUIRED = ["slug", "route", "template", "breadcrumbTitle", "title", "description", "h1", "lead", "sections", "faqs"]
 REQUIRED_BY_TEMPLATE = {"tool": ["presets"], "guide": ["presets"], "pdftool": ["pdftool", "related"], "hub": ["hubCards"]}
-PDFTOOL_KINDS = {"merge", "split", "organize"}
-PDF_SLUGS = {"merge-pdf", "jpg-to-pdf", "split-pdf", "delete-pdf-pages"}
+PDFTOOL_KINDS = {"merge", "split", "organize", "compress"}
+PDF_SLUGS = {"compress-pdf", "merge-pdf", "jpg-to-pdf", "split-pdf", "delete-pdf-pages"}
 MIN_WORDS_PDF = 400
 MIN_WORDS_HUB = 250
 CHIP_RE = re.compile(r"^[a-z]+=[a-z0-9.]+(?:&[a-z]+=[a-z0-9.]+)*$")
