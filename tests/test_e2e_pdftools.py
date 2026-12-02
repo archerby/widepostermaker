@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import io
+import json
 import pathlib
 
 import fitz
@@ -16,7 +17,7 @@ from e2e_support import CHROME_PATH, run_harness
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
-RUNNER_JS = r"""
+HELPERS_JS = r"""
 import { openPdf } from '/js/pdftools/core/pdf-io.js';
 
 const errors = [];
@@ -40,8 +41,12 @@ function b64(u8) {
   for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000));
   return btoa(s);
 }
+const fixtureCache = new Map();
 async function fixtureBytes(name) {
-  return new Uint8Array(await (await fetch(`/__test__/fixtures/${name}`)).arrayBuffer());
+  if (!fixtureCache.has(name)) {
+    fixtureCache.set(name, new Uint8Array(await (await fetch(`/__test__/fixtures/${name}`)).arrayBuffer()));
+  }
+  return fixtureCache.get(name);
 }
 async function openPage(path, width = 1100, height = 900) {
   const frame = document.createElement('iframe');
@@ -59,12 +64,36 @@ async function openPage(path, width = 1100, height = 900) {
   await waitFor(() => win.document.getElementById('pt-file-input'), `${path} input`);
   return { frame, win, doc: win.document };
 }
-async function setFiles(page, names) {
+// Synchronous intake (fixtures must be cached first), so tests can drop files at an exact moment.
+function setFilesNow(page, names) {
   const dt = new page.win.DataTransfer();
-  for (const [name, type] of names) dt.items.add(new page.win.File([await fixtureBytes(name)], name, { type }));
+  for (const [name, type] of names) dt.items.add(new page.win.File([fixtureCache.get(name) || new Uint8Array()], name, { type }));
   const input = page.doc.getElementById('pt-file-input');
   input.files = dt.files;
   input.dispatchEvent(new page.win.Event('change', { bubbles: true }));
+}
+async function setFiles(page, names) {
+  for (const [name] of names) await fixtureBytes(name);
+  setFilesNow(page, names);
+}
+const runButton = (page) => page.doc.getElementById('pt-run');
+const resultLinks = (page) => page.doc.querySelectorAll('#pt-results a[data-output]').length;
+async function idle(page) {
+  await waitFor(() => page.doc.getElementById('pt-progress').hidden, 'run finished', 60000);
+  await sleep(300);
+}
+async function outputs(page) {
+  const out = [];
+  for (const a of page.doc.querySelectorAll('#pt-results a[data-output]')) {
+    out.push({ name: a.download, b64: b64(new Uint8Array(await (await page.win.fetch(a.href)).arrayBuffer())) });
+  }
+  return out;
+}
+function report(main) {
+  main()
+    .then((rep) => ({ ...rep, errors, csp, ok: true }))
+    .catch((err) => ({ ok: false, failure: String(err?.stack || err), errors, csp }))
+    .then((rep) => fetch('/__test__/report', { method: 'POST', body: JSON.stringify(rep) }));
 }
 async function runAndCollect(page, expectedCount) {
   const run = await waitFor(() => { const b = page.doc.getElementById('pt-run'); return b && !b.disabled && b; }, 'run enabled');
@@ -73,13 +102,11 @@ async function runAndCollect(page, expectedCount) {
     const l = [...page.doc.querySelectorAll('#pt-results a[data-output]')];
     return l.length === expectedCount && l;
   }, `${expectedCount} result links`, 60000);
-  const out = [];
-  for (const a of links) {
-    out.push({ name: a.download, b64: b64(new Uint8Array(await (await page.win.fetch(a.href)).arrayBuffer())) });
-  }
-  return out;
+  return outputs(page);
 }
+"""
 
+RUNNER_JS = HELPERS_JS + r"""
 async function main() {
   const rep = {};
   // Ops-level: encrypted PDFs are refused with a clear code
@@ -142,15 +169,10 @@ async function main() {
   const phone = await openPage('/merge-pdf/', 375, 812);
   rep.phone = { scrollW: phone.doc.documentElement.scrollWidth, clientW: phone.doc.documentElement.clientWidth };
 
-  rep.errors = errors;
-  rep.csp = csp;
-  rep.ok = true;
   return rep;
 }
 
-main()
-  .catch((err) => ({ ok: false, failure: String(err?.stack || err), errors, csp }))
-  .then((rep) => fetch('/__test__/report', { method: 'POST', body: JSON.stringify(rep) }));
+report(main);
 """
 
 
@@ -186,26 +208,38 @@ def _texts(pdf_bytes: bytes) -> list[str]:
         doc.close()
 
 
-@pytest.mark.skipif(not CHROME_PATH.exists(), reason="Chrome not installed")
-def test_pdf_tools_end_to_end(tmp_path: pathlib.Path) -> None:
+needs_chrome = pytest.mark.skipif(not CHROME_PATH.exists(), reason="Chrome not installed")
+
+
+@pytest.fixture(scope="module")
+def fx(tmp_path_factory: pytest.TempPathFactory) -> pathlib.Path:
     assert (DIST / "merge-pdf" / "index.html").exists(), "run scripts/build.py first"
-    fx = tmp_path / "fx"
-    fx.mkdir()
+    fx = tmp_path_factory.mktemp("fx")
     _pdf_with_markers(fx / "a.pdf", ["A1", "A2"])
     _pdf_with_markers(fx / "b.pdf", ["B1"])
     _pdf_with_markers(fx / "ten.pdf", [f"T{i}" for i in range(1, 11)])
     _pdf_with_markers(fx / "four.pdf", ["F1", "F2", "F3", "F4"])
+    _pdf_with_markers(fx / "six.pdf", [f"S{i}" for i in range(1, 7)])
     _jpeg(fx / "photo.jpg", 1200, 800)
     _jpeg(fx / "rot6.jpg", 800, 1200, exif_orientation=6)
     writer = pypdf.PdfWriter(clone_from=str(fx / "b.pdf"))
     writer.encrypt("secret")
     with open(fx / "encrypted.pdf", "wb") as fh:
         writer.write(fh)
+    return fx
 
-    rep = run_harness(DIST, fx, RUNNER_JS)
+
+def _clean(rep: dict) -> dict:
+    print(json.dumps({k: v for k, v in rep.items() if len(json.dumps(v)) < 2000}, ensure_ascii=False, indent=1))
     assert rep.get("ok"), rep.get("failure")
     assert not rep["errors"], rep["errors"]
     assert not rep["csp"], rep["csp"]
+    return rep
+
+
+@needs_chrome
+def test_pdf_tools_end_to_end(fx: pathlib.Path) -> None:
+    rep = _clean(run_harness(DIST, fx, RUNNER_JS))
     assert rep["encrypted"] == "encrypted"
 
     # merge: b.pdf moved first; images at 96 dpi; EXIF 6 portrait 800x1200 stored -> displayed 1200x800
@@ -244,3 +278,252 @@ def test_pdf_tools_end_to_end(tmp_path: pathlib.Path) -> None:
     assert rotations == [0, 90, 0]
 
     assert rep["phone"]["scrollW"] <= rep["phone"]["clientW"], rep["phone"]
+
+
+OFFLINE_JS = HELPERS_JS + r"""
+async function main() {
+  const rep = {};
+  for (const name of ['four.pdf', 'a.pdf', 'photo.jpg']) await fixtureBytes(name);
+  const org = await openPage('/delete-pdf-pages/');
+  // the page preloads everything organize needs, the pdf.js worker included; give it a moment to arrive
+  const requested = async () => (await (await fetch('/__test__/requested')).json());
+  const want = ['/vendor/pdf-lib/pdf-lib.esm.min.js', '/vendor/pdfjs/pdf.min.mjs', '/vendor/pdfjs/pdf.worker.min.mjs'];
+  const end = Date.now() + 5000;
+  let seen = [];
+  while (Date.now() < end) {
+    seen = await requested();
+    if (want.every((w) => seen.includes(w))) break;
+    await sleep(100);
+  }
+  rep.preloaded = want.filter((w) => seen.includes(w));
+  await sleep(500);
+  await fetch('/__test__/go-offline', { method: 'POST' });
+  rep.offlineProbe = (await fetch('/js/pdftools/main.js', { cache: 'no-store' })).status;
+
+  await setFiles(org, [['four.pdf', 'application/pdf']]);
+  await waitFor(() => org.doc.querySelectorAll('.pt-page').length === 4 || /wrong/.test(org.doc.getElementById('pt-status').textContent), 'grid or error');
+  rep.organizeStatus = org.doc.getElementById('pt-status').textContent;
+  await waitFor(() => org.doc.querySelector('.pt-page canvas'), 'first thumbnail offline');
+  org.doc.querySelector('.pt-page[data-index="1"] [data-action="delete"]').click();
+  rep.organize = await runAndCollect(org, 1);
+  return rep;
+}
+report(main);
+"""
+
+
+KEYBOARD_JS = HELPERS_JS + r"""
+const focusInfo = (doc) => {
+  const a = doc.activeElement;
+  return {
+    action: a?.dataset?.action || a?.tagName || null,
+    id: a?.closest('.pt-file')?.dataset.id ?? null,
+    index: a?.closest('.pt-page')?.dataset.index ?? null,
+  };
+};
+function press(page, btn) {
+  btn.focus();
+  btn.click();
+  return focusInfo(page.doc);
+}
+const labels = (node) => [...node.querySelectorAll('button')].map((b) => b.getAttribute('aria-label'));
+
+async function main() {
+  const rep = {};
+  // merge list: up/down/remove keep focus on the same action of the same file
+  const merge = await openPage('/merge-pdf/');
+  await setFiles(merge, [['a.pdf', 'application/pdf'], ['b.pdf', 'application/pdf'], ['photo.jpg', 'image/jpeg']]);
+  await waitFor(() => merge.doc.querySelectorAll('.pt-file').length === 3, 'merge rows');
+  const row = (i) => merge.doc.querySelectorAll('.pt-file')[i];
+  rep.mergeLabels = labels(row(1));
+  const idB = row(1).dataset.id;
+  rep.idB = idB;
+  rep.mergeDown = press(merge, row(1).querySelector('[data-action="down"]')); // b.pdf becomes last: down disabled
+  rep.mergeUp = press(merge, row(2).querySelector('[data-action="up"]'));
+  rep.nextAfterRemove = row(1).dataset.id;
+  rep.mergeRemove = press(merge, row(0).querySelector('[data-action="remove"]'));
+  merge.frame.remove();
+
+  // organize grid: left/rotate/delete/right keep focus on the same action of the same page
+  const org = await openPage('/delete-pdf-pages/');
+  await setFiles(org, [['four.pdf', 'application/pdf']]);
+  await waitFor(() => org.doc.querySelectorAll('.pt-page').length === 4, 'page grid');
+  const pg = (i) => org.doc.querySelector(`.pt-page[data-index="${i}"]`);
+  rep.orgLabels = labels(pg(2));
+  rep.orgRotate = press(org, pg(2).querySelector('[data-action="rotate"]'));
+  rep.orgDelete = press(org, pg(2).querySelector('[data-action="delete"]'));
+  rep.orgRestoreLabel = pg(2).querySelector('[data-action="delete"]').getAttribute('aria-label');
+  rep.orgRight = press(org, pg(2).querySelector('[data-action="right"]')); // page 3 becomes last: right disabled
+  rep.orgLeft = press(org, pg(1).querySelector('[data-action="left"]')); // page 2 becomes first: left disabled
+  org.frame.remove();
+
+  // split: the range error is tied to the input; text can be dropped into it
+  const split = await openPage('/split-pdf/');
+  await setFiles(split, [['ten.pdf', 'application/pdf']]);
+  const ranges = await waitFor(() => split.doc.getElementById('pt-ranges'), 'ranges input');
+  rep.progressLabel = split.doc.getElementById('pt-progress').getAttribute('aria-label');
+  ranges.value = '12';
+  ranges.dispatchEvent(new split.win.Event('input'));
+  rep.badRange = { invalid: ranges.getAttribute('aria-invalid'), describedby: ranges.getAttribute('aria-describedby') };
+  ranges.value = '1-3';
+  ranges.dispatchEvent(new split.win.Event('input'));
+  rep.goodRange = { invalid: ranges.getAttribute('aria-invalid'), describedby: ranges.getAttribute('aria-describedby') };
+  const textDt = new split.win.DataTransfer();
+  textDt.setData('text/plain', '4-6');
+  const over = new split.win.DragEvent('dragover', { dataTransfer: textDt, bubbles: true, cancelable: true });
+  ranges.dispatchEvent(over);
+  const drop = new split.win.DragEvent('drop', { dataTransfer: textDt, bubbles: true, cancelable: true });
+  ranges.dispatchEvent(drop);
+  rep.textDrop = { dragoverPrevented: over.defaultPrevented, dropPrevented: drop.defaultPrevented };
+  const fileDt = new split.win.DataTransfer();
+  fileDt.items.add(new split.win.File([await fixtureBytes('ten.pdf')], 'ten.pdf', { type: 'application/pdf' }));
+  const fileOver = new split.win.DragEvent('dragover', { dataTransfer: fileDt, bubbles: true, cancelable: true });
+  split.doc.body.dispatchEvent(fileOver);
+  rep.fileDragoverPrevented = fileOver.defaultPrevented;
+  return rep;
+}
+report(main);
+"""
+
+
+GUARDS_JS = HELPERS_JS + r"""
+const rows = (page) => page.doc.querySelectorAll('.pt-file').length;
+
+async function main() {
+  const rep = {};
+  for (const name of ['a.pdf', 'b.pdf', 'four.pdf', 'six.pdf', 'ten.pdf']) await fixtureBytes(name);
+
+  // a double-click on Run starts one run instead of starting and cancelling it
+  const merge = await openPage('/merge-pdf/');
+  setFilesNow(merge, [['a.pdf', 'application/pdf'], ['b.pdf', 'application/pdf']]);
+  await waitFor(() => rows(merge) === 2 && !runButton(merge).disabled, 'merge rows');
+  runButton(merge).click();
+  runButton(merge).click();
+  await idle(merge);
+  rep.doubleClick = { links: resultLinks(merge), status: merge.doc.getElementById('pt-status').textContent };
+
+  // files offered during a run are ignored; Add more and Start over are disabled while it runs
+  runButton(merge).click();
+  rep.duringRun = {
+    addMoreDisabled: merge.doc.querySelector('[data-action="add"]').disabled,
+    resetDisabled: merge.doc.getElementById('pt-reset').disabled,
+  };
+  setFilesNow(merge, [['four.pdf', 'application/pdf']]);
+  await idle(merge);
+  await sleep(500);
+  rep.afterRun = {
+    rows: rows(merge),
+    links: resultLinks(merge),
+    addMoreDisabled: merge.doc.querySelector('[data-action="add"]').disabled,
+    resetDisabled: merge.doc.getElementById('pt-reset').disabled,
+  };
+
+  // a file the browser cannot read (a dropped folder) is reported; the other files are kept
+  const read = merge.win.Blob.prototype.arrayBuffer;
+  merge.win.File.prototype.arrayBuffer = function arrayBuffer() {
+    return this.name === 'folder'
+      ? Promise.reject(new merge.win.DOMException('A requested file or directory could not be found.', 'NotFoundError'))
+      : read.call(this);
+  };
+  setFilesNow(merge, [['folder', ''], ['b.pdf', 'application/pdf']]);
+  await waitFor(() => rows(merge) === 3, 'readable file added', 10000).catch(() => null);
+  await sleep(300);
+  rep.unreadable = { rows: rows(merge), text: merge.doc.getElementById('pt-workspace').textContent };
+  merge.frame.remove();
+
+  // two quick drops on organize: the last one wins even when the first file is slower to read
+  const org = await openPage('/delete-pdf-pages/');
+  const orgRead = org.win.Blob.prototype.arrayBuffer;
+  org.win.File.prototype.arrayBuffer = function arrayBuffer() {
+    return this.name === 'six.pdf' ? sleep(600).then(() => orgRead.call(this)) : orgRead.call(this);
+  };
+  setFilesNow(org, [['six.pdf', 'application/pdf']]);
+  setFilesNow(org, [['four.pdf', 'application/pdf']]);
+  await waitFor(() => org.doc.querySelectorAll('.pt-page').length, 'grid');
+  await sleep(2000);
+  rep.quickDrops = org.doc.querySelectorAll('.pt-page').length;
+  return rep;
+}
+report(main);
+"""
+
+
+LAYOUT_JS = HELPERS_JS + r"""
+async function main() {
+  const rep = {};
+  const phone = await openPage('/delete-pdf-pages/', 375, 812);
+  await setFiles(phone, [['six.pdf', 'application/pdf'], ['four.pdf', 'application/pdf']]);
+  await waitFor(() => phone.doc.querySelectorAll('.pt-page').length === 6, 'six pages');
+  await waitFor(() => phone.doc.querySelector('.pt-page[data-index="0"] canvas'), 'first thumbnail');
+  rep.phone = { scrollW: phone.doc.documentElement.scrollWidth, clientW: phone.doc.documentElement.clientWidth };
+  const sizes = [...phone.doc.querySelectorAll('.pt-page-actions button')].map((b) => b.getBoundingClientRect());
+  rep.minButton = Math.min(...sizes.map((r) => Math.min(r.width, r.height)));
+  // the "one PDF at a time" notice survives the page grid's own status line
+  rep.workspaceText = phone.doc.getElementById('pt-workspace').textContent;
+
+  // a rotated thumbnail fits its box
+  phone.doc.querySelector('.pt-page[data-index="0"] [data-action="rotate"]').click();
+  await sleep(400);
+  const holder = phone.doc.querySelector('.pt-page[data-index="0"] .pt-thumb');
+  const canvas = await waitFor(() => holder.querySelector('canvas'), 'rotated thumbnail');
+  const h = holder.getBoundingClientRect();
+  const c = canvas.getBoundingClientRect();
+  rep.rotated = { holder: [h.left, h.top, h.right, h.bottom], canvas: [c.left, c.top, c.right, c.bottom] };
+  return rep;
+}
+report(main);
+"""
+
+
+@needs_chrome
+def test_organize_works_offline_after_load(fx: pathlib.Path) -> None:
+    rep = _clean(run_harness(DIST, fx, OFFLINE_JS))
+    assert rep["offlineProbe"] == 503
+    assert len(rep["preloaded"]) == 3, rep["preloaded"]
+    (edited,) = rep["organize"]
+    assert _texts(base64.b64decode(edited["b64"])) == ["F1", "F3", "F4"]
+
+
+@needs_chrome
+def test_keyboard_focus_labels_and_field_errors(fx: pathlib.Path) -> None:
+    rep = _clean(run_harness(DIST, fx, KEYBOARD_JS))
+    id_b = rep["idB"]
+    assert rep["mergeLabels"] == ["Move up: b.pdf", "Move down: b.pdf", "Remove: b.pdf"]
+    assert rep["mergeDown"] == {"action": "up", "id": id_b, "index": None}  # down is disabled at the end -> up
+    assert rep["mergeUp"] == {"action": "up", "id": id_b, "index": None}
+    assert rep["mergeRemove"] == {"action": "remove", "id": rep["nextAfterRemove"], "index": None}
+    assert rep["orgLabels"] == ["Move page 3 left", "Rotate page 3 by 90°", "Delete page 3", "Move page 3 right"]
+    assert rep["orgRotate"] == {"action": "rotate", "id": None, "index": "2"}
+    assert rep["orgDelete"] == {"action": "delete", "id": None, "index": "2"}
+    assert rep["orgRestoreLabel"] == "Restore page 3"
+    assert rep["orgRight"] == {"action": "left", "id": None, "index": "2"}
+    assert rep["orgLeft"] == {"action": "right", "id": None, "index": "1"}
+    assert rep["progressLabel"]
+    assert rep["badRange"]["invalid"] == "true"
+    assert "pt-ranges-error" in (rep["badRange"]["describedby"] or "").split()
+    assert rep["goodRange"]["invalid"] in (None, "false")
+    assert "pt-ranges-error" not in (rep["goodRange"]["describedby"] or "").split()
+    assert rep["textDrop"] == {"dragoverPrevented": False, "dropPrevented": False}
+    assert rep["fileDragoverPrevented"] is True
+
+
+@needs_chrome
+def test_run_and_intake_guards(fx: pathlib.Path) -> None:
+    rep = _clean(run_harness(DIST, fx, GUARDS_JS))
+    assert rep["doubleClick"]["links"] == 1, rep["doubleClick"]
+    assert rep["duringRun"] == {"addMoreDisabled": True, "resetDisabled": True}
+    assert rep["afterRun"] == {"rows": 2, "links": 1, "addMoreDisabled": False, "resetDisabled": False}
+    assert rep["unreadable"]["rows"] == 3, rep["unreadable"]
+    assert "folder" in rep["unreadable"]["text"]
+    assert rep["quickDrops"] == 4
+
+
+@needs_chrome
+def test_phone_layout_notices_and_rotated_thumbnails(fx: pathlib.Path) -> None:
+    rep = _clean(run_harness(DIST, fx, LAYOUT_JS))
+    assert rep["phone"]["scrollW"] <= rep["phone"]["clientW"], rep["phone"]
+    assert rep["minButton"] >= 32, rep["minButton"]
+    assert "one PDF at a time" in rep["workspaceText"]
+    hl, ht, hr, hb = rep["rotated"]["holder"]
+    cl, ct, cr, cb = rep["rotated"]["canvas"]
+    assert cl >= hl - 1 and ct >= ht - 1 and cr <= hr + 1 and cb <= hb + 1, rep["rotated"]

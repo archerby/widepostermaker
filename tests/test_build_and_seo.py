@@ -556,3 +556,46 @@ def test_hub_links_every_tool_and_the_poster_maker() -> None:
         assert any(x.get("@type") == "CollectionPage" and x.get("inLanguage") == loc for x in ld), loc
         footer = (DIST / rel_file_for(route_for(loc, ""))).read_text(encoding="utf-8").split('<footer', 1)[1]
         assert f'href="{route_for(loc, "pdf-tools")}"' in footer, loc
+
+
+def _breadcrumb_ld(html_text: str) -> list[tuple[str, str]]:
+    ld = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html_text, re.S)]
+    (crumbs,) = [x for x in ld if x.get("@type") == "BreadcrumbList"]
+    items = crumbs["itemListElement"]
+    assert [i["position"] for i in items] == list(range(1, len(items) + 1))
+    return [(i["name"], i["item"]) for i in items]
+
+
+def test_pdf_breadcrumbs_home_hub_tool() -> None:
+    for loc in LOCALES:
+        hub_page = json.loads((ROOT / f"content/pages/{loc}/pdf-tools.json").read_text(encoding="utf-8"))
+        home, hub = route_for(loc, ""), route_for(loc, "pdf-tools")
+        hub_html = (DIST / rel_file_for(hub)).read_text(encoding="utf-8")
+        assert _breadcrumb_ld(hub_html) == [("WidePosterMaker", f"{DOMAIN}{home}"), (hub_page["breadcrumbTitle"], f"{DOMAIN}{hub}")]
+        for slug in PDF_TOOL_SLUGS:
+            page = json.loads((ROOT / f"content/pages/{loc}/{slug}.json").read_text(encoding="utf-8"))
+            t = (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8")
+            assert _breadcrumb_ld(t) == [
+                ("WidePosterMaker", f"{DOMAIN}{home}"),
+                (hub_page["breadcrumbTitle"], f"{DOMAIN}{hub}"),
+                (page["breadcrumbTitle"], f"{DOMAIN}{route_for(loc, slug)}"),
+            ], (loc, slug)
+            crumbs = re.search(r'<div class="breadcrumbs">(.*?)</div>', t, re.S).group(1)
+            assert re.findall(r'<a href="([^"]+)">', crumbs) == [home, hub], (loc, slug, crumbs)
+            assert re.sub(r"<[^>]+>", "", crumbs).split(" / ")[0] == "WidePosterMaker", (loc, slug, crumbs)
+
+
+def test_pdftool_progress_has_accessible_name() -> None:
+    for loc in LOCALES:
+        for slug in PDF_TOOL_SLUGS:
+            t = (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8")
+            tag = re.search(r'<progress id="pt-progress"[^>]*>', t).group(0)
+            assert re.search(r'aria-label="[^"]+"', tag), (loc, slug, tag)
+
+
+def test_llms_txt_mentions_pdf_tools() -> None:
+    text = (DIST / "llms.txt").read_text(encoding="utf-8")
+    summary = next(line for line in text.splitlines() if line.startswith("> "))
+    assert "merge" in summary and "split" in summary and "PDF" in summary, summary
+    for slug in PDF_SLUGS:
+        assert f"{DOMAIN}{route_for('en', slug)}" in text, slug

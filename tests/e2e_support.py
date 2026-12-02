@@ -22,6 +22,11 @@ def site_csp(dist: pathlib.Path) -> str:
 
 
 def run_harness(dist: pathlib.Path, fixtures: pathlib.Path, runner_js: str, timeout: float = 90) -> dict:
+    """Run ``runner_js`` in headless Chrome and return the report it POSTs to /__test__/report.
+
+    Test endpoints for the runner: GET /__test__/requested lists the paths served so far;
+    POST /__test__/go-offline makes every later GET answer 503 (the "offline after load" case).
+    """
     harness = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta http-equiv="Content-Security-Policy" content="{site_csp(dist)}">'
@@ -30,6 +35,8 @@ def run_harness(dist: pathlib.Path, fixtures: pathlib.Path, runner_js: str, time
     )
     report: dict = {}
     done = threading.Event()
+    offline = threading.Event()
+    requested: list[str] = []
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
@@ -47,6 +54,14 @@ def run_harness(dist: pathlib.Path, fixtures: pathlib.Path, runner_js: str, time
 
         def do_GET(self):
             route = self.path.split("?", 1)[0]
+            if offline.is_set():
+                self.send_response(503)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if route == "/__test__/requested":
+                return self._send(json.dumps(requested).encode(), "application/json")
+            requested.append(route)
             if route == "/__test__/harness.html":
                 return self._send(harness.encode(), "text/html; charset=utf-8")
             if route == "/__test__/runner.js":
@@ -63,6 +78,9 @@ def run_harness(dist: pathlib.Path, fixtures: pathlib.Path, runner_js: str, time
             return super().do_GET()
 
         def do_POST(self):
+            if self.path == "/__test__/go-offline":
+                offline.set()
+                return self._send(b'{"ok":true}', "application/json")
             if self.path == "/__test__/report":
                 raw = self.rfile.read(int(self.headers.get("Content-Length", "0")))
                 report.update(json.loads(raw.decode("utf-8")))
