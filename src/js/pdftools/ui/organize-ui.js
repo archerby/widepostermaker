@@ -4,7 +4,7 @@ import { openPdf, PdfToolError, checkAbort } from '../core/pdf-io.js';
 import { baseName, outName } from '../core/names.js';
 import { organizePages } from '../ops/organize.js';
 import { createThumbnailer } from './thumbs.js';
-import { el, button, iconButton } from './dom.js';
+import { el, button, iconButton, focusedAction, restoreFocus } from './dom.js';
 
 export function mountOrganize(shell) {
   const { t, els } = shell;
@@ -57,6 +57,7 @@ export function mountOrganize(shell) {
   }
 
   function render() {
+    const focus = focusedAction(els.files, 'index');
     const grid = el('div', 'pt-pages');
     pages.forEach((p, i) => {
       const fig = el('figure', `pt-page${p.deleted ? ' is-deleted' : ''}`);
@@ -65,17 +66,18 @@ export function mountOrganize(shell) {
       const holder = el('div', `pt-thumb pt-rot-${p.rotate}`);
       holder.dataset.page = String(p.index + 1);
       const bar = el('div', 'pt-page-actions');
+      const n = p.index + 1;
       bar.append(
-        iconButton('←', t('moveLeft'), i === 0, () => move(i, i - 1), 'left'),
-        iconButton('↻', t('rotate'), false, () => {
+        iconButton('←', t('moveLeft', { n }), i === 0, () => move(i, i - 1), 'left'),
+        iconButton('↻', t('rotate', { n }), false, () => {
           p.rotate = (p.rotate + 90) % 360;
           render();
         }, 'rotate'),
-        iconButton(p.deleted ? '↺' : '×', p.deleted ? t('restore') : t('delete'), false, () => {
+        iconButton(p.deleted ? '↺' : '×', p.deleted ? t('restore', { n }) : t('delete', { n }), false, () => {
           p.deleted = !p.deleted;
           render();
         }, 'delete'),
-        iconButton('→', t('moveRight'), i === pages.length - 1, () => move(i, i + 1), 'right'),
+        iconButton('→', t('moveRight', { n }), i === pages.length - 1, () => move(i, i + 1), 'right'),
       );
       fig.append(holder, el('figcaption', 'pt-page-num', String(p.index + 1)), bar);
       fig.addEventListener('dragstart', (e) => {
@@ -97,6 +99,7 @@ export function mountOrganize(shell) {
       pages = fresh();
       render();
     }, { action: 'reset-pages' }));
+    restoreFocus(els.files, focus, 'index');
     const kept = pages.filter((p) => !p.deleted).length;
     shell.setStatus(kept ? t('keptOf', { kept, total: pages.length }) : t('noPagesLeft'), kept ? '' : 'error');
     shell.setRunEnabled(kept > 0);

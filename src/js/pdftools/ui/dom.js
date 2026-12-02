@@ -24,6 +24,37 @@ export function iconButton(symbol, title, disabled, onClick, action = '') {
   return button(symbol, 'pt-icon-btn', onClick, { title, disabled, action });
 }
 
+const OPPOSITE = { up: 'down', down: 'up', left: 'right', right: 'left' };
+
+/**
+ * Remember which action button inside `container` has focus, and in which row (rows carry data-<keyAttr>),
+ * so restoreFocus() can put the focus back after the list is rebuilt.
+ */
+export function focusedAction(container, keyAttr) {
+  const active = container.ownerDocument.activeElement;
+  if (!active?.dataset?.action || !container.contains(active)) return null;
+  const rows = [...container.querySelectorAll(`[data-${keyAttr}]`)];
+  const row = active.closest(`[data-${keyAttr}]`);
+  return { action: active.dataset.action, key: row ? row.dataset[keyAttr] : null, pos: rows.indexOf(row) };
+}
+
+/**
+ * Focus the same action on the same row; if that button is now disabled (the row reached an end) use the
+ * opposite arrow; if the row is gone (removed) use the row now at its position, then "Add more".
+ */
+export function restoreFocus(container, saved, keyAttr) {
+  if (!saved) return;
+  const pick = (scope, action) => scope?.querySelector(`[data-action="${action}"]:not(:disabled)`);
+  if (saved.key === null) {
+    pick(container, saved.action)?.focus();
+    return;
+  }
+  const rows = [...container.querySelectorAll(`[data-${keyAttr}]`)];
+  const row = rows.find((r) => r.dataset[keyAttr] === saved.key) || rows[Math.min(saved.pos, rows.length - 1)];
+  const target = pick(row, saved.action) || pick(row, OPPOSITE[saved.action]) || pick(container, 'add');
+  target?.focus();
+}
+
 export function selectField(id, label, options, value, onChange) {
   const wrap = el('div', 'field');
   const lab = el('label', '', label);

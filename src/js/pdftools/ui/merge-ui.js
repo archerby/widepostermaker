@@ -4,7 +4,7 @@ import { openPdf, PdfToolError } from '../core/pdf-io.js';
 import { baseName } from '../core/names.js';
 import { mergeItems } from '../ops/merge.js';
 import { toEmbeddable } from './image-prep.js';
-import { el, button, iconButton, selectField } from './dom.js';
+import { el, button, iconButton, selectField, focusedAction, restoreFocus } from './dom.js';
 
 export function mountMerge(shell, preset) {
   const { t, els } = shell;
@@ -59,6 +59,7 @@ export function mountMerge(shell, preset) {
   }
 
   function renderList() {
+    const focus = focusedAction(els.files, 'id');
     const ul = el('ul', 'pt-file-list');
     items.forEach((item, i) => {
       const li = el('li', `pt-file${item.error ? ' is-error' : ''}`);
@@ -66,9 +67,9 @@ export function mountMerge(shell, preset) {
       li.draggable = true;
       const actions = el('span', 'pt-file-actions');
       actions.append(
-        iconButton('↑', t('moveUp'), i === 0, () => move(i, i - 1), 'up'),
-        iconButton('↓', t('moveDown'), i === items.length - 1, () => move(i, i + 1), 'down'),
-        iconButton('×', t('remove'), false, () => {
+        iconButton('↑', t('moveUp', { name: item.name }), i === 0, () => move(i, i - 1), 'up'),
+        iconButton('↓', t('moveDown', { name: item.name }), i === items.length - 1, () => move(i, i + 1), 'down'),
+        iconButton('×', t('remove', { name: item.name }), false, () => {
           items.splice(i, 1);
           renderList();
         }, 'remove'),
@@ -89,6 +90,7 @@ export function mountMerge(shell, preset) {
       ul.append(li);
     });
     els.files.replaceChildren(ul, button(t('addMore'), 'btn btn-secondary btn-sm', () => shell.openPicker(), { action: 'add' }));
+    restoreFocus(els.files, focus, 'id');
     shell.setRunEnabled(items.some((x) => !x.error));
   }
 
