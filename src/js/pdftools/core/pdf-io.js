@@ -10,8 +10,27 @@ export class PdfToolError extends Error {
   }
 }
 
-export async function openPdf(bytes) {
-  const { PDFDocument } = await getPdfLib();
+/** Acrobat's rule: a complete PDF has "%%EOF" within its last 1024 bytes. */
+function endsWithEof(bytes) {
+  const from = Math.max(0, bytes.length - 1024);
+  for (let i = bytes.length - 5; i >= from; i -= 1) {
+    if (bytes[i] === 0x25 && bytes[i + 1] === 0x25 && bytes[i + 2] === 0x45 && bytes[i + 3] === 0x4f && bytes[i + 4] === 0x46) return true;
+  }
+  return false;
+}
+
+/**
+ * Load a PDF for the tools. Throws PdfToolError 'encrypted' for any encrypted file, and 'corrupt'
+ * when pdf-lib cannot parse it, it has no pages, or it looks cut off (no %%EOF near the end, or
+ * fewer pages than the page tree's /Count).
+ * @param {Uint8Array|ArrayBuffer} input
+ */
+export async function openPdf(input) {
+  const { PDFDocument, PDFName, PDFNumber } = await getPdfLib();
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  // pdf-lib recovers what it can from a cut-off file, so a truncated upload would otherwise open
+  // with pages or page content missing, or (an unfinished incremental update) as an older revision.
+  if (!endsWithEof(bytes)) throw new PdfToolError('corrupt', 'no %%EOF at the end (truncated?)');
   let doc;
   try {
     doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
@@ -26,16 +45,14 @@ export async function openPdf(bytes) {
     throw new PdfToolError('corrupt', err?.message || String(err));
   }
   if (count === 0) throw new PdfToolError('corrupt', 'no pages');
-  // A cut-off file still "opens": pdf-lib recovers the objects it can find, and the page tree
-  // just lists fewer pages. The root /Count was written for the complete file.
-  const { PDFName, PDFNumber } = await getPdfLib();
+  // Truncation can only lose pages. A missing or too small /Count is a sloppy writer (pdf.js opens it).
   let declared;
   try {
     declared = doc.context.lookup(doc.catalog.Pages().get(PDFName.of('Count')));
-  } catch (err) {
-    throw new PdfToolError('corrupt', err?.message || String(err));
+  } catch {
+    declared = undefined;
   }
-  if (!(declared instanceof PDFNumber) || declared.asNumber() !== count) {
+  if (declared instanceof PDFNumber && count < declared.asNumber()) {
     throw new PdfToolError('corrupt', 'page count mismatch');
   }
   return doc;
