@@ -74,6 +74,8 @@ export function mountOrganize(shell) {
   }
 
   function render() {
+    // A new file is being opened (thumbnailer dropped): the old grid is stale, ignore its clicks.
+    if (!thumbs) return;
     const focus = focusedAction(els.files, 'index');
     const grid = el('div', 'pt-pages');
     pages.forEach((p, i) => {
