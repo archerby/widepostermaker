@@ -1,0 +1,76 @@
+{
+  "slug": "split-pdf",
+  "route": "/es/split-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "split",
+    "preset": ""
+  },
+  "navLabel": "Dividir PDF",
+  "breadcrumbTitle": "Dividir PDF",
+  "title": "Dividir PDF por páginas o tamaño — gratis, sin subir nada",
+  "description": "Divide un PDF por rangos de páginas, cada N páginas o tamaño máximo de archivo, en tu navegador y sin subirlo. Descarga las partes una a una o en un ZIP.",
+  "h1": "Dividir un PDF en archivos separados",
+  "lead": "Dividir PDF por páginas o tamaño es lo que hace esta herramienta: separa un PDF en archivos por rangos de páginas, cada N páginas o con un tamaño máximo por archivo, por ejemplo para que cada parte quepa en el límite de un adjunto de correo. El PDF se divide en tu navegador: no se sube nada, no hay registro ni marca de agua.",
+  "sections": [
+    {
+      "heading": "Cómo dividir un PDF",
+      "listType": "ol",
+      "list": [
+        "Suelta un PDF en la página o pulsa Elegir un PDF. La herramienta trabaja con un PDF cada vez.",
+        "En Dividir por, elige Rangos de páginas, Cada N páginas o Tamaño de archivo, y rellena el campo que aparece.",
+        "Pulsa Dividir PDF.",
+        "Descarga cada parte con su botón Descargar, o pulsa Descargar todo en ZIP cuando haya varias."
+      ]
+    },
+    {
+      "heading": "Tres formas de dividir",
+      "paragraphs": [
+        "Rangos de páginas: escribe páginas y rangos separados por comas, por ejemplo 1-3, 5, 8-. Aquí 8- significa de la página 8 al final. Con Un archivo por rango, un PDF de 12 páginas da tres archivos: páginas 1–3, página 5 y páginas 8–12, con nombres como contrato_p1-3.pdf. Con Todas las páginas elegidas en un solo archivo, obtienes un único PDF de 9 páginas; las páginas aparecen en el orden en que las escribiste, y una página escrita dos veces aparece dos veces.",
+        "Cada N páginas: cada archivo recibe N páginas, y el último puede ser más corto. Un PDF de 25 páginas dividido cada 10 páginas da las páginas 1–10, 11–20 y 21–25. Escribe 1 para obtener un archivo por página.",
+        "Tamaño de archivo: indica los MB máximos por archivo. Cada parte es la tirada de páginas más larga, desde donde terminó la parte anterior, que todavía cabe bajo el límite. Las partes pueden salir más pequeñas de lo esperado, porque las fuentes y las imágenes que usan muchas páginas se copian en cada parte. Una página que por sí sola supera el límite recibe su propio archivo y queda marcada en los resultados.",
+        "Para imprimir una página grande en varias hojas, usa mejor el divisor de PDF en póster: reparte una página en mosaico para imprimirla, en lugar de cortar el documento en archivos."
+      ]
+    },
+    {
+      "heading": "Qué pasa con tus archivos",
+      "paragraphs": [
+        "La división se ejecuta en esta pestaña del navegador con pdf-lib, una biblioteca PDF de JavaScript de código abierto. El PDF se lee en la memoria de la pestaña, las partes se construyen allí y el ZIP también se crea en la pestaña. No se sube nada; la pestaña Red del navegador no muestra ninguna petición con tu archivo. Tu PDF original no se modifica, y todo desaparece de la memoria al cerrar la pestaña."
+      ]
+    },
+    {
+      "heading": "Límites",
+      "paragraphs": [
+        "Los PDF cifrados o con restricciones se rechazan, incluidos los que se abren sin contraseña pero impiden editar. Abre el archivo en un lector de PDF, elige Imprimir → Guardar como PDF y usa la copia guardada. Los archivos muy grandes —cientos de megabytes— pueden agotar la memoria del navegador, sobre todo en un móvil, y dividir por tamaño tarda más que los otros modos porque hay que construir cada parte candidata para medirla.",
+        "Los enlaces que saltan a otra página dentro del PDF se eliminan del resultado, porque apuntarían a páginas que ya no están; los enlaces a sitios web siguen funcionando."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Se suben mis archivos?",
+      "a": "No. El PDF se divide dentro de la pestaña de tu navegador y nunca se envía a un servidor."
+    },
+    {
+      "q": "¿Es gratis?",
+      "a": "Sí. Sin registro, sin marca de agua en las partes y sin límite de páginas por nuestra parte."
+    },
+    {
+      "q": "¿Funciona sin conexión?",
+      "a": "Sí, una vez cargada la página. Puedes desconectarte y seguir dividiendo PDF en la misma pestaña."
+    },
+    {
+      "q": "¿Cómo escribo los rangos de páginas?",
+      "a": "Separa páginas y rangos con comas: 1-3, 5, 8-. Un rango es primera-última, un número suelto es una página, y un número seguido de un guion llega hasta la última página. Los espacios se ignoran."
+    },
+    {
+      "q": "¿Puedo descargar todas las partes a la vez?",
+      "a": "Sí. Cuando la división produce más de un archivo, pulsa Descargar todo en ZIP para guardar todas las partes en un solo archivo ZIP."
+    }
+  ],
+  "related": [
+    "delete-pdf-pages",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

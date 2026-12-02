@@ -1,0 +1,77 @@
+{
+  "slug": "delete-pdf-pages",
+  "route": "/es/delete-pdf-pages/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "organize",
+    "preset": ""
+  },
+  "navLabel": "Eliminar páginas de un PDF",
+  "breadcrumbTitle": "Eliminar páginas de un PDF",
+  "title": "Eliminar páginas de un PDF, girar y reordenar — sin subir",
+  "description": "Elimina páginas de un PDF, gira las que están de lado y reordénalas en tu navegador, sin subir nada. Gratis, sin registro y sin marca de agua.",
+  "h1": "Eliminar páginas de un PDF, girarlas y reordenarlas",
+  "lead": "Eliminar páginas de un PDF es cuestión de un clic: quita las páginas en blanco o que sobran, endereza las que están de lado o boca abajo y cambia el orden, todo sobre miniaturas y en tu navegador. No se sube nada, no hay registro ni marca de agua, y el resultado se guarda como un PDF nuevo.",
+  "sections": [
+    {
+      "heading": "Cómo eliminar páginas de un PDF",
+      "listType": "ol",
+      "list": [
+        "Suelta un PDF en la página o pulsa Elegir un PDF. Aparece una miniatura por cada página.",
+        "Pulsa × en las páginas que quieras eliminar, ↻ en las que haya que girar, y arrastra las páginas a otra posición.",
+        "Mira el contador, por ejemplo «Se guardarán 10 de 12 páginas».",
+        "Pulsa Guardar PDF.",
+        "Pulsa Descargar. El archivo nuevo toma el nombre del original, por ejemplo escaneo_edited.pdf."
+      ]
+    },
+    {
+      "heading": "Eliminar, girar, reordenar",
+      "paragraphs": [
+        "Eliminar: × deja la página en gris en lugar de quitarla de golpe, para que veas qué se irá. Pulsa Restaurar para recuperarla; nada es definitivo hasta que guardas. Debe quedar al menos una página.",
+        "Girar: ↻ suma 90° en sentido horario a la rotación actual de la página. Una página que ya está girada 90° pasa a 180°, y cuatro clics la devuelven a como estaba.",
+        "Reordenar: arrastra una miniatura a otro lugar, o usa los botones ← y →, que también funcionan con el teclado y en un móvil. Restablecer todo deshace todas las eliminaciones, giros y movimientos.",
+        "Ejemplo: un escaneo de 12 páginas tiene la página 4 en blanco y, en la página 9, una tabla apaisada que se lee de lado. Elimina la página 4, pulsa ↻ una o tres veces en la página 9 hasta que se lea bien, y guarda un PDF de 11 páginas."
+      ]
+    },
+    {
+      "heading": "Qué pasa con tus archivos",
+      "paragraphs": [
+        "El PDF se lee y las miniaturas se dibujan dentro de esta pestaña del navegador; el PDF nuevo se construye allí con pdf-lib, una biblioteca PDF de JavaScript de código abierto. No se sube nada: la pestaña Red del navegador no muestra ninguna petición con tu archivo. Tu PDF original no se modifica, y todo desaparece de la memoria al cerrar la pestaña. Tras guardar, un enlace «Imprimir como póster» lleva al creador de pósteres."
+      ]
+    },
+    {
+      "heading": "Límites",
+      "paragraphs": [
+        "Los PDF cifrados o con restricciones se rechazan, incluidos los que se abren sin contraseña pero impiden editar. Abre el archivo en un lector de PDF, elige Imprimir → Guardar como PDF y usa la copia guardada. Los archivos muy grandes —cientos de megabytes— pueden agotar la memoria del navegador, sobre todo en un móvil. Las miniaturas se dibujan a medida que te desplazas, así que los documentos largos pueden tardar un momento en rellenarse.",
+        "Los enlaces que saltan a otra página dentro del PDF se eliminan del resultado, porque apuntarían a páginas que ya no están; los enlaces a sitios web siguen funcionando."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Se suben mis archivos?",
+      "a": "No. El PDF se abre, se edita y se guarda dentro de la pestaña de tu navegador; nunca llega a un servidor."
+    },
+    {
+      "q": "¿Es gratis?",
+      "a": "Sí. Sin registro, sin marca de agua en el PDF guardado y sin límite de páginas por nuestra parte."
+    },
+    {
+      "q": "¿Funciona sin conexión?",
+      "a": "Sí, una vez cargada la página. Puedes desconectarte y seguir editando PDF en la misma pestaña."
+    },
+    {
+      "q": "¿Girar una página reduce su calidad?",
+      "a": "No. Girar solo cambia el ajuste de rotación de la página dentro del PDF; el texto, las imágenes y los dibujos no se vuelven a dibujar ni a comprimir."
+    },
+    {
+      "q": "¿Puedo deshacer una página eliminada?",
+      "a": "Sí, hasta que guardes: pulsa Restaurar en la página en gris, o Restablecer todo para empezar de nuevo. El archivo original nunca se modifica, así que también puedes volver a cargarlo."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "jpg-to-pdf"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "jpg-to-pdf",
+  "route": "/es/jpg-to-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "merge",
+    "preset": "images"
+  },
+  "navLabel": "JPG a PDF",
+  "breadcrumbTitle": "JPG a PDF",
+  "title": "JPG a PDF: junta imágenes en un solo PDF, sin subir nada",
+  "description": "Convierte imágenes JPG, PNG y WebP en un solo PDF en tu navegador, sin subirlas. Elige tamaño de imagen, A4 o US Letter y márgenes. Gratis y sin registro.",
+  "h1": "JPG a PDF: junta fotos y escaneos en un solo PDF",
+  "lead": "JPG a PDF sin subir tus imágenes: convierte fotos JPG, imágenes del móvil y escaneos en un único PDF. Suelta las imágenes, define el orden y el tamaño de página, y pulsa Crear PDF; es gratis, sin registro y sin marca de agua.",
+  "sections": [
+    {
+      "heading": "Cómo convertir JPG a PDF",
+      "listType": "ol",
+      "list": [
+        "Suelta las imágenes en la página o pulsa Elegir archivos. Puedes mezclar JPG, PNG, WebP y PDF en la misma lista.",
+        "Ponlas en orden arrastrando o con los botones ↑ y ↓. × quita una imagen.",
+        "Elige Tamaño de página para las imágenes, Orientación y Margen.",
+        "Pulsa Crear PDF.",
+        "Pulsa Descargar para guardar el PDF. Cada imagen se convierte en una página."
+      ]
+    },
+    {
+      "heading": "Tamaño de página, orientación y márgenes",
+      "paragraphs": [
+        "Igual que la imagen hace que cada página tenga exactamente el tamaño de su imagen a 96 ppp: un píxel pasa a ser 0,75 puntos. A4 (210 × 297 mm) y US Letter (8,5 × 11 pulgadas) dan páginas que se imprimen con normalidad; la imagen se escala para caber dentro de la página y se centra, sin deformarla ni recortarla.",
+        "Orientación decide hacia dónde miran las páginas A4 y US Letter. Según la imagen usa horizontal para las imágenes anchas y vertical para las altas o cuadradas; Vertical y Horizontal fuerzan una sola dirección en todas las páginas. Margen deja un borde vacío de 10 mm por todos los lados; Sin margen permite que la imagen llegue a los bordes de la página. Con Igual que la imagen, el margen se añade alrededor de la imagen.",
+        "Ejemplo práctico: una foto de 4000 × 3000 px. En A4 con Según la imagen, la página pasa a ser A4 horizontal (297 × 210 mm) y la foto se escala para caber: sin margen ocupa los 210 mm de alto completos y mide 280 mm de ancho, centrada entre dos franjas vacías de 8,5 mm. Con Igual que la imagen, la página mide 4000 × 3000 px a 96 ppp = 3000 × 2250 pt ≈ 1058 × 794 mm, más grande que una hoja A1. En pantalla no importa, pero para una impresora doméstica elige A4 o US Letter."
+      ]
+    },
+    {
+      "heading": "Qué pasa con tus archivos",
+      "paragraphs": [
+        "El PDF se arma dentro de la pestaña de tu navegador con pdf-lib, una biblioteca PDF de código abierto. Los JPEG derechos se incrustan sin recomprimir y los PNG se guardan sin pérdidas, así que el PDF conserva toda su calidad. Las fotos de móvil con etiqueta de rotación EXIF se enderezan, y las imágenes WebP, GIF, AVIF y BMP se convierten antes a JPEG de alta calidad; en estas, las zonas transparentes pasan a blanco.",
+        "No se sube nada: la pestaña Red del navegador no muestra ninguna petición con tus imágenes. Tus archivos de imagen no se modifican, y todo desaparece de la memoria al cerrar la pestaña."
+      ]
+    },
+    {
+      "heading": "Límites",
+      "paragraphs": [
+        "Como las fotos no se recomprimen, el PDF pesa aproximadamente lo mismo que todas las imágenes juntas: veinte fotos de 5 MB dan un PDF de unos 100 MB. Los lotes muy grandes —cientos de megabytes— pueden agotar la memoria del navegador, sobre todo en un móvil; en ese caso, haz varios PDF más pequeños.",
+        "Los PDF cifrados o con restricciones que haya en la lista se rechazan; abre ese archivo en un lector de PDF, usa Imprimir → Guardar como PDF y añade la copia guardada."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Se suben mis archivos?",
+      "a": "No. Las imágenes se leen y se convierten en PDF dentro de la pestaña de tu navegador; ningún archivo se envía a un servidor."
+    },
+    {
+      "q": "¿Es gratis?",
+      "a": "Sí. Sin registro, sin marca de agua y sin límite de imágenes por nuestra parte."
+    },
+    {
+      "q": "¿Funciona sin conexión?",
+      "a": "Sí, una vez cargada la página. Puedes desconectarte de internet y seguir convirtiendo imágenes en la misma pestaña."
+    },
+    {
+      "q": "¿Pierde calidad la imagen al convertir JPG a PDF?",
+      "a": "No en los JPEG derechos, que se incrustan byte por byte, ni en los PNG, que se guardan sin pérdidas. Las fotos de móvil giradas y las imágenes WebP, GIF, AVIF o BMP se vuelven a codificar una vez como JPEG de alta calidad."
+    },
+    {
+      "q": "¿Por qué la página de mi PDF es tan grande?",
+      "a": "Con Igual que la imagen, una foto de cámara se convierte en una página de aproximadamente un metro de ancho. Elige A4 o US Letter para obtener páginas que se imprimen a tamaño normal."
+    }
+  ],
+  "related": [
+    "merge-pdf",
+    "delete-pdf-pages",
+    "print-large-image-on-multiple-pages"
+  ]
+}

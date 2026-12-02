@@ -1,0 +1,62 @@
+{
+  "slug": "pdf-tools",
+  "route": "/es/pdf-tools/",
+  "template": "hub",
+  "hubCards": [
+    "merge-pdf",
+    "jpg-to-pdf",
+    "split-pdf",
+    "delete-pdf-pages",
+    ""
+  ],
+  "navLabel": "Herramientas PDF",
+  "breadcrumbTitle": "Herramientas PDF",
+  "title": "Herramientas PDF gratis: sin subir tus archivos",
+  "description": "Une PDF, convierte JPG a PDF, divide y elimina o gira páginas en tu navegador. Sin subir archivos, sin registro, sin marca de agua y sin conexión.",
+  "h1": "Herramientas PDF gratis que funcionan en tu navegador",
+  "lead": "Une PDF, convierte fotos a PDF, divide un PDF en archivos separados y elimina, gira o reordena páginas. Cada herramienta se ejecuta dentro de la pestaña de tu navegador: no se sube nada, no hay cuenta y el resultado no lleva marca de agua.",
+  "sections": [
+    {
+      "heading": "Por qué importa que no se suba nada",
+      "paragraphs": [
+        "La mayoría de los servicios PDF en línea suben tu archivo y lo procesan en su servidor. Si se trata de un contrato, un informe médico, una declaración de impuestos o un documento de identidad escaneado, eso significa una copia más de un documento privado en un ordenador que no controlas.",
+        "Estas herramientas usan pdf-lib, una biblioteca de código abierto, para hacer el trabajo en tu propio dispositivo. Puedes comprobarlo en la pestaña Red (Network) del navegador: ninguna petición lleva tus archivos. Cuando la página ya se ha cargado, las herramientas siguen funcionando sin conexión a internet. Tus archivos originales no se modifican nunca; cada resultado es un archivo nuevo. El sitio es de código abierto con licencia MIT, y el enlace a GitHub está en el pie de página."
+      ]
+    },
+    {
+      "heading": "¿Qué herramienta necesito?",
+      "listType": "ul",
+      "list": [
+        "Juntar varios PDF, o PDF e imágenes, en un solo archivo: Unir PDF.",
+        "Convertir fotos y escaneos en un único PDF: JPG a PDF.",
+        "Sacar unas cuantas páginas, cortar un PDF cada N páginas o mantener cada archivo por debajo del límite de tamaño de un correo: Dividir PDF.",
+        "Quitar páginas en blanco o que sobran, girar las que están de lado o cambiar el orden de las páginas: Eliminar páginas de un PDF.",
+        "Imprimir una página grande repartida en varias hojas A4 o US Letter: el creador de pósteres."
+      ]
+    },
+    {
+      "heading": "Imprimir páginas grandes",
+      "paragraphs": [
+        "Dividir PDF reparte un documento en archivos separados. Para imprimir una sola página grande —un plano, un mapa o un póster A1— en muchas hojas pequeñas, usa el creador de pósteres: corta la página a escala real, con marcas de corte y solapes para pegar. Después de unir o editar un PDF aquí, el panel de resultados muestra un enlace «Imprimir como póster» que lleva al creador de pósteres."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Son realmente gratis estas herramientas PDF?",
+      "a": "Sí. Sin registro, sin plan de pago y sin marca de agua."
+    },
+    {
+      "q": "¿Se suben mis archivos a algún sitio?",
+      "a": "No. Cada herramienta lee y escribe los archivos dentro de la pestaña de tu navegador. Al cerrar la pestaña, los archivos desaparecen de la memoria."
+    },
+    {
+      "q": "¿Puedo usar las herramientas sin conexión?",
+      "a": "Sí. Abre la página de la herramienta mientras estás conectado; una vez cargada, puedes desconectarte y seguir trabajando en esa misma pestaña."
+    },
+    {
+      "q": "¿Puedo usar PDF con contraseña o con restricciones?",
+      "a": "No. Los PDF cifrados se rechazan, incluidos los que se abren sin contraseña pero impiden editar, y las herramientas no quitan contraseñas. Abre el archivo en un lector de PDF, elige Imprimir → Guardar como PDF y usa la copia guardada."
+    }
+  ]
+}
