@@ -1,8 +1,11 @@
 /**
  * JPEG re-encoder for recompressImages, built on createImageBitmap + canvas. Browser only: runs in the
  * compress worker (OffscreenCanvas) or on the page (OffscreenCanvas if present, else a <canvas>).
- * EXIF orientation inside a JPEG stream is ignored, as PDF viewers ignore it.
+ * EXIF orientation inside a JPEG stream is ignored, as PDF viewers ignore it: the tag is reset to 1
+ * before decoding, because Chrome applies it even with imageOrientation 'none' (kept for old browsers).
  */
+import { withoutExifOrientation } from '../../exif.js';
+
 function toImageData(pixels, comps, width, height) {
   const rgba = new Uint8ClampedArray(width * height * 4);
   for (let i = 0, j = 0, o = 0; i < width * height; i += 1, j += comps, o += 4) {
@@ -38,7 +41,7 @@ async function encodeJpeg(canvas, quality) {
 export function canvasCodec({ offscreen = true } = {}) {
   return {
     async encode({ kind, bytes, pixels, comps, width, height, targetWidth, targetHeight, quality }) {
-      const source = kind === 'jpeg' ? new Blob([bytes], { type: 'image/jpeg' }) : toImageData(pixels, comps, width, height);
+      const source = kind === 'jpeg' ? new Blob([withoutExifOrientation(bytes)], { type: 'image/jpeg' }) : toImageData(pixels, comps, width, height);
       const bitmap = await createImageBitmap(source, {
         imageOrientation: 'none',
         premultiplyAlpha: 'none',
