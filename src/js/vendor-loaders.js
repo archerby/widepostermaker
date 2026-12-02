@@ -5,6 +5,7 @@
 
 let pdfLibPromise = null;
 let pdfJsPromise = null;
+let sharedWorker = null;
 
 export function getPdfLib() {
   if (!pdfLibPromise) {
@@ -21,4 +22,15 @@ export function getPdfJs() {
     });
   }
   return pdfJsPromise;
+}
+
+/**
+ * One long-lived pdf.js worker for documents opened with `loadPdfDocument(bytes, { worker })`.
+ * Creating it starts the worker script download, so calling this early keeps pdf.js usable offline
+ * after the page has loaded; destroying a document opened with it leaves the worker running.
+ */
+export async function getPdfWorker() {
+  const pdfjs = await getPdfJs();
+  if (!sharedWorker || sharedWorker.destroyed) sharedWorker = new pdfjs.PDFWorker();
+  return sharedWorker;
 }

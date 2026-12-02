@@ -1,8 +1,9 @@
 /** Lazy page thumbnails: pages render only when their holder scrolls near the viewport; canvases are cached. */
 import { loadPdfDocument } from '../../pdf-reader.js';
+import { getPdfWorker } from '../../vendor-loaders.js';
 
 export async function createThumbnailer(bytes, maxSide = 220) {
-  const reader = await loadPdfDocument(bytes);
+  const reader = await loadPdfDocument(bytes, { worker: await getPdfWorker() });
   const cache = new Map();
   const queue = [];
   let busy = false;

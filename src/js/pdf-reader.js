@@ -7,11 +7,14 @@ import { getPdfJs } from './vendor-loaders.js';
 
 /**
  * Load a PDF from Uint8Array using a sliced copy so the caller's buffer is never detached.
+ * Without `worker` pdf.js starts (and on destroy() stops) a worker of its own for this document;
+ * with a shared `PDFWorker` (see getPdfWorker) the document uses it and destroy() leaves it running.
  */
-export async function loadPdfDocument(uint8Array) {
+export async function loadPdfDocument(uint8Array, { worker = null } = {}) {
   const pdfjs = await getPdfJs();
   const dataCopy = uint8Array.slice();
   const loadingTask = pdfjs.getDocument({
+    ...(worker ? { worker } : {}),
     data: dataCopy,
     useSystemFonts: true,
     isEvalSupported: false,
