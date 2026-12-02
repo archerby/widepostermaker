@@ -118,13 +118,15 @@
         "merge": "PDF, JPG, PNG, WebP — tyle plików, ile chcesz. Nic nie jest wysyłane.",
         "images": "JPG, PNG, WebP lub PDF, w dowolnej kolejności. Nic nie jest wysyłane.",
         "split": "Jeden plik PDF naraz. Nic nie jest wysyłane.",
-        "organize": "Jeden plik PDF naraz. Nic nie jest wysyłane."
+        "organize": "Jeden plik PDF naraz. Nic nie jest wysyłane.",
+        "compress": "Jeden lub kilka plików PDF. Nic nie jest wysyłane."
       },
       "run": {
         "merge": "Połącz PDF",
         "images": "Utwórz PDF",
         "split": "Podziel PDF",
-        "organize": "Zapisz PDF"
+        "organize": "Zapisz PDF",
+        "compress": "Kompresuj PDF"
       },
       "startOver": "Zacznij od nowa",
       "progressAria": "Postęp",
@@ -142,7 +144,8 @@
           "title": "Za darmo, bez znaku wodnego",
           "body": "Bez rejestracji, bez znaku wodnego na wyniku, bez sztucznych limitów plików. Otwarty kod na licencji MIT."
         }
-      ]
+      ],
+      "dropTitlePdfs": "Upuść tutaj pliki PDF"
     },
     "js": {
       "addMore": "Dodaj kolejne pliki",
@@ -205,7 +208,16 @@
       "resetAll": "Zresetuj wszystko",
       "keptOf": "Zapisanych zostanie {kept} z {total} stron.",
       "noPagesLeft": "Wszystkie strony usunięto. Zostaw przynajmniej jedną.",
-      "readingPages": "Wczytuję strony…"
+      "readingPages": "Wczytuję strony…",
+      "levelLabel": "Poziom kompresji",
+      "level1": "Lekka — obrazy 150 dpi, najlepsza jakość",
+      "level2": "Zalecana — obrazy 110 dpi, dobrze na ekranie i na papierze",
+      "level3": "Mocna — obrazy 72 dpi, najmniejszy plik z zaznaczalnym tekstem",
+      "level4": "Maksymalna — każda strona staje się obrazem 100 dpi",
+      "rasterWarning": "Tekst stanie się obrazem: nie da się go zaznaczyć ani przeszukać, a linki i pola formularzy znikną.",
+      "alreadyOptimized": "Już zoptymalizowany: kompresja nie zmniejszy pliku, więc nie ma czego pobrać.",
+      "savedPct": "mniejszy o {pct}%",
+      "compressFirst": "Najpierw skompresuj PDF"
     }
   },
   "footer": {

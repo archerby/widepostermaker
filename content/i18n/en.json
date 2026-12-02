@@ -118,13 +118,15 @@
         "merge": "PDF, JPG, PNG, WebP — as many as you like. Nothing is uploaded.",
         "images": "JPG, PNG, WebP or PDF, in any order. Nothing is uploaded.",
         "split": "One PDF at a time. Nothing is uploaded.",
-        "organize": "One PDF at a time. Nothing is uploaded."
+        "organize": "One PDF at a time. Nothing is uploaded.",
+        "compress": "One or more PDFs. Nothing is uploaded."
       },
       "run": {
         "merge": "Merge PDF",
         "images": "Create PDF",
         "split": "Split PDF",
-        "organize": "Save PDF"
+        "organize": "Save PDF",
+        "compress": "Compress PDF"
       },
       "startOver": "Start over",
       "progressAria": "Progress",
@@ -142,7 +144,8 @@
           "title": "Free, No Watermark",
           "body": "No sign-up, no watermark on the result, no artificial file limits. Open source under the MIT license."
         }
-      ]
+      ],
+      "dropTitlePdfs": "Drop PDFs here"
     },
     "js": {
       "addMore": "Add more files",
@@ -205,7 +208,16 @@
       "resetAll": "Reset all",
       "keptOf": "{kept} of {total} pages will be saved.",
       "noPagesLeft": "All pages are deleted. Keep at least one.",
-      "readingPages": "Reading pages…"
+      "readingPages": "Reading pages…",
+      "levelLabel": "Compression level",
+      "level1": "Light — images at 150 dpi, best quality",
+      "level2": "Recommended — images at 110 dpi, fine on screen and paper",
+      "level3": "Strong — images at 72 dpi, smallest file with selectable text",
+      "level4": "Maximum — every page becomes a 100 dpi image",
+      "rasterWarning": "Text becomes an image: it can no longer be selected or searched, and links and form fields are lost.",
+      "alreadyOptimized": "Already optimized: compressing it would not make it smaller, so there is nothing to download.",
+      "savedPct": "{pct}% smaller",
+      "compressFirst": "Compress the PDF first"
     }
   },
   "footer": {

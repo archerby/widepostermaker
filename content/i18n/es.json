@@ -118,13 +118,15 @@
         "merge": "PDF, JPG, PNG, WebP: todos los que quieras. No se sube nada.",
         "images": "JPG, PNG, WebP o PDF, en cualquier orden. No se sube nada.",
         "split": "Un PDF cada vez. No se sube nada.",
-        "organize": "Un PDF cada vez. No se sube nada."
+        "organize": "Un PDF cada vez. No se sube nada.",
+        "compress": "Uno o varios PDF. No se sube nada."
       },
       "run": {
         "merge": "Unir PDF",
         "images": "Crear PDF",
         "split": "Dividir PDF",
-        "organize": "Guardar PDF"
+        "organize": "Guardar PDF",
+        "compress": "Comprimir PDF"
       },
       "startOver": "Empezar de nuevo",
       "progressAria": "Progreso",
@@ -142,7 +144,8 @@
           "title": "Gratis y sin marca de agua",
           "body": "Sin registro, sin marca de agua en el resultado y sin límites artificiales de archivos. Código abierto con licencia MIT."
         }
-      ]
+      ],
+      "dropTitlePdfs": "Suelta aquí los PDF"
     },
     "js": {
       "addMore": "Añadir más archivos",
@@ -205,7 +208,16 @@
       "resetAll": "Restablecer todo",
       "keptOf": "Se guardarán {kept} de {total} páginas.",
       "noPagesLeft": "Se han eliminado todas las páginas. Conserva al menos una.",
-      "readingPages": "Leyendo páginas…"
+      "readingPages": "Leyendo páginas…",
+      "levelLabel": "Nivel de compresión",
+      "level1": "Ligera — imágenes a 150 ppp, máxima calidad",
+      "level2": "Recomendada — imágenes a 110 ppp, bien en pantalla y en papel",
+      "level3": "Fuerte — imágenes a 72 ppp, el archivo más pequeño con texto seleccionable",
+      "level4": "Máxima — cada página se convierte en una imagen de 100 ppp",
+      "rasterWarning": "El texto se convierte en imagen: ya no se podrá seleccionar ni buscar, y se pierden los enlaces y los campos de formulario.",
+      "alreadyOptimized": "Ya está optimizado: comprimirlo no lo haría más pequeño, así que no hay nada que descargar.",
+      "savedPct": "{pct} % más pequeño",
+      "compressFirst": "Comprime primero el PDF"
     }
   },
   "footer": {

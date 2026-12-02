@@ -118,13 +118,15 @@
         "merge": "PDF, JPG, PNG, WebP – beliebig viele. Es wird nichts hochgeladen.",
         "images": "JPG, PNG, WebP oder PDF, in beliebiger Reihenfolge. Es wird nichts hochgeladen.",
         "split": "Jeweils ein PDF. Es wird nichts hochgeladen.",
-        "organize": "Jeweils ein PDF. Es wird nichts hochgeladen."
+        "organize": "Jeweils ein PDF. Es wird nichts hochgeladen.",
+        "compress": "Eine oder mehrere PDFs. Nichts wird hochgeladen."
       },
       "run": {
         "merge": "PDF zusammenfügen",
         "images": "PDF erstellen",
         "split": "PDF teilen",
-        "organize": "PDF speichern"
+        "organize": "PDF speichern",
+        "compress": "PDF komprimieren"
       },
       "startOver": "Neu beginnen",
       "progressAria": "Fortschritt",
@@ -142,7 +144,8 @@
           "title": "Kostenlos, ohne Wasserzeichen",
           "body": "Keine Anmeldung, kein Wasserzeichen im Ergebnis, keine künstlichen Dateigrenzen. Open Source unter der MIT-Lizenz."
         }
-      ]
+      ],
+      "dropTitlePdfs": "PDFs hier ablegen"
     },
     "js": {
       "addMore": "Weitere Dateien hinzufügen",
@@ -205,7 +208,16 @@
       "resetAll": "Alles zurücksetzen",
       "keptOf": "{kept} von {total} Seiten werden gespeichert.",
       "noPagesLeft": "Alle Seiten sind gelöscht. Behalten Sie mindestens eine.",
-      "readingPages": "Seiten werden gelesen…"
+      "readingPages": "Seiten werden gelesen…",
+      "levelLabel": "Komprimierungsstufe",
+      "level1": "Leicht — Bilder mit 150 dpi, beste Qualität",
+      "level2": "Empfohlen — Bilder mit 110 dpi, gut für Bildschirm und Druck",
+      "level3": "Stark — Bilder mit 72 dpi, kleinste Datei mit markierbarem Text",
+      "level4": "Maximal — jede Seite wird ein Bild mit 100 dpi",
+      "rasterWarning": "Text wird zum Bild: Er lässt sich nicht mehr markieren oder durchsuchen, Links und Formularfelder gehen verloren.",
+      "alreadyOptimized": "Bereits optimiert: Komprimieren macht die Datei nicht kleiner, daher gibt es nichts herunterzuladen.",
+      "savedPct": "{pct} % kleiner",
+      "compressFirst": "PDF zuerst komprimieren"
     }
   },
   "footer": {
