@@ -1237,9 +1237,12 @@ th {
 .pt-radio { border: 0; padding: 0; margin: 0; }
 .pt-radio legend { font-weight: 600; margin-bottom: 6px; }
 .pt-radio-option { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+/* radios are inside .field, whose text-input rule (width 100%, 44px) must not reach them */
+.pt-radio .pt-radio-option { font-size: 0.95rem; font-weight: 400; color: var(--ink); cursor: pointer; }
+.pt-radio .pt-radio-option input[type="radio"] { flex: none; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; }
 .pt-options .pt-levels { grid-column: 1 / -1; }
 .pt-levels .pt-radio-option { align-items: flex-start; padding: 6px 0; }
-.pt-levels .pt-radio-option input { margin-top: 3px; }
+.pt-levels .pt-radio-option input[type="radio"] { margin-top: 2px; }
 .pt-options .pt-raster-warning { grid-column: 1 / -1; margin: 0; }
 .pt-result.no-download .pt-result-note { color: var(--muted); }
 .pt-result-note a { white-space: nowrap; }
