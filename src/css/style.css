@@ -1264,14 +1264,18 @@ th {
 .pt-page.is-dragging { opacity: 0.5; }
 .pt-thumb {
   --thumb-w: 120px; --thumb-h: 160px;
-  width: var(--thumb-w); height: var(--thumb-h); display: grid; place-items: center; overflow: hidden; background: var(--surface);
+  position: relative; width: var(--thumb-w); height: var(--thumb-h); overflow: hidden; background: var(--surface);
 }
-.pt-thumb canvas { max-width: var(--thumb-w); max-height: var(--thumb-h); box-shadow: var(--shadow); transition: transform 0.15s ease; }
+/* centred on the box's middle, so a rotation turns it in place */
+.pt-thumb canvas {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  max-width: var(--thumb-w); max-height: var(--thumb-h); box-shadow: var(--shadow); transition: transform 0.15s ease;
+}
 /* a quarter turn swaps the sides, so size the canvas for the swapped box before rotating it */
 .pt-rot-90 canvas, .pt-rot-270 canvas { max-width: var(--thumb-h); max-height: var(--thumb-w); }
-.pt-rot-90 canvas { transform: rotate(90deg); }
-.pt-rot-180 canvas { transform: rotate(180deg); }
-.pt-rot-270 canvas { transform: rotate(270deg); }
+.pt-rot-90 canvas { transform: translate(-50%, -50%) rotate(90deg); }
+.pt-rot-180 canvas { transform: translate(-50%, -50%) rotate(180deg); }
+.pt-rot-270 canvas { transform: translate(-50%, -50%) rotate(270deg); }
 .pt-page-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
 @media (max-width: 520px) {
   .pt-file { grid-template-columns: 1fr; }

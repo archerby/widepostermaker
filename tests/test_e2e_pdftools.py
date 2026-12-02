@@ -220,6 +220,10 @@ def fx(tmp_path_factory: pytest.TempPathFactory) -> pathlib.Path:
     _pdf_with_markers(fx / "ten.pdf", [f"T{i}" for i in range(1, 11)])
     _pdf_with_markers(fx / "four.pdf", ["F1", "F2", "F3", "F4"])
     _pdf_with_markers(fx / "six.pdf", [f"S{i}" for i in range(1, 7)])
+    land = fitz.open()
+    land.new_page(width=842, height=595).insert_text((72, 120), "L1", fontsize=48)
+    land.save(fx / "land.pdf")
+    land.close()
     _jpeg(fx / "photo.jpg", 1200, 800)
     _jpeg(fx / "rot6.jpg", 800, 1200, exif_orientation=6)
     writer = pypdf.PdfWriter(clone_from=str(fx / "b.pdf"))
@@ -466,9 +470,20 @@ async function main() {
   await sleep(400);
   const holder = phone.doc.querySelector('.pt-page[data-index="0"] .pt-thumb');
   const canvas = await waitFor(() => holder.querySelector('canvas'), 'rotated thumbnail');
-  const h = holder.getBoundingClientRect();
-  const c = canvas.getBoundingClientRect();
-  rep.rotated = { holder: [h.left, h.top, h.right, h.bottom], canvas: [c.left, c.top, c.right, c.bottom] };
+  const box = (node) => { const r = node.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+  rep.rotated = { holder: box(holder), canvas: box(canvas) };
+  phone.frame.remove();
+
+  // a landscape page turned a quarter: the right size and centred in the box
+  const wide = await openPage('/delete-pdf-pages/');
+  await setFiles(wide, [['land.pdf', 'application/pdf']]);
+  await waitFor(() => wide.doc.querySelector('.pt-page[data-index="0"] canvas'), 'landscape thumbnail');
+  wide.doc.querySelector('.pt-page[data-index="0"] [data-action="rotate"]').click();
+  await sleep(400);
+  rep.rotatedLandscape = {
+    holder: box(wide.doc.querySelector('.pt-page[data-index="0"] .pt-thumb')),
+    canvas: box(wide.doc.querySelector('.pt-page[data-index="0"] canvas')),
+  };
   return rep;
 }
 report(main);
@@ -524,6 +539,7 @@ def test_phone_layout_notices_and_rotated_thumbnails(fx: pathlib.Path) -> None:
     assert rep["phone"]["scrollW"] <= rep["phone"]["clientW"], rep["phone"]
     assert rep["minButton"] >= 32, rep["minButton"]
     assert "one PDF at a time" in rep["workspaceText"]
-    hl, ht, hr, hb = rep["rotated"]["holder"]
-    cl, ct, cr, cb = rep["rotated"]["canvas"]
-    assert cl >= hl - 1 and ct >= ht - 1 and cr <= hr + 1 and cb <= hb + 1, rep["rotated"]
+    for key in ("rotated", "rotatedLandscape"):
+        hl, ht, hr, hb = rep[key]["holder"]
+        cl, ct, cr, cb = rep[key]["canvas"]
+        assert cl >= hl - 1 and ct >= ht - 1 and cr <= hr + 1 and cb <= hb + 1, (key, rep[key])
