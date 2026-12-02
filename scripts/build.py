@@ -26,6 +26,7 @@ LOCALES = ["en", "ru", "de", "es", "pl"]
 SLUG_RE = re.compile(r"^[a-z0-9-]*$")
 TOKEN_RE = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 BEACON_TOKEN_RE = re.compile(r"^[0-9a-f]{32}$")
+INDEXNOW_KEY_RE = re.compile(r"^[A-Za-z0-9-]{8,128}$")
 CF_SCRIPT_ORIGIN = "https://static.cloudflareinsights.com"
 CF_CONNECT_ORIGIN = "https://cloudflareinsights.com"
 
@@ -393,7 +394,10 @@ def load_site_config() -> dict:
     path = CONTENT / "site.json"
     site = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     token = site.get("cfBeaconToken", "") or ""
-    return {"csp": build_csp(token), "analytics": analytics_snippet(token)}
+    indexnow_key = site.get("indexNowKey", "") or ""
+    if indexnow_key and not INDEXNOW_KEY_RE.match(indexnow_key):
+        raise ValueError("site.json indexNowKey must be 8-128 chars of [a-zA-Z0-9-]")
+    return {"csp": build_csp(token), "analytics": analytics_snippet(token), "indexnow_key": indexnow_key}
 
 
 def common_header_tokens(i18n: dict, i18n_map: dict[str, dict], loc: str, slug: str, route: str, site: dict) -> dict[str, str]:
@@ -690,6 +694,10 @@ def main() -> None:
         f"User-agent: *\nAllow: /\n\nSitemap: {domain}/sitemap.xml\n",
         encoding="utf-8",
     )
+
+    # IndexNow key file (Bing/Yandex/Seznam/Naver); scripts/indexnow.py pings after deploy
+    if site["indexnow_key"]:
+        (DIST / f"{site['indexnow_key']}.txt").write_text(site["indexnow_key"], encoding="utf-8")
 
     # .well-known/security.txt (RFC 9116)
     well_known = DIST / ".well-known"

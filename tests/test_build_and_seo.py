@@ -468,3 +468,19 @@ def test_auto_tables_render_computed_counts() -> None:
         for slug in ("", "a4-poster-maker", "letter-poster-maker", "a0-a1-a2-poster-on-a4"):
             page = (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8")
             assert 'class="auto-table"' in page, f"{loc}/{slug or 'home'}: size table is not computed"
+
+
+def test_indexnow_key_file_and_payload() -> None:
+    site = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    key = site["indexNowKey"]
+    assert re.fullmatch(r"[A-Za-z0-9-]{8,128}", key)
+    assert (DIST / f"{key}.txt").read_text(encoding="utf-8") == key
+
+    spec = importlib.util.spec_from_file_location("indexnow", ROOT / "scripts" / "indexnow.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    payload = mod.build_payload()
+    assert payload["host"] == "widepostermaker.com"
+    assert payload["keyLocation"] == f"{DOMAIN}/{key}.txt"
+    assert len(payload["urlList"]) == len(LOCALES) * len(SLUGS)
+    assert all(u.startswith(f"{DOMAIN}/") for u in payload["urlList"])
