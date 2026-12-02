@@ -1,0 +1,77 @@
+{
+  "slug": "delete-pdf-pages",
+  "route": "/pl/delete-pdf-pages/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "organize",
+    "preset": ""
+  },
+  "navLabel": "Usuń strony z PDF",
+  "breadcrumbTitle": "Usuń strony z PDF",
+  "title": "Usuń strony z PDF, obróć i zmień kolejność — za darmo",
+  "description": "Usuń strony z PDF, obróć strony leżące bokiem i przeciągnij je w nowej kolejności — w przeglądarce, bez wysyłania. Za darmo, bez konta i znaku wodnego.",
+  "h1": "Usuń strony z PDF, obróć je i zmień kolejność",
+  "lead": "Usuń strony z PDF — puste albo niepotrzebne — obróć te, które leżą bokiem lub do góry nogami, i zmień ich kolejność. Wszystko na miniaturach stron, w przeglądarce. Nic nie jest wysyłane, nie trzeba się rejestrować, nie ma znaku wodnego, a wynik zapisuje się jako nowy PDF.",
+  "sections": [
+    {
+      "heading": "Jak usunąć strony z PDF",
+      "listType": "ol",
+      "list": [
+        "Upuść plik PDF na stronę albo kliknij „Wybierz pliki”. Dla każdej strony pojawi się miniatura.",
+        "Kliknij „Usuń” (×) na stronach do usunięcia, „Obróć o 90°” (↻) na stronach do obrócenia i przeciągnij strony w nowe miejsca.",
+        "Sprawdź licznik, na przykład „Zapisanych zostanie 10 z 12 stron.”",
+        "Kliknij „Zapisz PDF”.",
+        "Kliknij „Pobierz”. Nowy plik dostaje nazwę po oryginale, na przykład skan_edited.pdf."
+      ]
+    },
+    {
+      "heading": "Usuwanie, obracanie, zmiana kolejności",
+      "paragraphs": [
+        "Usuwanie: „Usuń” (×) nie kasuje strony od razu, tylko ją wygasza, żebyś widział, co zniknie. „Przywróć” cofa usunięcie; nic nie jest ostateczne, dopóki nie zapiszesz pliku. Przynajmniej jedna strona musi zostać.",
+        "Obracanie: „Obróć o 90°” (↻) dodaje 90° zgodnie z ruchem wskazówek zegara do bieżącego obrotu strony. Strona obrócona już o 90° przechodzi na 180°, a cztery kliknięcia przywracają ją do pierwotnego położenia.",
+        "Kolejność: przeciągnij miniaturę w nowe miejsce albo użyj przycisków „W lewo” i „W prawo” (← i →), które działają także z klawiatury i w telefonie. „Zresetuj wszystko” cofa wszystkie usunięcia, obroty i przesunięcia.",
+        "Przykład: 12-stronicowy skan ma pustą stronę 4 i tabelę na stronie 9, którą trzeba przekręcić, żeby dało się ją czytać. Usuń stronę 4, kliknij „Obróć o 90°” raz albo trzy razy na stronie 9, aż tekst będzie czytelny, i zapisz 11-stronicowy PDF."
+      ]
+    },
+    {
+      "heading": "Co dzieje się z Twoimi plikami",
+      "paragraphs": [
+        "PDF jest odczytywany, a miniatury rysowane w tej karcie przeglądarki; nowy PDF powstaje tam za pomocą pdf-lib, otwartej biblioteki JavaScript do obsługi PDF. Nic nie jest wysyłane — zakładka Network nie pokazuje żadnego żądania z Twoim plikiem. Oryginalny PDF nie jest zmieniany, a po zamknięciu karty wszystko znika z pamięci. Po zapisaniu link „Wydrukuj jako plakat” prowadzi do narzędzia do plakatów."
+      ]
+    },
+    {
+      "heading": "Ograniczenia",
+      "paragraphs": [
+        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję. Otwórz plik w przeglądarce PDF, wybierz Drukuj → Zapisz jako PDF i użyj zapisanej kopii. Bardzo duże pliki — setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie. Miniatury rysują się w miarę przewijania, więc przy długich dokumentach ich wypełnienie może chwilę potrwać.",
+        "Linki prowadzące do innej strony wewnątrz PDF-a są usuwane z wyniku, bo wskazywałyby strony, których już tam nie ma; linki do stron internetowych nadal działają."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Czy moje pliki są wysyłane?",
+      "a": "Nie. PDF jest otwierany, edytowany i zapisywany w karcie przeglądarki; nigdy nie trafia na serwer."
+    },
+    {
+      "q": "Czy to jest darmowe?",
+      "a": "Tak. Bez rejestracji, bez znaku wodnego na zapisanym PDF-ie i bez limitu stron z naszej strony."
+    },
+    {
+      "q": "Czy działa offline?",
+      "a": "Tak, po załadowaniu strony. Możesz odłączyć internet i dalej edytować PDF-y w tej samej karcie."
+    },
+    {
+      "q": "Czy obracanie strony obniża jej jakość?",
+      "a": "Nie. Obrót zmienia tylko ustawienie obrotu strony wewnątrz PDF-a; tekst, obrazy i rysunki nie są rysowane od nowa ani ponownie kompresowane."
+    },
+    {
+      "q": "Czy mogę cofnąć usunięcie strony?",
+      "a": "Tak, do momentu zapisania: kliknij „Przywróć” na wygaszonej stronie albo „Zresetuj wszystko”, żeby zacząć od nowa. Oryginalny plik nigdy nie jest zmieniany, więc możesz też wczytać go ponownie."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "jpg-to-pdf"
+  ]
+}

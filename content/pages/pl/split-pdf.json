@@ -1,0 +1,76 @@
+{
+  "slug": "split-pdf",
+  "route": "/pl/split-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "split",
+    "preset": ""
+  },
+  "navLabel": "Podziel PDF",
+  "breadcrumbTitle": "Podziel PDF",
+  "title": "Podziel PDF na strony lub według rozmiaru — za darmo",
+  "description": "Podziel PDF na strony według zakresów, co N stron albo według maksymalnego rozmiaru pliku, w przeglądarce i bez wysyłania. Pobierz części osobno lub w ZIP.",
+  "h1": "Podziel PDF na osobne pliki",
+  "lead": "Podziel PDF na strony i osobne pliki: według zakresów stron, co N stron albo według maksymalnego rozmiaru pliku — na przykład żeby każda część zmieściła się w limicie załącznika e-mail. PDF jest dzielony w przeglądarce: nic nie jest wysyłane, nie trzeba się rejestrować i nie ma znaku wodnego.",
+  "sections": [
+    {
+      "heading": "Jak podzielić PDF",
+      "listType": "ol",
+      "list": [
+        "Upuść plik PDF na stronę albo kliknij „Wybierz pliki”. Narzędzie pracuje na jednym PDF-ie naraz.",
+        "W polu „Podziel według” wybierz „Zakresów stron”, „Co N stron” albo „Rozmiaru pliku” i wypełnij pole, które się pojawi.",
+        "Kliknij „Podziel PDF”.",
+        "Pobierz każdą część jej przyciskiem „Pobierz” albo kliknij „Pobierz wszystko jako ZIP”, gdy części jest kilka."
+      ]
+    },
+    {
+      "heading": "Trzy sposoby podziału",
+      "paragraphs": [
+        "Zakresów stron: wpisz strony i zakresy oddzielone przecinkami, na przykład 1-3, 5, 8-. Zapis 8- oznacza od strony 8 do końca. Przy opcji „Osobny plik dla każdego zakresu” z 12-stronicowego PDF-a powstaną trzy pliki: strony 1–3, strona 5 i strony 8–12, nazwane na przykład umowa_p1-3.pdf. Przy opcji „Wszystkie wybrane strony w jednym pliku” dostaniesz jeden 9-stronicowy PDF; strony występują w kolejności, w jakiej je wpisano, a strona wpisana dwa razy pojawi się dwa razy.",
+        "Co N stron: każdy plik dostaje N stron, a ostatni może być krótszy. 25-stronicowy PDF podzielony co 10 stron daje strony 1–10, 11–20 i 21–25. Wpisz 1, żeby dostać osobny plik dla każdej strony.",
+        "Rozmiaru pliku: podaj maksymalny rozmiar jednego pliku w MB. Każda część to najdłuższy ciąg stron, licząc od miejsca, w którym skończyła się poprzednia, który jeszcze mieści się w limicie. Części mogą wyjść mniejsze, niż się spodziewasz, bo czcionki i obrazy używane na wielu stronach trzeba skopiować do każdej części. Pojedyncza strona, która sama przekracza limit, dostaje własny plik i jest oznaczona w wynikach.",
+        "Jeśli zamiast osobnych plików chcesz wydrukować jedną dużą stronę na kilku kartkach, użyj narzędzia do podziału PDF na plakat — układa stronę do druku, a nie tnie dokumentu na pliki."
+      ]
+    },
+    {
+      "heading": "Co dzieje się z Twoimi plikami",
+      "paragraphs": [
+        "Podział odbywa się w tej karcie przeglądarki za pomocą pdf-lib, otwartej biblioteki JavaScript do obsługi PDF. PDF jest wczytywany do pamięci karty, części powstają właśnie tam, a archiwum ZIP również jest tworzone w karcie. Nic nie jest wysyłane; zakładka Network w przeglądarce nie pokazuje żadnego żądania z Twoim plikiem. Oryginalny PDF nie jest zmieniany, a po zamknięciu karty wszystko znika z pamięci."
+      ]
+    },
+    {
+      "heading": "Ograniczenia",
+      "paragraphs": [
+        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję. Otwórz plik w przeglądarce PDF, wybierz Drukuj → Zapisz jako PDF i użyj zapisanej kopii. Bardzo duże pliki — setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie, a podział według rozmiaru trwa dłużej niż pozostałe tryby, bo każdą możliwą część trzeba zbudować, żeby zmierzyć jej rozmiar.",
+        "Linki prowadzące do innej strony wewnątrz PDF-a są usuwane z wyniku, bo wskazywałyby strony, których już tam nie ma; linki do stron internetowych nadal działają."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Czy moje pliki są wysyłane?",
+      "a": "Nie. PDF jest dzielony w karcie przeglądarki i nigdy nie trafia na serwer."
+    },
+    {
+      "q": "Czy to jest darmowe?",
+      "a": "Tak. Bez rejestracji, bez znaku wodnego na częściach i bez limitu stron z naszej strony."
+    },
+    {
+      "q": "Czy działa offline?",
+      "a": "Tak, po załadowaniu strony. Możesz odłączyć internet i dalej dzielić PDF-y w tej samej karcie."
+    },
+    {
+      "q": "Jak zapisać zakresy stron?",
+      "a": "Oddziel strony i zakresy przecinkami: 1-3, 5, 8-. Zakres to pierwsza-ostatnia, pojedyncza liczba to jedna strona, a liczba z myślnikiem na końcu oznacza do ostatniej strony. Spacje są pomijane."
+    },
+    {
+      "q": "Czy mogę pobrać wszystkie części naraz?",
+      "a": "Tak. Gdy podział daje więcej niż jeden plik, kliknij „Pobierz wszystko jako ZIP”, żeby zapisać wszystkie części w jednym archiwum."
+    }
+  ],
+  "related": [
+    "delete-pdf-pages",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

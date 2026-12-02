@@ -1,0 +1,62 @@
+{
+  "slug": "pdf-tools",
+  "route": "/pl/pdf-tools/",
+  "template": "hub",
+  "hubCards": [
+    "merge-pdf",
+    "jpg-to-pdf",
+    "split-pdf",
+    "delete-pdf-pages",
+    ""
+  ],
+  "navLabel": "Narzędzia PDF",
+  "breadcrumbTitle": "Narzędzia PDF",
+  "title": "Darmowe narzędzia PDF online — bez wysyłania plików",
+  "description": "Połącz PDF, zamień JPG na PDF, podziel PDF i usuń lub obróć strony w przeglądarce. Bez wysyłania plików, bez konta, bez znaku wodnego, także offline.",
+  "h1": "Darmowe narzędzia PDF działające w przeglądarce",
+  "lead": "Połącz PDF bez wysyłania plików na serwer, zamień zdjęcia na jeden PDF, podziel dokument na osobne pliki oraz usuń, obróć lub przestaw strony. Każde narzędzie działa w karcie przeglądarki: nic nie jest wysyłane, nie trzeba zakładać konta, a wynik nie ma znaku wodnego.",
+  "sections": [
+    {
+      "heading": "Dlaczego brak wysyłania ma znaczenie",
+      "paragraphs": [
+        "Większość internetowych usług PDF przesyła Twój plik na swój serwer i tam go przetwarza. W przypadku umowy, pisma od lekarza, deklaracji podatkowej albo skanu dowodu osobistego oznacza to jeszcze jedną kopię prywatnego dokumentu na komputerze, nad którym nie masz kontroli.",
+        "Te narzędzia korzystają z pdf-lib, otwartej biblioteki do obsługi PDF, i wykonują całą pracę na Twoim urządzeniu. Możesz to sprawdzić w zakładce Network w narzędziach deweloperskich przeglądarki: żadne żądanie nie zawiera Twoich plików. Po załadowaniu strony narzędzia działają także bez internetu. Oryginalne pliki nigdy nie są zmieniane — wynik zawsze trafia do nowego pliku. Kod strony jest otwarty na licencji MIT, a link do GitHuba znajdziesz w stopce."
+      ]
+    },
+    {
+      "heading": "Którego narzędzia potrzebujesz?",
+      "listType": "ul",
+      "list": [
+        "Połączyć kilka plików PDF albo PDF-y i obrazy w jeden plik: Połącz PDF.",
+        "Zamienić zdjęcia i skany w jeden PDF: JPG do PDF.",
+        "Wyciąć kilka stron, podzielić PDF co N stron albo zmieścić każdą część w limicie rozmiaru załącznika e-mail: Podziel PDF.",
+        "Usunąć puste lub niepotrzebne strony, obrócić strony leżące bokiem albo zmienić ich kolejność: Usuń strony z PDF.",
+        "Wydrukować jedną dużą stronę na kilku kartkach A4 lub US Letter: narzędzie do plakatów."
+      ]
+    },
+    {
+      "heading": "Druk dużych stron",
+      "paragraphs": [
+        "Podziel PDF dzieli dokument na osobne pliki. Żeby wydrukować jedną dużą stronę — plan, mapę albo plakat A1 — na wielu małych kartkach, użyj narzędzia do plakatów: układa stronę w prawdziwej skali ze znacznikami cięcia i zakładkami do klejenia. Po połączeniu lub edycji PDF-a w panelu z wynikiem pojawia się link „Wydrukuj jako plakat”, który prowadzi do tego narzędzia."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Czy te narzędzia PDF są naprawdę darmowe?",
+      "a": "Tak. Bez rejestracji, bez płatnej wersji i bez znaku wodnego."
+    },
+    {
+      "q": "Czy moje pliki są gdzieś wysyłane?",
+      "a": "Nie. Każde narzędzie odczytuje i zapisuje pliki wewnątrz karty przeglądarki. Po zamknięciu karty pliki znikają z pamięci."
+    },
+    {
+      "q": "Czy mogę korzystać z narzędzi offline?",
+      "a": "Tak. Otwórz stronę narzędzia, gdy masz internet; po jej załadowaniu możesz się rozłączyć i dalej pracować w tej samej karcie."
+    },
+    {
+      "q": "Czy obsłużę PDF chroniony hasłem lub z ograniczeniami?",
+      "a": "Nie. Zaszyfrowane pliki PDF są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję, a narzędzia nie usuwają haseł. Otwórz taki plik w przeglądarce PDF, wybierz Drukuj → Zapisz jako PDF i użyj zapisanej kopii."
+    }
+  ]
+}

@@ -20,7 +20,8 @@
       "heading": "Natywne przycinanie wektorowe zamiast zrzutów ekranu",
       "paragraphs": [
         "Część internetowych narzędzi do dzielenia PDF-ów najpierw zamienia stronę na obraz PNG o niskiej rozdzielczości. Cienkie linie techniczne, rzuty mieszkań i drobne opisy stają się wtedy rozmyte, a rysunek 500 KB potrafi urosnąć do pliku 40 MB.",
-        "WidePosterMaker osadza stronę PDF jeden raz jako wektorowy Form XObject i wycina osobne okna dla każdej kartki A4, uwzględniając CropBox oraz obrót strony (/Rotate). Czcionki, krzywe i linie z programów CAD pozostają ostre przy każdym powiększeniu."
+        "WidePosterMaker osadza stronę PDF jeden raz jako wektorowy Form XObject i wycina osobne okna dla każdej kartki A4, uwzględniając CropBox oraz obrót strony (/Rotate). Czcionki, krzywe i linie z programów CAD pozostają ostre przy każdym powiększeniu.",
+        "Potrzebujesz osobnych plików zamiast kafelków do druku — na przykład strony 1–3 w jednym PDF-ie, a stronę 4 w drugim? Użyj narzędzia „Podziel PDF”."
       ],
       "listHeading": "Co obsługuje podział PDF",
       "list": [
@@ -59,6 +60,7 @@
   "related": [
     "print-pdf-on-multiple-pages",
     "a0-a1-a2-poster-on-a4",
-    "sewing-pattern-tiler"
+    "sewing-pattern-tiler",
+    "split-pdf"
   ]
 }

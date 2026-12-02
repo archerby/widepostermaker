@@ -1,0 +1,85 @@
+{
+  "slug": "merge-pdf",
+  "route": "/pl/merge-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "merge",
+    "preset": ""
+  },
+  "navLabel": "Połącz PDF",
+  "breadcrumbTitle": "Połącz PDF",
+  "title": "Połącz PDF bez wysyłania — darmowo, w przeglądarce",
+  "description": "Połącz pliki PDF i obrazy w jeden PDF w przeglądarce, bez wysyłania. Przeciągnij, by ustawić kolejność, dodaj JPG i PNG, pobierz. Bez znaku wodnego.",
+  "h1": "Połącz PDF bez wysyłania plików",
+  "lead": "Połącz PDF bez wysyłania plików na serwer: kilka dokumentów — a w razie potrzeby także obrazy — zamienisz w jeden PDF prosto w przeglądarce. Wrzuć pliki, ustaw kolejność i kliknij „Połącz PDF”. Nic nie jest wysyłane, nie trzeba się rejestrować, wynik nie ma znaku wodnego, a po załadowaniu strony narzędzie działa też offline.",
+  "sections": [
+    {
+      "heading": "Jak połączyć pliki PDF",
+      "listType": "ol",
+      "list": [
+        "Upuść pliki PDF i obrazy na stronę albo kliknij „Wybierz pliki”. Kolejne dodasz później przyciskiem „Dodaj kolejne pliki”.",
+        "Ułóż pliki w kolejności: przeciągnij wiersz w nowe miejsce albo użyj przycisków „W górę” i „W dół”. Plik usuniesz przyciskiem „Usuń” (×).",
+        "Jeśli na liście są obrazy, wybierz „Rozmiar strony dla obrazów”, „Orientacja” i „Margines”.",
+        "Kliknij „Połącz PDF” i poczekaj, aż licznik postępu dojdzie do końca.",
+        "Kliknij „Pobierz”. Nowy plik dostaje nazwę po pierwszym pliku z listy, na przykład raport_merged.pdf."
+      ],
+      "paragraphs": [
+        "Do wyniku trafia każda strona każdego PDF-a, w kolejności z listy. Po połączeniu link „Wydrukuj jako plakat” prowadzi do narzędzia do plakatów."
+      ]
+    },
+    {
+      "heading": "Co dzieje się z Twoimi plikami",
+      "paragraphs": [
+        "Łączenie odbywa się w tej karcie przeglądarki za pomocą pdf-lib, otwartej biblioteki JavaScript do obsługi PDF. Pliki są wczytywane do pamięci karty, nowy PDF powstaje właśnie tam i jest zapisywany od razu na Twoim urządzeniu. Nic nie trafia na serwer.",
+        "Możesz to sprawdzić samodzielnie: otwórz narzędzia deweloperskie przeglądarki, przejdź do zakładki Network i połącz kilka plików — żadne żądanie ich nie zawiera. Po zamknięciu karty pliki i wynik znikają z pamięci. Oryginały nigdy nie są zmieniane; wynik to zawsze nowy plik."
+      ]
+    },
+    {
+      "heading": "PDF-y i obrazy w jednym pliku",
+      "paragraphs": [
+        "PDF-y i obrazy mogą być na jednej liście. PDF dodaje wszystkie swoje strony w ich własnym rozmiarze, a każdy obraz staje się jedną stroną. Opcje dla obrazów dotyczą tylko stron z obrazami."
+      ],
+      "listType": "ul",
+      "list": [
+        "Pliki JPEG ustawione pionowo są osadzane bez ponownej kompresji, a PNG zapisywane bezstratnie, więc oba formaty zachowują pełną jakość.",
+        "Zdjęcia z telefonu zapisane bokiem ze znacznikiem obrotu EXIF są prostowane, a obrazy WebP, GIF (pierwsza klatka), AVIF i BMP są najpierw zamieniane na JPEG wysokiej jakości.",
+        "„Rozmiar strony dla obrazów”: „Jak obraz” (strona odpowiada obrazowi przy 96 dpi), „A4” lub „US Letter”. Na A4 i US Letter obraz jest skalowany tak, by się zmieścił, i wyśrodkowany — nigdy nie jest przycinany.",
+        "„Orientacja” („Zgodna z obrazem”, „Pionowa” lub „Pozioma”) określa, jak ustawione są strony A4 i US Letter. „Margines”: „Brak” albo „10 mm”."
+      ]
+    },
+    {
+      "heading": "Ograniczenia",
+      "paragraphs": [
+        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję; narzędzie podaje nazwę pliku. Otwórz go w przeglądarce PDF, wybierz Drukuj → Zapisz jako PDF i dodaj zapisaną kopię.",
+        "Zakładki, wypełnialne pola formularzy i linki prowadzące do innej strony nie są przenoszone do połączonego pliku; linki do stron internetowych nadal działają. Bardzo duże pliki — razem setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie. Poza tym nic nie jest ograniczone."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Czy moje pliki są wysyłane?",
+      "a": "Nie. Pliki są odczytywane i łączone w karcie przeglądarki, a na serwer nic nie trafia. Możesz to sprawdzić w zakładce Network przeglądarki."
+    },
+    {
+      "q": "Czy to jest darmowe?",
+      "a": "Tak. Bez rejestracji, bez znaku wodnego na połączonym PDF-ie i bez dziennego limitu."
+    },
+    {
+      "q": "Czy działa offline?",
+      "a": "Tak, po załadowaniu strony. Możesz odłączyć internet i dalej łączyć pliki w tej samej karcie."
+    },
+    {
+      "q": "Jak zmienić kolejność plików?",
+      "a": "Przeciągnij plik w nowe miejsce albo użyj przycisków „W górę” i „W dół”. Pliki są łączone w kolejności z listy, a każdy PDF zachowuje własną kolejność stron."
+    },
+    {
+      "q": "Czy zakładki zostają po połączeniu PDF-ów?",
+      "a": "Nie. Zakładki i wypełnialne pola formularzy nie są przenoszone. Zawartość stron jest kopiowana bez konwersji, więc tekst nadal można zaznaczać."
+    }
+  ],
+  "related": [
+    "jpg-to-pdf",
+    "split-pdf",
+    "delete-pdf-pages"
+  ]
+}
