@@ -26,7 +26,7 @@
     {
       "heading": "Cztery poziomy kompresji",
       "paragraphs": [
-        "Większość wagi PDF-a zwykle siedzi w obrazach: zeskanowanych stronach, zdjęciach i zrzutach ekranu. Poziomy od 1 do 3 kodują te obrazy ponownie jako JPEG w niższej rozdzielczości, a wszystko inne — tekst, czcionki, rysunki wektorowe, linki, zakładki i pola formularzy — zostawiają dokładnie tak, jak było. Poziom 4 zamienia każdą całą stronę w jeden obraz."
+        "Większość wagi PDF-a zwykle siedzi w obrazach: zeskanowanych stronach, zdjęciach i zrzutach ekranu. Poziomy od 1 do 3 kodują te obrazy ponownie jako JPEG w niższej rozdzielczości, a wszystko inne — tekst, czcionki, rysunki wektorowe, linki, zakładki i pola formularzy — zostawiają dokładnie tak, jak było. Poziom 4 zamienia każdą stronę w całości w jeden obraz."
       ],
       "table": {
         "headers": [
@@ -66,9 +66,9 @@
     {
       "heading": "Co się zmniejszy, a co nie",
       "paragraphs": [
-        "Najbardziej kurczą się skany i PDF-y ze zdjęciami. Strona zeskanowana w 300 dpi i zapisana na poziomie „Zalecana” zachowuje około (110 ÷ 300)² ≈ 13 % pikseli, więc skan o rozmiarze 20 MB często kończy z kilkoma megabajtami. Obrazy, które mają już rozdzielczość równą docelowej lub niższą, są tylko kodowane od nowa, a obraz jest podmieniany wyłącznie wtedy, gdy nowa wersja jest mniejsza o co najmniej 10 %.",
+        "Najbardziej kurczą się skany i PDF-y ze zdjęciami. Strona zeskanowana w 300 dpi i zapisana na poziomie „Zalecana” zachowuje około (110 ÷ 300)² ≈ 13 % pikseli, więc skan o rozmiarze 20 MB często zajmuje potem zaledwie kilka megabajtów. Obrazy, które mają już rozdzielczość równą docelowej lub niższą, są tylko kodowane od nowa, a obraz jest podmieniany wyłącznie wtedy, gdy nowa wersja jest mniejsza o co najmniej 10 %.",
         "PDF-y z samym tekstem — raporty, faktury, e-booki wyeksportowane z edytora tekstu — mają niewiele do skompresowania. Jeśli wynik nie byłby mniejszy o co najmniej 1 %, narzędzie informuje, że plik jest już zoptymalizowany, i nie oferuje pobierania, więc nigdy nie dostaniesz pliku większego od oryginału.",
-        "Niektóre rodzaje obrazów celowo zostają nietknięte: czarno-białe skany zapisane jako JBIG2 lub CCITT (i tak bardzo małe), JPEG 2000, obrazy CMYK i w innych przestrzeniach barw do druku, obrazy 16-bitowe oraz maski określające przezroczystość. Miniatury stron, które dodają niektóre skanery, i pozostałości po wcześniejszych edycjach są usuwane."
+        "Niektóre rodzaje obrazów celowo zostają nietknięte: czarno-białe skany zapisane jako JBIG2 lub CCITT (i tak bardzo małe), JPEG 2000, obrazy w CMYK i innych przestrzeniach barw do druku, obrazy 16-bitowe oraz maski określające przezroczystość. Miniatury stron, które dodają niektóre skanery, i pozostałości po wcześniejszych edycjach są usuwane."
       ]
     },
     {
