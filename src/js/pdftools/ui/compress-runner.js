@@ -89,7 +89,27 @@ export function createCompressRunner({ useWorker = true } = {}) {
       worker.addEventListener('message', onMessage);
       worker.addEventListener('error', onError);
       signal?.addEventListener('abort', onAbort, { once: true });
-      worker.postMessage({ id, bytes, level }); // copied: the input stays usable for another level
+      try {
+        worker.postMessage({ id, bytes, level }); // copied: the input stays usable for another level
+      } catch (err) {
+        cleanup(); // e.g. DataCloneError or out of memory while copying: nothing was sent
+        reject(err);
+      }
+    });
+  }
+
+  /** The started worker (or null), but a Cancel meanwhile rejects at once; the worker keeps starting. */
+  function workerUnlessAborted(signal) {
+    const starting = ready;
+    if (!signal) return starting;
+    if (signal.aborted) return Promise.reject(new PdfToolError('aborted'));
+    return new Promise((resolve, reject) => {
+      const onAbort = () => reject(new PdfToolError('aborted'));
+      signal.addEventListener('abort', onAbort, { once: true });
+      starting.then((worker) => {
+        signal.removeEventListener('abort', onAbort);
+        resolve(worker);
+      });
     });
   }
 
@@ -100,7 +120,7 @@ export function createCompressRunner({ useWorker = true } = {}) {
       return (await ready) ? 'worker' : 'main';
     },
     async compress(bytes, level, opts = {}) {
-      const worker = await ready;
+      const worker = await workerUnlessAborted(opts.signal);
       if (worker) return inWorker(worker, bytes, level, opts);
       return compressPdf(bytes, { level, codec: canvasCodec(), signal: opts.signal, onProgress: opts.onProgress });
     },
