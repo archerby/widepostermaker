@@ -132,34 +132,51 @@ export function createShell(root, strings) {
   function showResults({ outputs, zipName }) {
     clearResults();
     const list = el('ul', 'pt-result-list');
+    const downloadable = outputs.filter((o) => o.bytes);
     for (const out of outputs) {
-      const li = el('li', `pt-result${out.note ? ' has-note' : ''}`);
+      const li = el('li', `pt-result${out.note ? ' has-note' : ''}${out.bytes ? '' : ' no-download'}`);
       const info = el('div', 'pt-result-info');
       info.append(el('strong', '', out.label || out.name));
-      const size = out.before
-        ? t('sizeChange', { before: formatBytes(out.before, lang), after: formatBytes(out.bytes.length, lang) })
-        : formatBytes(out.bytes.length, lang);
-      info.append(el('span', 'pt-result-size', size));
-      if (out.note) info.append(el('p', 'pt-result-note', out.note));
-      const a = el('a', 'btn btn-primary btn-sm', t('download'));
-      a.href = urlFor(out.bytes, 'application/pdf');
-      a.download = out.name;
-      a.dataset.output = out.name;
-      li.append(info, a);
+      let size = '';
+      if (out.bytes) {
+        size = out.before
+          ? t('sizeChange', { before: formatBytes(out.before, lang), after: formatBytes(out.bytes.length, lang) })
+          : formatBytes(out.bytes.length, lang);
+      } else if (out.before) {
+        size = formatBytes(out.before, lang);
+      }
+      if (size) info.append(el('span', 'pt-result-size', size));
+      if (out.note) {
+        const note = el('p', 'pt-result-note', out.note);
+        if (out.noteLink?.href) {
+          const link = el('a', '', out.noteLink.text);
+          link.href = out.noteLink.href;
+          note.append(' ', link);
+        }
+        info.append(note);
+      }
+      li.append(info);
+      if (out.bytes) {
+        const a = el('a', 'btn btn-primary btn-sm', t('download'));
+        a.href = urlFor(out.bytes, 'application/pdf');
+        a.download = out.name;
+        a.dataset.output = out.name;
+        li.append(a);
+      }
       list.append(li);
     }
     const actions = el('div', 'pt-results-actions');
-    if (outputs.length > 1) {
+    if (downloadable.length > 1) {
       actions.append(
         button(t('downloadZip'), 'btn btn-secondary', () => {
-          const parts = makeZipParts(outputs.map((o) => ({ name: o.name, bytes: o.bytes })));
+          const parts = makeZipParts(downloadable.map((o) => ({ name: o.name, bytes: o.bytes })));
           const a = document.createElement('a');
           a.href = urlFor(parts, 'application/zip');
           a.download = zipName || 'pdf-files.zip';
           a.click();
         }, { action: 'zip' }),
       );
-    } else {
+    } else if (downloadable.length === 1) {
       const poster = el('a', 'pt-poster-link', t('printAsPoster'));
       poster.href = strings.homeHref || '/';
       actions.append(poster);
@@ -250,6 +267,7 @@ export function createShell(root, strings) {
     t,
     lang,
     els,
+    hrefs: { home: strings.homeHref || '/', compress: strings.compressHref || '' },
     setStatus,
     addNotice,
     describeError,

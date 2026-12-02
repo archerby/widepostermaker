@@ -75,6 +75,7 @@ export function mountSplit(shell) {
         bytes: p.bytes,
         label: p.start === p.end ? t('partPage', { start: p.start }) : t('partPages', { start: p.start, end: p.end }),
         note: p.oversize ? t('oversize', { start: p.start, size: formatBytes(p.bytes.length, shell.lang) }) : '',
+        noteLink: p.oversize && shell.hrefs.compress ? { href: shell.hrefs.compress, text: t('compressFirst') } : null,
       })),
     };
   }
