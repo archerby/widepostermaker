@@ -4,6 +4,7 @@ import { deflateSync } from 'node:zlib';
 import { getPdfLib } from '../../src/js/vendor-loaders.js';
 import { compressPdf, worthKeeping } from '../../src/js/pdftools/ops/compress.js';
 import { pruneUnreachable } from '../../src/js/pdftools/ops/compress-images.js';
+import { rasterScale, RASTER } from '../../src/js/pdftools/ops/compress-raster.js';
 import { makeImagePdf, imageInfo, fakeCodec, gradient, pngFilterRows } from './image-fixtures.mjs';
 
 const BIG_JPEG = new Uint8Array(200_000).fill(9);
@@ -129,4 +130,11 @@ test('worthKeeping: only results at least 1 % smaller', () => {
   assert.equal(worthKeeping(1000, 989), true);
   assert.equal(worthKeeping(1000, 990), false);
   assert.equal(worthKeeping(1000, 1200), false);
+});
+
+test('rasterScale: 100 dpi, longest side capped at 4096 px', () => {
+  assert.deepEqual(RASTER, { dpi: 100, quality: 0.6, maxSide: 4096 });
+  assert.equal(rasterScale(595, 842), 100 / 72);
+  const a0 = rasterScale(2384, 3370); // A0 at 100 dpi would be 4681 px tall
+  assert.ok(Math.abs(3370 * a0 - 4096) < 1e-9);
 });
