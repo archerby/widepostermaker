@@ -1,0 +1,77 @@
+{
+  "slug": "jpg-to-pdf",
+  "route": "/jpg-to-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "merge",
+    "preset": "images"
+  },
+  "navLabel": "JPG to PDF",
+  "breadcrumbTitle": "JPG to PDF",
+  "title": "JPG to PDF — Combine Images into One PDF, No Upload",
+  "description": "Convert JPG, PNG and WebP images into one PDF in your browser, no upload. Choose image size, A4 or US Letter pages and margins. Free, no sign-up.",
+  "h1": "JPG to PDF: combine photos and scans into one PDF",
+  "lead": "Turn JPG photos, phone pictures and scans into one PDF without uploading them. Drop the images, set the order and page size, and click Create PDF — free, with no sign-up and no watermark.",
+  "sections": [
+    {
+      "heading": "How to convert JPG to PDF",
+      "listType": "ol",
+      "list": [
+        "Drop the images onto the page, or click Choose files. JPG, PNG, WebP and PDF files can be mixed in one list.",
+        "Put them in order by dragging, or with the ↑ and ↓ buttons. × removes an image.",
+        "Choose Page size for images, Orientation and Margin.",
+        "Click Create PDF.",
+        "Click Download to save the PDF. Each image becomes one page."
+      ]
+    },
+    {
+      "heading": "Page size, orientation and margins",
+      "paragraphs": [
+        "Same as image makes each page exactly as large as its picture at 96 dpi: one pixel becomes 0.75 point. A4 (210 × 297 mm) and US Letter (8.5 × 11 in) give pages that print normally; the image is scaled to fit inside the page and centered, never stretched or cropped.",
+        "Orientation decides which way A4 and US Letter pages face. Follow the image uses landscape for wide pictures and portrait for tall or square ones; Portrait and Landscape force one direction for every page. Margin keeps an empty 10 mm border on every side; None lets the image reach the page edges. With Same as image, the margin is added around the picture.",
+        "Worked example: a 4000 × 3000 px photo. On A4 with Follow the image, the page becomes landscape A4 (297 × 210 mm) and the photo is scaled to fit: with no margin it fills the full 210 mm height and is 280 mm wide, centered between two empty 8.5 mm strips. With Same as image, the page is 4000 × 3000 px at 96 dpi = 3000 × 2250 pt ≈ 1058 × 794 mm — larger than an A1 sheet. That is fine on screen, but for a home printer choose A4 or US Letter."
+      ]
+    },
+    {
+      "heading": "What happens to your files",
+      "paragraphs": [
+        "The PDF is assembled inside your browser tab with pdf-lib, an open-source PDF library. Upright JPEG files are embedded without recompression and PNG files are stored losslessly, so the PDF keeps their full quality. Phone photos with an EXIF rotation tag are turned upright, and WebP, GIF, AVIF and BMP images are converted to high-quality JPEG first; transparent areas in those become white.",
+        "Nothing is uploaded — the browser's Network tab shows no request carrying your pictures. Your image files are not changed, and everything is gone from memory when you close the tab."
+      ]
+    },
+    {
+      "heading": "Limits",
+      "paragraphs": [
+        "Because photos are not recompressed, the PDF is about as large as the images together: twenty 5 MB photos make a PDF of roughly 100 MB. Very large batches — hundreds of megabytes — can exhaust the browser's memory, especially on a phone; make several smaller PDFs instead.",
+        "Password-protected PDFs in the list are refused; remove the password first."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are my files uploaded?",
+      "a": "No. The images are read and turned into a PDF inside your browser tab; no file is sent to a server."
+    },
+    {
+      "q": "Is it free?",
+      "a": "Yes. No sign-up, no watermark and no limit on the number of images from our side."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes, once the page has loaded. You can disconnect from the internet and keep converting images in the same tab."
+    },
+    {
+      "q": "Will converting JPG to PDF reduce image quality?",
+      "a": "Not for upright JPEG files, which are embedded byte for byte, or for PNG files, which are stored losslessly. Rotated phone photos and WebP, GIF, AVIF or BMP images are re-encoded once as high-quality JPEG."
+    },
+    {
+      "q": "Why is my PDF page so large?",
+      "a": "With Same as image, a camera photo becomes a page about a metre wide. Choose A4 or US Letter for pages that print at normal size."
+    }
+  ],
+  "related": [
+    "merge-pdf",
+    "delete-pdf-pages",
+    "print-large-image-on-multiple-pages"
+  ]
+}

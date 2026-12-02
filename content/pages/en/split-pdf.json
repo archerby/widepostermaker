@@ -1,0 +1,75 @@
+{
+  "slug": "split-pdf",
+  "route": "/split-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "split",
+    "preset": ""
+  },
+  "navLabel": "Split PDF",
+  "breadcrumbTitle": "Split PDF",
+  "title": "Split PDF by Pages or File Size — Free, No Upload",
+  "description": "Split a PDF by page ranges, every N pages or maximum file size, right in your browser with no upload. Download the parts one by one or as a ZIP.",
+  "h1": "Split a PDF into separate files",
+  "lead": "Split a PDF into separate files by page ranges, every N pages, or a maximum file size — for example to keep each part under an email attachment limit. The PDF is split in your browser: nothing is uploaded, there is no sign-up and no watermark.",
+  "sections": [
+    {
+      "heading": "How to split a PDF",
+      "listType": "ol",
+      "list": [
+        "Drop a PDF onto the page, or click Choose files. The tool works on one PDF at a time.",
+        "Under Split by, choose Page ranges, Every N pages or File size, and fill in the field that appears.",
+        "Click Split PDF.",
+        "Download each part with its Download button, or click Download all as ZIP when there are several."
+      ]
+    },
+    {
+      "heading": "Three ways to split",
+      "paragraphs": [
+        "Page ranges: type pages and ranges separated by commas, for example 1-3, 5, 8-. Here 8- means page 8 to the end. With One file per range, a 12-page PDF gives three files: pages 1–3, page 5 and pages 8–12, named like contract_p1-3.pdf. With All selected pages in one file, you get one 9-page PDF; pages appear in the order you typed them, and a page typed twice appears twice.",
+        "Every N pages: each file gets N pages, and the last one may be shorter. A 25-page PDF split every 10 pages gives pages 1–10, 11–20 and 21–25. Enter 1 to get one file per page.",
+        "File size: enter the maximum MB per file. Each part is the longest run of pages, from where the previous part ended, that still fits under the limit. Parts can come out smaller than you expect, because fonts and images used by many pages have to be copied into every part. A single page that is larger than the limit on its own gets its own file and is marked in the results.",
+        "To print one big page across several sheets, use the PDF poster splitter instead — it tiles a page for printing rather than cutting the document into files."
+      ]
+    },
+    {
+      "heading": "What happens to your files",
+      "paragraphs": [
+        "The split runs in this browser tab with pdf-lib, an open-source JavaScript PDF library. The PDF is read into the tab's memory, the parts are built there, and the ZIP is also created in the tab. Nothing is uploaded; the browser's Network tab shows no request carrying your file. Your original PDF is not changed, and everything is gone from memory when you close the tab."
+      ]
+    },
+    {
+      "heading": "Limits",
+      "paragraphs": [
+        "Password-protected PDFs are refused; remove the password first. Very large files — hundreds of megabytes — can exhaust the browser's memory, especially on a phone, and splitting by size takes longer than the other modes because each candidate part has to be built to measure it."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are my files uploaded?",
+      "a": "No. The PDF is split inside your browser tab and never sent to a server."
+    },
+    {
+      "q": "Is it free?",
+      "a": "Yes. No sign-up, no watermark on the parts and no limit on pages from our side."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes, once the page has loaded. You can disconnect and keep splitting PDFs in the same tab."
+    },
+    {
+      "q": "How do I write page ranges?",
+      "a": "Separate pages and ranges with commas: 1-3, 5, 8-. A range is first-last, a single number is one page, and a number followed by a dash runs to the last page. Spaces are ignored."
+    },
+    {
+      "q": "Can I download all parts at once?",
+      "a": "Yes. When the split produces more than one file, click Download all as ZIP to save every part in one ZIP archive."
+    }
+  ],
+  "related": [
+    "delete-pdf-pages",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

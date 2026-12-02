@@ -1,0 +1,76 @@
+{
+  "slug": "delete-pdf-pages",
+  "route": "/delete-pdf-pages/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "organize",
+    "preset": ""
+  },
+  "navLabel": "Delete PDF Pages",
+  "breadcrumbTitle": "Delete PDF Pages",
+  "title": "Delete, Rotate and Reorder PDF Pages — Free, No Upload",
+  "description": "Delete pages from a PDF, rotate sideways pages and drag pages into a new order in your browser, with no upload. Free, no sign-up, no watermark.",
+  "h1": "Delete, rotate and reorder PDF pages",
+  "lead": "Remove blank or unwanted pages from a PDF, turn pages that are sideways or upside down, and change the page order — all on page thumbnails, in your browser. Nothing is uploaded, there is no sign-up and no watermark, and the result is saved as a new PDF.",
+  "sections": [
+    {
+      "heading": "How to delete pages from a PDF",
+      "listType": "ol",
+      "list": [
+        "Drop a PDF onto the page, or click Choose files. A thumbnail appears for every page.",
+        "Click × on the pages you want to delete, ↻ on pages that need turning, and drag pages to a new position.",
+        "Check the counter, for example 10 of 12 pages will be saved.",
+        "Click Save PDF.",
+        "Click Download. The new file is named after the original, for example scan_edited.pdf."
+      ]
+    },
+    {
+      "heading": "Delete, rotate, reorder",
+      "paragraphs": [
+        "Delete: × greys a page out instead of removing it at once, so you can see what will go. Click Restore to bring it back; nothing is final until you save. At least one page has to stay.",
+        "Rotate: ↻ adds 90° clockwise to the page's current rotation. A page that is already rotated by 90° goes to 180°, and four clicks bring it back to where it was.",
+        "Reorder: drag a thumbnail to a new place, or use the ← and → buttons, which also work from the keyboard and on a phone. Reset all undoes every deletion, rotation and move.",
+        "Example: a 12-page scan has a blank page 4 and a landscape table on page 9 that reads sideways. Delete page 4, click ↻ once or three times on page 9 until it reads correctly, and save an 11-page PDF."
+      ]
+    },
+    {
+      "heading": "What happens to your files",
+      "paragraphs": [
+        "The PDF is read and the thumbnails are drawn inside this browser tab; the new PDF is built there with pdf-lib, an open-source JavaScript PDF library. Nothing is uploaded — the browser's Network tab shows no request carrying your file. Your original PDF is not changed, and everything is gone from memory when you close the tab. After saving, a Print this as a poster link leads to the poster maker."
+      ]
+    },
+    {
+      "heading": "Limits",
+      "paragraphs": [
+        "Password-protected PDFs are refused; remove the password first. Very large files — hundreds of megabytes — can exhaust the browser's memory, especially on a phone. Thumbnails are drawn as you scroll, so long documents can take a moment to fill in."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are my files uploaded?",
+      "a": "No. The PDF is opened, edited and saved inside your browser tab; it never reaches a server."
+    },
+    {
+      "q": "Is it free?",
+      "a": "Yes. No sign-up, no watermark on the saved PDF and no page limit from our side."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes, once the page has loaded. You can disconnect and keep editing PDFs in the same tab."
+    },
+    {
+      "q": "Does rotating a page reduce its quality?",
+      "a": "No. Rotation only changes the page's rotation setting inside the PDF; text, images and drawings are not redrawn or recompressed."
+    },
+    {
+      "q": "Can I undo a deleted page?",
+      "a": "Yes, until you save: click Restore on the greyed page, or Reset all to start again. The original file is never changed, so you can also reload it."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "jpg-to-pdf"
+  ]
+}

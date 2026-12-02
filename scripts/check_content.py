@@ -27,7 +27,12 @@ NEW_SLUGS = {
 }
 MIN_WORDS_NEW = 380  # page-specific text (lead + sections + FAQ); the tool UI adds ~170 more
 MIN_WORDS_ANY = 280
-REQUIRED = ["slug", "route", "template", "breadcrumbTitle", "title", "description", "h1", "lead", "presets", "sections", "faqs"]
+REQUIRED = ["slug", "route", "template", "breadcrumbTitle", "title", "description", "h1", "lead", "sections", "faqs"]
+REQUIRED_BY_TEMPLATE = {"tool": ["presets"], "guide": ["presets"], "pdftool": ["pdftool", "related"], "hub": ["hubCards"]}
+PDFTOOL_KINDS = {"merge", "split", "organize"}
+PDF_SLUGS = {"merge-pdf", "jpg-to-pdf", "split-pdf", "delete-pdf-pages"}
+MIN_WORDS_PDF = 400
+MIN_WORDS_HUB = 250
 CHIP_RE = re.compile(r"^[a-z]+=[a-z0-9.]+(?:&[a-z]+=[a-z0-9.]+)*$")
 
 
@@ -65,6 +70,14 @@ def check(loc: str, en_slugs: set[str]) -> list[str]:
         for key in REQUIRED:
             if key not in p:
                 errs.append(f"{tag}: missing key {key}")
+        for key in REQUIRED_BY_TEMPLATE.get(p.get("template"), []):
+            if key not in p:
+                errs.append(f"{tag}: missing key {key} for template {p.get('template')}")
+        if p.get("template") == "pdftool" and p.get("pdftool", {}).get("tool") not in PDFTOOL_KINDS:
+            errs.append(f"{tag}: pdftool.tool must be one of {sorted(PDFTOOL_KINDS)}")
+        for card in p.get("hubCards", []):
+            if card not in slugs:
+                errs.append(f"{tag}: hub card slug {card!r} does not exist in {loc}")
         if any(k not in p for k in REQUIRED):
             continue
         if p["route"] != route_for(loc, p["slug"]):
@@ -86,7 +99,12 @@ def check(loc: str, en_slugs: set[str]) -> list[str]:
                 if bad:
                     errs.append(f"{tag}: autoTable unknown ids {bad}")
         n = words(p)
-        need = MIN_WORDS_NEW if p["slug"] in NEW_SLUGS else MIN_WORDS_ANY
+        if p["slug"] in PDF_SLUGS:
+            need = MIN_WORDS_PDF
+        elif p.get("template") == "hub":
+            need = MIN_WORDS_HUB
+        else:
+            need = MIN_WORDS_NEW if p["slug"] in NEW_SLUGS else MIN_WORDS_ANY
         if n < need:
             errs.append(f"{tag}: {n} words < {need}")
         print(f"  {tag:55} {n:4} words  title={len(p['title'])} desc={len(p['description'])}")

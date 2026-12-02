@@ -1,0 +1,85 @@
+{
+  "slug": "merge-pdf",
+  "route": "/merge-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "merge",
+    "preset": ""
+  },
+  "navLabel": "Merge PDF",
+  "breadcrumbTitle": "Merge PDF",
+  "title": "Merge PDF Files Offline — Free, No Upload",
+  "description": "Merge PDF files and images into one PDF in your browser, with no upload. Drag to reorder, mix JPG and PNG pages, download. Free, no watermark.",
+  "h1": "Merge PDF files without uploading them",
+  "lead": "Combine several PDF files — and images, if you need them — into one PDF right in your browser. Drop the files, put them in order and click Merge PDF. Nothing is uploaded, there is no sign-up and no watermark, and once the page has loaded it keeps working offline.",
+  "sections": [
+    {
+      "heading": "How to merge PDF files",
+      "listType": "ol",
+      "list": [
+        "Drop your PDFs and images onto the page, or click Choose files. Add more later with Add more files.",
+        "Put the files in order: drag a row to a new position, or use the ↑ and ↓ buttons. Remove a file with ×.",
+        "If the list contains images, choose Page size for images, Orientation and Margin.",
+        "Click Merge PDF and wait until the progress counter finishes.",
+        "Click Download. The new file is named after the first file in the list, for example report_merged.pdf."
+      ],
+      "paragraphs": [
+        "Every page of every PDF is included, in list order. After merging, a Print this as a poster link leads to the poster maker."
+      ]
+    },
+    {
+      "heading": "What happens to your files",
+      "paragraphs": [
+        "The merge runs inside this browser tab with pdf-lib, an open-source JavaScript PDF library. Your files are read into the tab's memory, the new PDF is built there and saved straight to your device. Nothing is sent to a server.",
+        "You can check this yourself: open the browser's developer tools, switch to the Network tab and merge a few files — no request carries them. When you close the tab, the files and the result are gone from memory. Your original files are never changed; the result is always a new file."
+      ]
+    },
+    {
+      "heading": "Mixing PDFs and images",
+      "paragraphs": [
+        "PDFs and images can share one list. A PDF adds all of its pages at their own size; each image becomes one page. The image options below apply to image pages only."
+      ],
+      "listType": "ul",
+      "list": [
+        "JPEG files that are already upright are embedded as they are, without recompression, and PNG files are stored losslessly, so both keep their full quality.",
+        "Phone photos that are stored sideways with an EXIF rotation tag are turned upright, and WebP, GIF (first frame), AVIF and BMP images are converted to high-quality JPEG first.",
+        "Page size for images: Same as image (the page matches the picture at 96 dpi), A4 or US Letter. On A4 and US Letter the image is scaled to fit and centered, never cropped.",
+        "Orientation (Follow the image, Portrait or Landscape) sets which way A4 and US Letter pages face. Margin: None or 10 mm."
+      ]
+    },
+    {
+      "heading": "Limits",
+      "paragraphs": [
+        "Password-protected PDFs cannot be merged; the tool names the protected file. Remove the password in the program that set it, then try again.",
+        "Bookmarks and fillable form fields of the source PDFs are not carried over to the merged file. Very large inputs — hundreds of megabytes in total — can make the browser run out of memory, especially on a phone. Nothing else is limited."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are my files uploaded?",
+      "a": "No. The files are read and merged inside your browser tab, and nothing is sent to a server. You can confirm it in the browser's Network tab."
+    },
+    {
+      "q": "Is it free?",
+      "a": "Yes. There is no sign-up, no watermark on the merged PDF and no daily limit."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes, once the page has loaded. You can disconnect from the internet and keep merging files in the same tab."
+    },
+    {
+      "q": "How do I change the order of the files?",
+      "a": "Drag a file to a new place or use the ↑ and ↓ buttons. Files are joined in list order; each PDF keeps its own page order."
+    },
+    {
+      "q": "Are bookmarks kept when I merge PDFs?",
+      "a": "No. Bookmarks and fillable form fields are not carried over. Page content is copied without conversion, so text stays selectable."
+    }
+  ],
+  "related": [
+    "jpg-to-pdf",
+    "split-pdf",
+    "delete-pdf-pages"
+  ]
+}

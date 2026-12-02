@@ -1,0 +1,62 @@
+{
+  "slug": "pdf-tools",
+  "route": "/pdf-tools/",
+  "template": "hub",
+  "hubCards": [
+    "merge-pdf",
+    "jpg-to-pdf",
+    "split-pdf",
+    "delete-pdf-pages",
+    ""
+  ],
+  "navLabel": "PDF Tools",
+  "breadcrumbTitle": "PDF Tools",
+  "title": "Free PDF Tools That Never Upload Your Files",
+  "description": "Merge, split, convert JPG to PDF and delete or rotate pages in your browser. No upload, no sign-up, no watermark; works offline once loaded.",
+  "h1": "Free PDF tools that work in your browser",
+  "lead": "Merge PDFs, turn photos into a PDF, split a PDF into separate files, and delete, rotate or reorder pages. Every tool runs inside your browser tab: nothing is uploaded, there is no account, and the results carry no watermark.",
+  "sections": [
+    {
+      "heading": "Why no upload matters",
+      "paragraphs": [
+        "Most online PDF services upload your file and process it on their server. For contracts, medical letters, tax forms or scanned IDs, that is one more copy of a private document on a computer you do not control.",
+        "These tools use pdf-lib, an open-source PDF library, to do the work on your own device. You can check it in the browser's Network tab: no request carries your files. Once the page has loaded, the tools keep working without an internet connection. Your original files are never changed; every result is a new file. The site is open source under the MIT license, with the GitHub link in the footer."
+      ]
+    },
+    {
+      "heading": "Which tool do I need?",
+      "listType": "ul",
+      "list": [
+        "Join several PDFs, or PDFs and images, into one file: Merge PDF.",
+        "Turn photos and scans into one PDF: JPG to PDF.",
+        "Pull out a few pages, cut a PDF every N pages, or keep each file under an email size limit: Split PDF.",
+        "Remove blank or unwanted pages, turn pages that are sideways, or change the page order: Delete PDF Pages.",
+        "Print one large page across several A4 or US Letter sheets: the poster maker."
+      ]
+    },
+    {
+      "heading": "Printing large pages",
+      "paragraphs": [
+        "Split PDF divides a document into separate files. To print one big page — a plan, a map or an A1 poster — across many small sheets, use the poster maker: it tiles the page at true scale with crop marks and glue overlaps. After merging or editing a PDF here, the result panel shows a Print this as a poster link that leads to the poster maker."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are these PDF tools really free?",
+      "a": "Yes. No sign-up, no paid tier, no watermark."
+    },
+    {
+      "q": "Are my files uploaded anywhere?",
+      "a": "No. Each tool reads and writes the files inside your browser tab. When you close the tab, the files are gone from memory."
+    },
+    {
+      "q": "Can I use the tools offline?",
+      "a": "Yes. Open the tool page while you are online; after it has loaded you can disconnect and keep working in that tab."
+    },
+    {
+      "q": "Can I open password-protected PDFs?",
+      "a": "No. Encrypted PDFs are refused, and the tools do not remove passwords. Remove the password first."
+    }
+  ]
+}
