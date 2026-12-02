@@ -2,7 +2,7 @@
   "slug": "pdf-poster-splitter",
   "route": "/pdf-poster-splitter/",
   "template": "tool",
-  "navLabel": "PDF Splitter",
+  "navLabel": "PDF Poster",
   "breadcrumbTitle": "PDF Poster Splitter",
   "title": "PDF Poster Splitter — Split Vector PDFs to A4 & Letter",
   "description": "Split large A0, A1, or architectural PDFs across multiple A4 or Letter pages without losing vector sharpness. Free, private, no watermarks.",

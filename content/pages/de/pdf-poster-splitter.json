@@ -2,7 +2,7 @@
   "slug": "pdf-poster-splitter",
   "route": "/de/pdf-poster-splitter/",
   "template": "tool",
-  "navLabel": "PDF teilen",
+  "navLabel": "PDF-Poster",
   "breadcrumbTitle": "PDF-Poster-Teiler",
   "title": "Großes PDF auf DIN A4 aufteilen (Vektor-Erhalt) | WidePosterMaker",
   "description": "Große A0- und A1-PDFs verlustfrei in mehrere DIN-A4-Seiten aufteilen. Linien und Schriften bleiben echte Vektoren. Kostenlos & ohne Upload.",

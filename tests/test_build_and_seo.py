@@ -484,3 +484,26 @@ def test_indexnow_key_file_and_payload() -> None:
     assert payload["keyLocation"] == f"{DOMAIN}/{key}.txt"
     assert len(payload["urlList"]) == len(LOCALES) * len(SLUGS)
     assert all(u.startswith(f"{DOMAIN}/") for u in payload["urlList"])
+
+
+def _same_shape_and_placeholders(en, other, loc: str, path: str = "pdftools") -> None:
+    """Same keys/list lengths as EN; every string non-empty with the same {placeholders}."""
+    if isinstance(en, dict):
+        assert isinstance(other, dict) and set(other) == set(en), f"{loc} {path}: keys {sorted(set(en) ^ set(other or {}))}"
+        for key in en:
+            _same_shape_and_placeholders(en[key], other[key], loc, f"{path}.{key}")
+    elif isinstance(en, list):
+        assert isinstance(other, list) and len(other) == len(en), f"{loc} {path}: list length"
+        for i, (a, b) in enumerate(zip(en, other)):
+            _same_shape_and_placeholders(a, b, loc, f"{path}[{i}]")
+    else:
+        assert isinstance(other, str) and other.strip(), f"{loc} {path}: empty"
+        assert sorted(re.findall(r"\{\w+\}", en)) == sorted(re.findall(r"\{\w+\}", other)), f"{loc} {path}: placeholders differ"
+
+
+def test_pdftools_i18n_complete_in_every_locale() -> None:
+    en = json.loads((ROOT / "content/i18n/en.json").read_text(encoding="utf-8"))["pdftools"]
+    for loc in LOCALES:
+        data = json.loads((ROOT / f"content/i18n/{loc}.json").read_text(encoding="utf-8"))
+        _same_shape_and_placeholders(en, data["pdftools"], loc)
+        assert [n["slug"] for n in data["nav"]] == ["", "pdf-tools"], f"{loc}: nav must be [home, pdf-tools]"

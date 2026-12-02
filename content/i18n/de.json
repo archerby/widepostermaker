@@ -23,12 +23,16 @@
   "domain": "https://widepostermaker.com",
   "repoUrl": "https://github.com/archerby/widepostermaker",
   "nav": [
-    { "label": "Poster-Raster", "href": "/de/", "slug": "" },
-    { "label": "PDF teilen", "href": "/de/pdf-poster-splitter/", "slug": "pdf-poster-splitter" },
-    { "label": "A4 Druck", "href": "/de/a4-poster-maker/", "slug": "a4-poster-maker" },
-    { "label": "US Letter", "href": "/de/letter-poster-maker/", "slug": "letter-poster-maker" },
-    { "label": "100% Schnittmuster", "href": "/de/sewing-pattern-tiler/", "slug": "sewing-pattern-tiler" },
-    { "label": "Klebeanleitung", "href": "/de/how-to-glue-a-tiled-poster/", "slug": "how-to-glue-a-tiled-poster" }
+    {
+      "label": "Poster-Raster",
+      "href": "/de/",
+      "slug": ""
+    },
+    {
+      "label": "PDF-Werkzeuge",
+      "href": "/de/pdf-tools/",
+      "slug": "pdf-tools"
+    }
   ],
   "ui": {
     "eyebrow": "100% Lokal · Kein Upload · Open Source",
@@ -101,15 +105,127 @@
     "cap3": "3. Drucken Sie bei 1:1-Schnittmustern zuerst Seite 1 und messen Sie die 50-mm-Linie nach, um Skalierungsfehler auszuschließen.",
     "openTool": "Poster-Tool öffnen"
   },
+  "pdftools": {
+    "static": {
+      "workspaceAria": "Arbeitsbereich des PDF-Werkzeugs",
+      "chooseFiles": "Dateien auswählen",
+      "chooseFile": "PDF auswählen",
+      "dropTitleMany": "PDFs oder Bilder hier ablegen",
+      "dropTitleImages": "Bilder hier ablegen",
+      "dropTitleOne": "PDF hier ablegen",
+      "dropTitleTouch": "Tippen, um Dateien auszuwählen",
+      "dropSub": {
+        "merge": "PDF, JPG, PNG, WebP – beliebig viele. Es wird nichts hochgeladen.",
+        "images": "JPG, PNG, WebP oder PDF, in beliebiger Reihenfolge. Es wird nichts hochgeladen.",
+        "split": "Jeweils ein PDF. Es wird nichts hochgeladen.",
+        "organize": "Jeweils ein PDF. Es wird nichts hochgeladen."
+      },
+      "run": {
+        "merge": "PDF zusammenfügen",
+        "images": "PDF erstellen",
+        "split": "PDF teilen",
+        "organize": "PDF speichern"
+      },
+      "startOver": "Neu beginnen",
+      "trustAria": "Datenschutz und Kosten",
+      "trust": [
+        {
+          "title": "Nichts verlässt Ihr Gerät",
+          "body": "Ihr Browser liest und schreibt die Dateien. Kein Upload, keine Kopie auf einem Server, kein Konto."
+        },
+        {
+          "title": "Funktioniert offline",
+          "body": "Sobald die Seite geladen ist, können Sie die Internetverbindung trennen und weiterarbeiten."
+        },
+        {
+          "title": "Kostenlos, ohne Wasserzeichen",
+          "body": "Keine Anmeldung, kein Wasserzeichen im Ergebnis, keine künstlichen Dateigrenzen. Open Source unter der MIT-Lizenz."
+        }
+      ],
+      "hubOpen": "Öffnen"
+    },
+    "js": {
+      "addMore": "Weitere Dateien hinzufügen",
+      "remove": "Entfernen",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts",
+      "pages": "{n} Seiten",
+      "onePage": "1 Seite",
+      "image": "Bild {w} × {h} px",
+      "cancel": "Abbrechen",
+      "working": "Wird verarbeitet… {done} von {total}",
+      "doneIn": "Fertig in {s} s.",
+      "download": "Herunterladen",
+      "downloadZip": "Alle als ZIP herunterladen",
+      "sizeChange": "{before} → {after}",
+      "printAsPoster": "Als Poster drucken",
+      "errEncrypted": "{name} ist passwortgeschützt. Entfernen Sie das Passwort und versuchen Sie es erneut.",
+      "errCorrupt": "{name} konnte nicht als PDF gelesen werden.",
+      "errUnsupported": "{name} ist weder ein PDF noch ein Bild, das dieser Browser öffnen kann.",
+      "errImage": "{name} konnte nicht als Bild dekodiert werden.",
+      "errGeneric": "Etwas ist schiefgelaufen: {msg}",
+      "warnLarge": "Diese Dateien sind zusammen {size} groß. Sehr große Dateien können dazu führen, dass dem Browser der Speicher ausgeht, besonders auf dem Smartphone.",
+      "onePdfOnly": "Dieses Werkzeug verarbeitet jeweils ein PDF; verwendet wird {name}.",
+      "imgPageSize": "Seitengröße für Bilder",
+      "sizeFit": "Wie das Bild",
+      "sizeA4": "A4",
+      "sizeLetter": "US Letter",
+      "imgOrientation": "Ausrichtung",
+      "oriAuto": "Wie das Bild",
+      "oriPortrait": "Hochformat",
+      "oriLandscape": "Querformat",
+      "imgMargin": "Rand",
+      "marginNone": "Kein Rand",
+      "margin10": "10 mm",
+      "splitMode": "Teilen nach",
+      "modeRanges": "Seitenbereichen",
+      "modeEveryN": "Alle N Seiten",
+      "modeSize": "Dateigröße",
+      "rangesLabel": "Seiten",
+      "rangesHint": "Zum Beispiel 1-3, 5, 8- (8- bedeutet Seite 8 bis zum Ende)",
+      "rangesOutput": "Ergebnis",
+      "outPerRange": "Eine Datei pro Bereich",
+      "outOne": "Alle gewählten Seiten in einer Datei",
+      "everyNLabel": "Seiten pro Datei",
+      "sizeLabel": "Maximale Größe pro Datei (MB)",
+      "rangesEmpty": "Geben Sie die gewünschten Seiten ein, zum Beispiel 1-3, 5.",
+      "rangesSyntax": "„{token}“ ist keine Seite und kein Bereich.",
+      "rangesZero": "Die Seitenzählung beginnt bei 1 („{token}“).",
+      "rangesReversed": "„{token}“: Die erste Seite liegt nach der letzten.",
+      "rangesOutOfRange": "„{token}“: Diese Datei hat {n} Seiten.",
+      "partPages": "Seiten {start}–{end}",
+      "partPage": "Seite {start}",
+      "selectedPages": "Gewählte Seiten",
+      "oversize": "Seite {start} allein ist {size} groß und damit über dem Limit. Komprimieren Sie das PDF zuerst.",
+      "rotate": "Um 90° drehen",
+      "delete": "Löschen",
+      "restore": "Wiederherstellen",
+      "resetAll": "Alles zurücksetzen",
+      "keptOf": "{kept} von {total} Seiten werden gespeichert.",
+      "noPagesLeft": "Alle Seiten sind gelöscht. Behalten Sie mindestens eine.",
+      "readingPages": "Seiten werden gelesen…"
+    }
+  },
   "footer": {
     "aboutTitle": "WidePosterMaker",
     "aboutText": "Ein schlankes Open-Source-Werkzeug nach dem Unix-Prinzip: Riesenposter, Pläne und Schnittmuster auf jedem Heimdrucker drucken.",
     "toolsTitle": "Werkzeuge & Formate",
     "resourcesTitle": "Projekt & Hilfe",
     "resourcesLinks": [
-      { "label": "Poster schneiden & kleben", "href": "/de/how-to-glue-a-tiled-poster/" },
-      { "label": "Quellcode (GitHub)", "href": "https://github.com/archerby/widepostermaker" },
-      { "label": "MIT-Lizenz", "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE" }
+      {
+        "label": "Poster schneiden & kleben",
+        "href": "/de/how-to-glue-a-tiled-poster/"
+      },
+      {
+        "label": "Quellcode (GitHub)",
+        "href": "https://github.com/archerby/widepostermaker"
+      },
+      {
+        "label": "MIT-Lizenz",
+        "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE"
+      }
     ],
     "copyright": "MIT Open Source · WidePosterMaker.com",
     "tagline": "Kein Upload · Keine Cookies"

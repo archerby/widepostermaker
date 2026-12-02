@@ -2,7 +2,7 @@
   "slug": "pdf-poster-splitter",
   "route": "/es/pdf-poster-splitter/",
   "template": "tool",
-  "navLabel": "Dividir PDF",
+  "navLabel": "Póster desde PDF",
   "breadcrumbTitle": "Divisor de PDF",
   "title": "Dividir PDF grande en hojas A4 sin perder calidad vectorial",
   "description": "Divide archivos PDF A0 y A1 en múltiples páginas A4 o Carta conservando líneas y textos vectoriales nítidos. Gratis y 100 % privado.",

@@ -2,7 +2,7 @@
   "slug": "pdf-poster-splitter",
   "route": "/pl/pdf-poster-splitter/",
   "template": "tool",
-  "navLabel": "Podziel PDF",
+  "navLabel": "Plakat z PDF",
   "breadcrumbTitle": "Podział PDF na A4",
   "title": "Podziel duży PDF na strony A4 bez utraty wektorów",
   "description": "Dzielenie dużych PDF-ów A0 i A1 na wiele kartek A4 lub Letter z zachowaniem ostrości wektorów i czcionek. Darmowe i w 100% lokalne.",

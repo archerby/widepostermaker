@@ -23,12 +23,16 @@
   "domain": "https://widepostermaker.com",
   "repoUrl": "https://github.com/archerby/widepostermaker",
   "nav": [
-    { "label": "Crear Póster", "href": "/es/", "slug": "" },
-    { "label": "Dividir PDF", "href": "/es/pdf-poster-splitter/", "slug": "pdf-poster-splitter" },
-    { "label": "Póster A4", "href": "/es/a4-poster-maker/", "slug": "a4-poster-maker" },
-    { "label": "US Letter", "href": "/es/letter-poster-maker/", "slug": "letter-poster-maker" },
-    { "label": "Patrones 100%", "href": "/es/sewing-pattern-tiler/", "slug": "sewing-pattern-tiler" },
-    { "label": "Guía de pegado", "href": "/es/how-to-glue-a-tiled-poster/", "slug": "how-to-glue-a-tiled-poster" }
+    {
+      "label": "Crear Póster",
+      "href": "/es/",
+      "slug": ""
+    },
+    {
+      "label": "Herramientas PDF",
+      "href": "/es/pdf-tools/",
+      "slug": "pdf-tools"
+    }
   ],
   "ui": {
     "eyebrow": "100% Local · Sin subir archivos · Código abierto",
@@ -101,15 +105,127 @@
     "cap3": "3. Antes de imprimir patrones o carteles grandes, imprime solo la página 1 y mide la barra de 50 mm para confirmar escala 100%.",
     "openTool": "Abrir divisor de pósters"
   },
+  "pdftools": {
+    "static": {
+      "workspaceAria": "Área de trabajo de la herramienta PDF",
+      "chooseFiles": "Elegir archivos",
+      "chooseFile": "Elegir un PDF",
+      "dropTitleMany": "Suelta aquí PDF o imágenes",
+      "dropTitleImages": "Suelta aquí tus imágenes",
+      "dropTitleOne": "Suelta aquí un PDF",
+      "dropTitleTouch": "Toca para elegir archivos",
+      "dropSub": {
+        "merge": "PDF, JPG, PNG, WebP: todos los que quieras. No se sube nada.",
+        "images": "JPG, PNG, WebP o PDF, en cualquier orden. No se sube nada.",
+        "split": "Un PDF cada vez. No se sube nada.",
+        "organize": "Un PDF cada vez. No se sube nada."
+      },
+      "run": {
+        "merge": "Unir PDF",
+        "images": "Crear PDF",
+        "split": "Dividir PDF",
+        "organize": "Guardar PDF"
+      },
+      "startOver": "Empezar de nuevo",
+      "trustAria": "Privacidad y coste",
+      "trust": [
+        {
+          "title": "Nada sale de tu dispositivo",
+          "body": "Tu navegador lee y escribe los archivos. Sin subidas, sin copias en servidores y sin cuenta."
+        },
+        {
+          "title": "Funciona sin conexión",
+          "body": "Una vez cargada la página, puedes desconectarte de internet y seguir trabajando."
+        },
+        {
+          "title": "Gratis y sin marca de agua",
+          "body": "Sin registro, sin marca de agua en el resultado y sin límites artificiales de archivos. Código abierto con licencia MIT."
+        }
+      ],
+      "hubOpen": "Abrir"
+    },
+    "js": {
+      "addMore": "Añadir más archivos",
+      "remove": "Quitar",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "moveLeft": "Mover a la izquierda",
+      "moveRight": "Mover a la derecha",
+      "pages": "{n} páginas",
+      "onePage": "1 página",
+      "image": "Imagen de {w} × {h} px",
+      "cancel": "Cancelar",
+      "working": "Procesando… {done} de {total}",
+      "doneIn": "Listo en {s} s.",
+      "download": "Descargar",
+      "downloadZip": "Descargar todo en ZIP",
+      "sizeChange": "{before} → {after}",
+      "printAsPoster": "Imprimir como póster",
+      "errEncrypted": "{name} está protegido con contraseña. Quita la contraseña e inténtalo de nuevo.",
+      "errCorrupt": "No se pudo leer {name} como PDF.",
+      "errUnsupported": "{name} no es un PDF ni una imagen que este navegador pueda abrir.",
+      "errImage": "No se pudo decodificar {name} como imagen.",
+      "errGeneric": "Algo ha salido mal: {msg}",
+      "warnLarge": "Estos archivos suman {size}. Los archivos muy grandes pueden agotar la memoria del navegador, sobre todo en un móvil.",
+      "onePdfOnly": "Esta herramienta trabaja con un PDF cada vez; se usará {name}.",
+      "imgPageSize": "Tamaño de página para las imágenes",
+      "sizeFit": "Igual que la imagen",
+      "sizeA4": "A4",
+      "sizeLetter": "US Letter",
+      "imgOrientation": "Orientación",
+      "oriAuto": "Según la imagen",
+      "oriPortrait": "Vertical",
+      "oriLandscape": "Horizontal",
+      "imgMargin": "Margen",
+      "marginNone": "Sin margen",
+      "margin10": "10 mm",
+      "splitMode": "Dividir por",
+      "modeRanges": "Rangos de páginas",
+      "modeEveryN": "Cada N páginas",
+      "modeSize": "Tamaño de archivo",
+      "rangesLabel": "Páginas",
+      "rangesHint": "Por ejemplo 1-3, 5, 8- (8- significa de la página 8 al final)",
+      "rangesOutput": "Resultado",
+      "outPerRange": "Un archivo por rango",
+      "outOne": "Todas las páginas elegidas en un solo archivo",
+      "everyNLabel": "Páginas por archivo",
+      "sizeLabel": "Tamaño máximo por archivo (MB)",
+      "rangesEmpty": "Escribe las páginas que necesitas, por ejemplo 1-3, 5.",
+      "rangesSyntax": "«{token}» no es una página ni un rango.",
+      "rangesZero": "Las páginas empiezan en 1 («{token}»).",
+      "rangesReversed": "«{token}»: la primera página va después de la última.",
+      "rangesOutOfRange": "«{token}»: este archivo tiene {n} páginas.",
+      "partPages": "Páginas {start}–{end}",
+      "partPage": "Página {start}",
+      "selectedPages": "Páginas elegidas",
+      "oversize": "La página {start} por sí sola pesa {size}, más que el límite. Comprime antes el PDF.",
+      "rotate": "Girar 90°",
+      "delete": "Eliminar",
+      "restore": "Restaurar",
+      "resetAll": "Restablecer todo",
+      "keptOf": "Se guardarán {kept} de {total} páginas.",
+      "noPagesLeft": "Se han eliminado todas las páginas. Conserva al menos una.",
+      "readingPages": "Leyendo páginas…"
+    }
+  },
   "footer": {
     "aboutTitle": "WidePosterMaker",
     "aboutText": "Utilidad web minimalista y de código abierto para imprimir pósters grandes, planos y patrones de costura en una impresora doméstica.",
     "toolsTitle": "Herramientas",
     "resourcesTitle": "Proyecto y guía",
     "resourcesLinks": [
-      { "label": "Cómo cortar y pegar un póster", "href": "/es/how-to-glue-a-tiled-poster/" },
-      { "label": "Código fuente (GitHub)", "href": "https://github.com/archerby/widepostermaker" },
-      { "label": "Licencia MIT", "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE" }
+      {
+        "label": "Cómo cortar y pegar un póster",
+        "href": "/es/how-to-glue-a-tiled-poster/"
+      },
+      {
+        "label": "Código fuente (GitHub)",
+        "href": "https://github.com/archerby/widepostermaker"
+      },
+      {
+        "label": "Licencia MIT",
+        "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE"
+      }
     ],
     "copyright": "Código abierto MIT · WidePosterMaker.com",
     "tagline": "Sin subidas · Sin cookies"

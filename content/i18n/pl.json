@@ -23,12 +23,16 @@
   "domain": "https://widepostermaker.com",
   "repoUrl": "https://github.com/archerby/widepostermaker",
   "nav": [
-    { "label": "Plakat A4", "href": "/pl/", "slug": "" },
-    { "label": "Podziel PDF", "href": "/pl/pdf-poster-splitter/", "slug": "pdf-poster-splitter" },
-    { "label": "Format A4", "href": "/pl/a4-poster-maker/", "slug": "a4-poster-maker" },
-    { "label": "US Letter", "href": "/pl/letter-poster-maker/", "slug": "letter-poster-maker" },
-    { "label": "Wykroje 100%", "href": "/pl/sewing-pattern-tiler/", "slug": "sewing-pattern-tiler" },
-    { "label": "Jak skleić", "href": "/pl/how-to-glue-a-tiled-poster/", "slug": "how-to-glue-a-tiled-poster" }
+    {
+      "label": "Plakat A4",
+      "href": "/pl/",
+      "slug": ""
+    },
+    {
+      "label": "Narzędzia PDF",
+      "href": "/pl/pdf-tools/",
+      "slug": "pdf-tools"
+    }
   ],
   "ui": {
     "eyebrow": "100% Lokalnie · Bez wysyłania · Open Source",
@@ -101,15 +105,127 @@
     "cap3": "3. Przed drukiem dużego wykroju lub plakatu wydrukuj samą stronę 1 i zmierz pasek 50 mm, aby potwierdzić skalę 100%.",
     "openTool": "Otwórz narzędzie podziału"
   },
+  "pdftools": {
+    "static": {
+      "workspaceAria": "Obszar roboczy narzędzia PDF",
+      "chooseFiles": "Wybierz pliki",
+      "chooseFile": "Wybierz plik PDF",
+      "dropTitleMany": "Upuść tutaj pliki PDF lub obrazy",
+      "dropTitleImages": "Upuść tutaj obrazy",
+      "dropTitleOne": "Upuść tutaj plik PDF",
+      "dropTitleTouch": "Dotknij, aby wybrać pliki",
+      "dropSub": {
+        "merge": "PDF, JPG, PNG, WebP — tyle plików, ile chcesz. Nic nie jest wysyłane.",
+        "images": "JPG, PNG, WebP lub PDF, w dowolnej kolejności. Nic nie jest wysyłane.",
+        "split": "Jeden plik PDF naraz. Nic nie jest wysyłane.",
+        "organize": "Jeden plik PDF naraz. Nic nie jest wysyłane."
+      },
+      "run": {
+        "merge": "Połącz PDF",
+        "images": "Utwórz PDF",
+        "split": "Podziel PDF",
+        "organize": "Zapisz PDF"
+      },
+      "startOver": "Zacznij od nowa",
+      "trustAria": "Prywatność i koszt",
+      "trust": [
+        {
+          "title": "Nic nie opuszcza urządzenia",
+          "body": "Pliki odczytuje i zapisuje Twoja przeglądarka. Bez wysyłania, bez kopii na serwerze i bez konta."
+        },
+        {
+          "title": "Działa offline",
+          "body": "Gdy strona się wczyta, możesz odłączyć internet i dalej pracować."
+        },
+        {
+          "title": "Za darmo, bez znaku wodnego",
+          "body": "Bez rejestracji, bez znaku wodnego na wyniku, bez sztucznych limitów plików. Otwarty kod na licencji MIT."
+        }
+      ],
+      "hubOpen": "Otwórz"
+    },
+    "js": {
+      "addMore": "Dodaj kolejne pliki",
+      "remove": "Usuń",
+      "moveUp": "W górę",
+      "moveDown": "W dół",
+      "moveLeft": "W lewo",
+      "moveRight": "W prawo",
+      "pages": "{n} str.",
+      "onePage": "1 str.",
+      "image": "Obraz {w} × {h} px",
+      "cancel": "Anuluj",
+      "working": "Przetwarzanie… {done} z {total}",
+      "doneIn": "Gotowe w {s} s.",
+      "download": "Pobierz",
+      "downloadZip": "Pobierz wszystko jako ZIP",
+      "sizeChange": "{before} → {after}",
+      "printAsPoster": "Wydrukuj jako plakat",
+      "errEncrypted": "Plik {name} jest chroniony hasłem. Usuń hasło i spróbuj ponownie.",
+      "errCorrupt": "Nie udało się odczytać pliku {name} jako PDF.",
+      "errUnsupported": "{name} nie jest plikiem PDF ani obrazem, który ta przeglądarka potrafi otworzyć.",
+      "errImage": "Nie udało się zdekodować pliku {name} jako obrazu.",
+      "errGeneric": "Coś poszło nie tak: {msg}",
+      "warnLarge": "Łączny rozmiar plików to {size}. Bardzo duże pliki mogą wyczerpać pamięć przeglądarki, zwłaszcza na telefonie.",
+      "onePdfOnly": "To narzędzie pracuje na jednym pliku PDF naraz; użyto pliku {name}.",
+      "imgPageSize": "Rozmiar strony dla obrazów",
+      "sizeFit": "Jak obraz",
+      "sizeA4": "A4",
+      "sizeLetter": "US Letter",
+      "imgOrientation": "Orientacja",
+      "oriAuto": "Zgodna z obrazem",
+      "oriPortrait": "Pionowa",
+      "oriLandscape": "Pozioma",
+      "imgMargin": "Margines",
+      "marginNone": "Brak",
+      "margin10": "10 mm",
+      "splitMode": "Podziel według",
+      "modeRanges": "Zakresów stron",
+      "modeEveryN": "Co N stron",
+      "modeSize": "Rozmiaru pliku",
+      "rangesLabel": "Strony",
+      "rangesHint": "Na przykład 1-3, 5, 8- (8- oznacza od strony 8 do końca)",
+      "rangesOutput": "Wynik",
+      "outPerRange": "Osobny plik dla każdego zakresu",
+      "outOne": "Wszystkie wybrane strony w jednym pliku",
+      "everyNLabel": "Stron w pliku",
+      "sizeLabel": "Maksymalny rozmiar pliku (MB)",
+      "rangesEmpty": "Wpisz potrzebne strony, na przykład 1-3, 5.",
+      "rangesSyntax": "„{token}” to nie strona ani zakres.",
+      "rangesZero": "Strony liczymy od 1 („{token}”).",
+      "rangesReversed": "„{token}”: pierwsza strona jest za ostatnią.",
+      "rangesOutOfRange": "„{token}”: ten plik ma {n} str.",
+      "partPages": "Strony {start}–{end}",
+      "partPage": "Strona {start}",
+      "selectedPages": "Wybrane strony",
+      "oversize": "Sama strona {start} waży {size}, czyli więcej niż limit. Najpierw skompresuj plik PDF.",
+      "rotate": "Obróć o 90°",
+      "delete": "Usuń",
+      "restore": "Przywróć",
+      "resetAll": "Zresetuj wszystko",
+      "keptOf": "Zapisanych zostanie {kept} z {total} stron.",
+      "noPagesLeft": "Wszystkie strony usunięto. Zostaw przynajmniej jedną.",
+      "readingPages": "Wczytuję strony…"
+    }
+  },
   "footer": {
     "aboutTitle": "WidePosterMaker",
     "aboutText": "Proste narzędzie open source w duchu Uniksa: dziel wielkie plakaty, mapy i wykroje na domową drukarkę A4/Letter.",
     "toolsTitle": "Narzędzia i formaty",
     "resourcesTitle": "Projekt i poradnik",
     "resourcesLinks": [
-      { "label": "Jak przyciąć i skleić plakat", "href": "/pl/how-to-glue-a-tiled-poster/" },
-      { "label": "Kod źródłowy (GitHub)", "href": "https://github.com/archerby/widepostermaker" },
-      { "label": "Licencja MIT", "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE" }
+      {
+        "label": "Jak przyciąć i skleić plakat",
+        "href": "/pl/how-to-glue-a-tiled-poster/"
+      },
+      {
+        "label": "Kod źródłowy (GitHub)",
+        "href": "https://github.com/archerby/widepostermaker"
+      },
+      {
+        "label": "Licencja MIT",
+        "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE"
+      }
     ],
     "copyright": "Open Source MIT · WidePosterMaker.com",
     "tagline": "Bez wysyłki · Bez cookies"

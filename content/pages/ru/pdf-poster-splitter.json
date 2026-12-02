@@ -2,7 +2,7 @@
   "slug": "pdf-poster-splitter",
   "route": "/ru/pdf-poster-splitter/",
   "template": "tool",
-  "navLabel": "Разбить PDF",
+  "navLabel": "PDF-постер",
   "breadcrumbTitle": "Разбить PDF на A4",
   "title": "Разбить большой PDF на листы A4 без потери вектора",
   "description": "Разделение больших PDF-файлов A0 и A1 на несколько страниц A4 с сохранением векторных линий и текста. Бесплатно, без загрузки в облако.",

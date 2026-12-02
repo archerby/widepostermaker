@@ -23,12 +23,16 @@
   "domain": "https://widepostermaker.com",
   "repoUrl": "https://github.com/archerby/widepostermaker",
   "nav": [
-    { "label": "Постер на A4", "href": "/ru/", "slug": "" },
-    { "label": "Разбить PDF", "href": "/ru/pdf-poster-splitter/", "slug": "pdf-poster-splitter" },
-    { "label": "Макет A4", "href": "/ru/a4-poster-maker/", "slug": "a4-poster-maker" },
-    { "label": "US Letter", "href": "/ru/letter-poster-maker/", "slug": "letter-poster-maker" },
-    { "label": "Выкройки 100%", "href": "/ru/sewing-pattern-tiler/", "slug": "sewing-pattern-tiler" },
-    { "label": "Как склеить", "href": "/ru/how-to-glue-a-tiled-poster/", "slug": "how-to-glue-a-tiled-poster" }
+    {
+      "label": "Постер на A4",
+      "href": "/ru/",
+      "slug": ""
+    },
+    {
+      "label": "PDF-инструменты",
+      "href": "/ru/pdf-tools/",
+      "slug": "pdf-tools"
+    }
   ],
   "ui": {
     "eyebrow": "100% в браузере · Без загрузки на сервер · Open Source",
@@ -101,15 +105,127 @@
     "cap3": "3. Перед печатью всего плаката или выкройки распечатайте только 1-ю страницу и приложите линейку к шкале 50 мм, чтобы убедиться в масштабе 100%.",
     "openTool": "Открыть нарезку постеров"
   },
+  "pdftools": {
+    "static": {
+      "workspaceAria": "Рабочая область PDF-инструмента",
+      "chooseFiles": "Выбрать файлы",
+      "chooseFile": "Выбрать PDF",
+      "dropTitleMany": "Перетащите PDF или картинки сюда",
+      "dropTitleImages": "Перетащите картинки сюда",
+      "dropTitleOne": "Перетащите PDF сюда",
+      "dropTitleTouch": "Нажмите, чтобы выбрать файлы",
+      "dropSub": {
+        "merge": "PDF, JPG, PNG, WebP — сколько угодно файлов. Ничего не загружается на сервер.",
+        "images": "JPG, PNG, WebP или PDF, в любом порядке. Ничего не загружается на сервер.",
+        "split": "По одному PDF за раз. Ничего не загружается на сервер.",
+        "organize": "По одному PDF за раз. Ничего не загружается на сервер."
+      },
+      "run": {
+        "merge": "Объединить PDF",
+        "images": "Создать PDF",
+        "split": "Разделить PDF",
+        "organize": "Сохранить PDF"
+      },
+      "startOver": "Начать заново",
+      "trustAria": "Приватность и стоимость",
+      "trust": [
+        {
+          "title": "Файлы не покидают устройство",
+          "body": "Файлы читает и создаёт ваш браузер. Никакой загрузки, копий на сервере и регистрации."
+        },
+        {
+          "title": "Работает офлайн",
+          "body": "После загрузки страницы можно отключиться от интернета и продолжать работу."
+        },
+        {
+          "title": "Бесплатно, без водяных знаков",
+          "body": "Без регистрации, без водяных знаков на результате, без искусственных ограничений на файлы. Открытый код под лицензией MIT."
+        }
+      ],
+      "hubOpen": "Открыть"
+    },
+    "js": {
+      "addMore": "Добавить ещё файлы",
+      "remove": "Убрать",
+      "moveUp": "Выше",
+      "moveDown": "Ниже",
+      "moveLeft": "Левее",
+      "moveRight": "Правее",
+      "pages": "{n} стр.",
+      "onePage": "1 стр.",
+      "image": "Изображение {w} × {h} пикс.",
+      "cancel": "Отмена",
+      "working": "Обработка… {done} из {total}",
+      "doneIn": "Готово за {s} с.",
+      "download": "Скачать",
+      "downloadZip": "Скачать всё в ZIP",
+      "sizeChange": "{before} → {after}",
+      "printAsPoster": "Распечатать как постер",
+      "errEncrypted": "Файл «{name}» защищён паролем. Снимите пароль и попробуйте снова.",
+      "errCorrupt": "Не удалось прочитать «{name}» как PDF.",
+      "errUnsupported": "«{name}» — не PDF и не изображение, которое умеет открывать этот браузер.",
+      "errImage": "Не удалось декодировать «{name}» как изображение.",
+      "errGeneric": "Что-то пошло не так: {msg}",
+      "warnLarge": "Общий размер файлов — {size}. Очень большие файлы могут исчерпать память браузера, особенно на телефоне.",
+      "onePdfOnly": "Этот инструмент работает с одним PDF за раз; берём «{name}».",
+      "imgPageSize": "Размер страницы для изображений",
+      "sizeFit": "Как у изображения",
+      "sizeA4": "A4",
+      "sizeLetter": "US Letter",
+      "imgOrientation": "Ориентация",
+      "oriAuto": "По изображению",
+      "oriPortrait": "Книжная",
+      "oriLandscape": "Альбомная",
+      "imgMargin": "Поля",
+      "marginNone": "Без полей",
+      "margin10": "10 мм",
+      "splitMode": "Способ разделения",
+      "modeRanges": "По диапазонам страниц",
+      "modeEveryN": "Каждые N страниц",
+      "modeSize": "По размеру файла",
+      "rangesLabel": "Страницы",
+      "rangesHint": "Например: 1-3, 5, 8- (8- — со страницы 8 до конца)",
+      "rangesOutput": "Результат",
+      "outPerRange": "Отдельный файл для каждого диапазона",
+      "outOne": "Все выбранные страницы в одном файле",
+      "everyNLabel": "Страниц в файле",
+      "sizeLabel": "Максимальный размер файла (MB)",
+      "rangesEmpty": "Укажите нужные страницы, например 1-3, 5.",
+      "rangesSyntax": "«{token}» — не страница и не диапазон.",
+      "rangesZero": "Нумерация страниц начинается с 1 («{token}»).",
+      "rangesReversed": "«{token}»: первая страница стоит после последней.",
+      "rangesOutOfRange": "«{token}»: в этом файле {n} стр.",
+      "partPages": "Страницы {start}–{end}",
+      "partPage": "Страница {start}",
+      "selectedPages": "Выбранные страницы",
+      "oversize": "Одна страница {start} занимает {size} — больше лимита. Сначала сожмите PDF.",
+      "rotate": "Повернуть на 90°",
+      "delete": "Удалить",
+      "restore": "Вернуть",
+      "resetAll": "Сбросить всё",
+      "keptOf": "Будет сохранено страниц: {kept} из {total}.",
+      "noPagesLeft": "Все страницы удалены. Оставьте хотя бы одну.",
+      "readingPages": "Читаем страницы…"
+    }
+  },
   "footer": {
     "aboutTitle": "WidePosterMaker",
     "aboutText": "Простая утилита с открытым кодом в духе Unix: печатайте большие постеры, чертежи, карты и выкройки на обычном домашнем принтере.",
     "toolsTitle": "Инструменты и форматы",
     "resourcesTitle": "Проект и инструкции",
     "resourcesLinks": [
-      { "label": "Как обрезать и склеить постер", "href": "/ru/how-to-glue-a-tiled-poster/" },
-      { "label": "Исходный код (GitHub)", "href": "https://github.com/archerby/widepostermaker" },
-      { "label": "Лицензия MIT", "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE" }
+      {
+        "label": "Как обрезать и склеить постер",
+        "href": "/ru/how-to-glue-a-tiled-poster/"
+      },
+      {
+        "label": "Исходный код (GitHub)",
+        "href": "https://github.com/archerby/widepostermaker"
+      },
+      {
+        "label": "Лицензия MIT",
+        "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE"
+      }
     ],
     "copyright": "Open Source · Лицензия MIT · WidePosterMaker.com",
     "tagline": "Без загрузок на сервер · Без куки"

@@ -23,12 +23,16 @@
   "domain": "https://widepostermaker.com",
   "repoUrl": "https://github.com/archerby/widepostermaker",
   "nav": [
-    { "label": "Poster Maker", "href": "/", "slug": "" },
-    { "label": "PDF Splitter", "href": "/pdf-poster-splitter/", "slug": "pdf-poster-splitter" },
-    { "label": "A4 Maker", "href": "/a4-poster-maker/", "slug": "a4-poster-maker" },
-    { "label": "US Letter", "href": "/letter-poster-maker/", "slug": "letter-poster-maker" },
-    { "label": "100% Patterns", "href": "/sewing-pattern-tiler/", "slug": "sewing-pattern-tiler" },
-    { "label": "Assembly Guide", "href": "/how-to-glue-a-tiled-poster/", "slug": "how-to-glue-a-tiled-poster" }
+    {
+      "label": "Poster Maker",
+      "href": "/",
+      "slug": ""
+    },
+    {
+      "label": "PDF Tools",
+      "href": "/pdf-tools/",
+      "slug": "pdf-tools"
+    }
   ],
   "ui": {
     "eyebrow": "100% Local · Zero Uploads · Free & Open Source",
@@ -101,15 +105,127 @@
     "cap3": "3. Before cutting a large pattern or poster, measure the Page 1 calibration ruler to confirm your printer did not shrink pages.",
     "openTool": "Open Poster Tiler Tool"
   },
+  "pdftools": {
+    "static": {
+      "workspaceAria": "PDF tool workspace",
+      "chooseFiles": "Choose files",
+      "chooseFile": "Choose a PDF",
+      "dropTitleMany": "Drop PDFs or images here",
+      "dropTitleImages": "Drop images here",
+      "dropTitleOne": "Drop a PDF here",
+      "dropTitleTouch": "Tap to choose files",
+      "dropSub": {
+        "merge": "PDF, JPG, PNG, WebP — as many as you like. Nothing is uploaded.",
+        "images": "JPG, PNG, WebP or PDF, in any order. Nothing is uploaded.",
+        "split": "One PDF at a time. Nothing is uploaded.",
+        "organize": "One PDF at a time. Nothing is uploaded."
+      },
+      "run": {
+        "merge": "Merge PDF",
+        "images": "Create PDF",
+        "split": "Split PDF",
+        "organize": "Save PDF"
+      },
+      "startOver": "Start over",
+      "trustAria": "Privacy and cost",
+      "trust": [
+        {
+          "title": "Nothing Leaves Your Device",
+          "body": "Your browser reads and writes the files. There is no upload, no server copy and no account."
+        },
+        {
+          "title": "Works Offline",
+          "body": "Once this page has loaded you can disconnect from the internet and keep working."
+        },
+        {
+          "title": "Free, No Watermark",
+          "body": "No sign-up, no watermark on the result, no artificial file limits. Open source under the MIT license."
+        }
+      ],
+      "hubOpen": "Open"
+    },
+    "js": {
+      "addMore": "Add more files",
+      "remove": "Remove",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "pages": "{n} pages",
+      "onePage": "1 page",
+      "image": "Image {w} × {h} px",
+      "cancel": "Cancel",
+      "working": "Working… {done} of {total}",
+      "doneIn": "Done in {s} s.",
+      "download": "Download",
+      "downloadZip": "Download all as ZIP",
+      "sizeChange": "{before} → {after}",
+      "printAsPoster": "Print this as a poster",
+      "errEncrypted": "{name} is password-protected. Remove the password and try again.",
+      "errCorrupt": "{name} could not be read as a PDF.",
+      "errUnsupported": "{name} is not a PDF or an image this browser can open.",
+      "errImage": "{name} could not be decoded as an image.",
+      "errGeneric": "Something went wrong: {msg}",
+      "warnLarge": "These files total {size}. Very large files can make the browser run out of memory, especially on a phone.",
+      "onePdfOnly": "This tool works on one PDF at a time; using {name}.",
+      "imgPageSize": "Page size for images",
+      "sizeFit": "Same as image",
+      "sizeA4": "A4",
+      "sizeLetter": "US Letter",
+      "imgOrientation": "Orientation",
+      "oriAuto": "Follow the image",
+      "oriPortrait": "Portrait",
+      "oriLandscape": "Landscape",
+      "imgMargin": "Margin",
+      "marginNone": "None",
+      "margin10": "10 mm",
+      "splitMode": "Split by",
+      "modeRanges": "Page ranges",
+      "modeEveryN": "Every N pages",
+      "modeSize": "File size",
+      "rangesLabel": "Pages",
+      "rangesHint": "For example 1-3, 5, 8- (8- means page 8 to the end)",
+      "rangesOutput": "Result",
+      "outPerRange": "One file per range",
+      "outOne": "All selected pages in one file",
+      "everyNLabel": "Pages per file",
+      "sizeLabel": "Maximum size per file (MB)",
+      "rangesEmpty": "Type the pages you need, for example 1-3, 5.",
+      "rangesSyntax": "“{token}” is not a page or a range.",
+      "rangesZero": "Pages start at 1 (“{token}”).",
+      "rangesReversed": "“{token}”: the first page is after the last one.",
+      "rangesOutOfRange": "“{token}”: this file has {n} pages.",
+      "partPages": "Pages {start}–{end}",
+      "partPage": "Page {start}",
+      "selectedPages": "Selected pages",
+      "oversize": "Page {start} alone is {size}, more than the limit. Compress the PDF first.",
+      "rotate": "Rotate 90°",
+      "delete": "Delete",
+      "restore": "Restore",
+      "resetAll": "Reset all",
+      "keptOf": "{kept} of {total} pages will be saved.",
+      "noPagesLeft": "All pages are deleted. Keep at least one.",
+      "readingPages": "Reading pages…"
+    }
+  },
   "footer": {
     "aboutTitle": "WidePosterMaker",
     "aboutText": "A single-purpose, open-source web utility for printing large posters, blueprints, maps, and sewing patterns on a regular home printer.",
     "toolsTitle": "Tools & Presets",
     "resourcesTitle": "Project & Guides",
     "resourcesLinks": [
-      { "label": "How to Trim & Glue a Poster", "href": "/how-to-glue-a-tiled-poster/" },
-      { "label": "Source Code (GitHub)", "href": "https://github.com/archerby/widepostermaker" },
-      { "label": "MIT License", "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE" }
+      {
+        "label": "How to Trim & Glue a Poster",
+        "href": "/how-to-glue-a-tiled-poster/"
+      },
+      {
+        "label": "Source Code (GitHub)",
+        "href": "https://github.com/archerby/widepostermaker"
+      },
+      {
+        "label": "MIT License",
+        "href": "https://github.com/archerby/widepostermaker/blob/main/LICENSE"
+      }
     ],
     "copyright": "MIT Licensed Open Source · WidePosterMaker.com",
     "tagline": "Zero uploads · No cookies"
