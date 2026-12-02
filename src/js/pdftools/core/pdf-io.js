@@ -26,6 +26,18 @@ export async function openPdf(bytes) {
     throw new PdfToolError('corrupt', err?.message || String(err));
   }
   if (count === 0) throw new PdfToolError('corrupt', 'no pages');
+  // A cut-off file still "opens": pdf-lib recovers the objects it can find, and the page tree
+  // just lists fewer pages. The root /Count was written for the complete file.
+  const { PDFName, PDFNumber } = await getPdfLib();
+  let declared;
+  try {
+    declared = doc.context.lookup(doc.catalog.Pages().get(PDFName.of('Count')));
+  } catch (err) {
+    throw new PdfToolError('corrupt', err?.message || String(err));
+  }
+  if (!(declared instanceof PDFNumber) || declared.asNumber() !== count) {
+    throw new PdfToolError('corrupt', 'page count mismatch');
+  }
   return doc;
 }
 
