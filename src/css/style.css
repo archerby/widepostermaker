@@ -1243,6 +1243,7 @@ th {
 .pt-options .pt-raster-warning { grid-column: 1 / -1; margin: 0; }
 .pt-result.no-download .pt-result-note { color: var(--muted); }
 .pt-result-note a { white-space: nowrap; }
+.pt-result .pt-result-note.is-ok { color: var(--ok); }
 .pt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .pt-progress { width: 100%; height: 8px; }
 .export-status.status-warn { color: var(--warn); }

@@ -53,7 +53,7 @@ export function mountCompress(shell) {
       try {
         const bytes = await compressOne(item.bytes, { signal, onProgress: ok.length === 1 ? progress : undefined });
         outputs.push(worthKeeping(before, bytes.length)
-          ? { name: names[k], label: item.name, bytes, before, note: t('savedPct', { pct: Math.round((1 - bytes.length / before) * 100) }) }
+          ? { name: names[k], label: item.name, bytes, before, note: t('savedPct', { pct: Math.round((1 - bytes.length / before) * 100) }), noteKind: 'ok' }
           : { name: names[k], label: item.name, bytes: null, before, note: t('alreadyOptimized') });
       } catch (err) {
         if (err?.code === 'aborted' || ok.length === 1) throw err;

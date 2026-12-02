@@ -147,7 +147,7 @@ export function createShell(root, strings) {
       }
       if (size) info.append(el('span', 'pt-result-size', size));
       if (out.note) {
-        const note = el('p', 'pt-result-note', out.note);
+        const note = el('p', `pt-result-note${out.noteKind ? ` is-${out.noteKind}` : ''}`, out.note);
         if (out.noteLink?.href) {
           const link = el('a', '', out.noteLink.text);
           link.href = out.noteLink.href;
