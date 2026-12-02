@@ -76,6 +76,49 @@ export async function makeLinkedDeck(n, { imgPx = 80 } = {}) {
   return doc.save();
 }
 
+/**
+ * `n` pages with one noise image each. With `form`, an Acrobat-style form spans all pages: one text
+ * field with a widget (/P set) on every page, a radio group with one option per page, and on page 1 a
+ * push-button widget whose /A jumps to the last page.
+ */
+export async function makeFormDeck(n, { form = true, imgPx = 80 } = {}) {
+  const { PDFDocument, PDFString } = await getPdfLib();
+  const doc = await PDFDocument.create();
+  const pages = [];
+  for (let i = 0; i < n; i += 1) {
+    const page = doc.addPage([300 + i, 400]);
+    page.drawImage(await doc.embedPng(makeNoisePng(imgPx, imgPx, i + 1)), { x: 10, y: 10, width: 200, height: 200 });
+    pages.push(page);
+  }
+  if (form) {
+    const f = doc.getForm();
+    const text = f.createTextField('applicant');
+    text.setText('Jan');
+    const radio = f.createRadioGroup('choice');
+    pages.forEach((page, i) => {
+      text.addToPage(page, { x: 220, y: 20, width: 70, height: 20 });
+      radio.addOptionToPage(`o${i}`, page, { x: 220, y: 60, width: 15, height: 15 });
+    });
+    const ctx = doc.context;
+    const button = ctx.register(ctx.obj({
+      Type: 'Annot', Subtype: 'Widget', FT: 'Btn', Ff: 65536, T: PDFString.of('jump'), Rect: [220, 100, 260, 120],
+      P: pages[0].ref, A: { S: 'GoTo', D: [pages[n - 1].ref, 'Fit'] },
+    }));
+    pages[0].node.addAnnot(button);
+  }
+  return doc.save();
+}
+
+/** Every non-stream dictionary of `doc` as "ref dict" text, to check a document was left untouched. */
+export async function dictSnapshot(doc) {
+  const { PDFDict } = await getPdfLib();
+  const out = [];
+  for (const [ref, obj] of doc.context.enumerateIndirectObjects()) {
+    if (obj instanceof PDFDict) out.push(`${ref} ${obj}`);
+  }
+  return out.sort().join('\n');
+}
+
 /** Annotation summaries of every page: [[{ subtype: '/Link', action: '/URI'|null, dest: 'array'|'string'|'name'|null }...], ...]. */
 export async function pageAnnots(bytes) {
   const { PDFDocument, PDFName, PDFArray, PDFDict, PDFString, PDFHexString } = await getPdfLib();

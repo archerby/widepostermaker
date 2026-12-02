@@ -70,54 +70,138 @@ export function savePdf(doc) {
   return doc.save({ useObjectStreams: true });
 }
 
-/**
- * Is `annot` a Link that jumps to a page of this document by explicit destination
- * (/Dest [pageRef ...] or /A << /S /GoTo /D [pageRef ...] >>)?
- */
-function isInternalPageLink(lib, ctx, annot) {
+/** Which key of `dict` jumps to a page by explicit destination: 'Dest' ([pageRef …]), 'A' (GoTo [pageRef …]) or null. */
+function pageJumpKey(lib, ctx, dict) {
   const { PDFDict, PDFArray, PDFName } = lib;
-  if (!(annot instanceof PDFDict)) return false;
-  if (ctx.lookup(annot.get(PDFName.of('Subtype'))) !== PDFName.of('Link')) return false;
-  if (ctx.lookup(annot.get(PDFName.of('Dest'))) instanceof PDFArray) return true;
-  const action = ctx.lookup(annot.get(PDFName.of('A')));
-  return (
+  if (ctx.lookup(dict.get(PDFName.of('Dest'))) instanceof PDFArray) return 'Dest';
+  const action = ctx.lookup(dict.get(PDFName.of('A')));
+  if (
     action instanceof PDFDict &&
     ctx.lookup(action.get(PDFName.of('S'))) === PDFName.of('GoTo') &&
     ctx.lookup(action.get(PDFName.of('D'))) instanceof PDFArray
+  ) return 'A';
+  return null;
+}
+
+function isInternalPageLink(lib, ctx, annot) {
+  const { PDFDict, PDFName } = lib;
+  return (
+    annot instanceof PDFDict &&
+    ctx.lookup(annot.get(PDFName.of('Subtype'))) === PDFName.of('Link') &&
+    pageJumpKey(lib, ctx, annot) !== null
   );
 }
 
 /**
- * out.copyPages(src, indices) without internal page links.
- * pdf-lib copies everything a page references, and a "next page" link references the next page,
- * which references the one after it: one extracted page would carry the whole deck as orphan
- * objects (and a merge would write every linked page twice). Such links are hidden from the
- * copier for the duration of the copy; web links, notes, form widgets and links to named
- * destinations stay. `src` is left as it was.
+ * What to hide from pdf-lib's copier: [{ dict, key: PDFName, value: PDFObject | undefined (= delete) }].
+ * - every page: Link annotations that jump to a page by explicit destination leave /Annots;
+ *   article beads (/B) go, since their /N chain reaches the other pages;
+ * - every annotation and form field reachable from any page (via /Annots, /Parent, /Kids, /Popup):
+ *   /P (its page; optional per the spec) and any explicit-destination /Dest or /A GoTo go,
+ *   and widgets lose /Parent (their field).
+ *   A form field spanning pages links all of them: widget /Parent → field /Kids → widget /P.
  */
-export async function copyPagesWithoutInternalLinks(out, src, indices) {
-  const lib = await getPdfLib();
-  const { PDFArray, PDFName } = lib;
+function buildHidePlan(lib, src) {
+  const { PDFArray, PDFDict, PDFName } = lib;
   const ctx = src.context;
   const ANNOTS = PDFName.of('Annots');
-  const srcPages = src.getPages();
-  const replaced = new Map(); // page node -> original /Annots value (direct array or ref)
-  try {
-    for (const index of indices) {
-      const node = srcPages[index]?.node;
-      if (!node || replaced.has(node)) continue;
-      const raw = node.get(ANNOTS);
-      const annots = ctx.lookup(raw);
-      if (!(annots instanceof PDFArray)) continue;
-      const keep = annots.asArray().filter((entry) => !isInternalPageLink(lib, ctx, ctx.lookup(entry)));
-      if (keep.length === annots.size()) continue;
-      replaced.set(node, raw);
-      if (keep.length) node.set(ANNOTS, ctx.obj(keep));
-      else node.delete(ANNOTS);
+  const plan = [];
+  const seen = new Set();
+  const queue = [];
+  const visit = (value) => {
+    const obj = ctx.lookup(value);
+    if (obj instanceof PDFDict && !seen.has(obj)) {
+      seen.add(obj);
+      queue.push(obj);
     }
+  };
+  for (const page of src.getPages()) {
+    const node = page.node;
+    if (node.get(PDFName.of('B')) !== undefined) plan.push({ dict: node, key: PDFName.of('B'), value: undefined });
+    const annots = ctx.lookup(node.get(ANNOTS));
+    if (!(annots instanceof PDFArray)) continue;
+    const entries = annots.asArray();
+    entries.forEach(visit);
+    const keep = entries.filter((entry) => !isInternalPageLink(lib, ctx, ctx.lookup(entry)));
+    if (keep.length !== entries.length) {
+      plan.push({ dict: node, key: ANNOTS, value: keep.length ? ctx.obj(keep) : undefined });
+    }
+  }
+  while (queue.length) {
+    const dict = queue.pop();
+    if (dict.get(PDFName.of('P')) !== undefined) plan.push({ dict, key: PDFName.of('P'), value: undefined });
+    const jump = pageJumpKey(lib, ctx, dict);
+    if (jump) plan.push({ dict, key: PDFName.of(jump), value: undefined });
+    // The output has no /AcroForm, so a widget only shows its appearance (/AP); its field (/Parent)
+    // would bring along the widgets of the other pages, deleted ones included.
+    if (ctx.lookup(dict.get(PDFName.of('Subtype'))) === PDFName.of('Widget') && dict.get(PDFName.of('Parent')) !== undefined) {
+      plan.push({ dict, key: PDFName.of('Parent'), value: undefined });
+    }
+    visit(dict.get(PDFName.of('Parent')));
+    visit(dict.get(PDFName.of('Popup')));
+    const kids = ctx.lookup(dict.get(PDFName.of('Kids')));
+    if (kids instanceof PDFArray) kids.asArray().forEach(visit);
+  }
+  return plan;
+}
+
+const hideStates = new WeakMap(); // source PDFDocument -> { plan, depth, saved: Map(dict -> entries) }
+
+function hideFromCopier(lib, src) {
+  let state = hideStates.get(src);
+  if (!state) {
+    state = { plan: buildHidePlan(lib, src), depth: 0, saved: new Map() };
+    hideStates.set(src, state);
+  }
+  if (state.depth === 0) {
+    const saved = new Map(); // dict -> its entries in their original order
+    for (const { dict, key, value } of state.plan) {
+      if (!saved.has(dict)) saved.set(dict, dict.entries());
+      if (value === undefined) dict.delete(key);
+      else dict.set(key, value);
+    }
+    state.saved = saved;
+  }
+  state.depth += 1;
+  return state;
+}
+
+function restoreAfterCopy(state) {
+  state.depth -= 1;
+  if (state.depth > 0) return;
+  // Rewrite every touched dictionary as it was, key order included, so a later save is unchanged.
+  for (const [dict, entries] of state.saved) {
+    for (const key of dict.keys()) dict.delete(key);
+    for (const [key, value] of entries) dict.set(key, value);
+  }
+  state.saved = new Map();
+}
+
+/**
+ * out.copyPages(src, indices) without dragging other pages along.
+ * pdf-lib copies everything a page references. A "next page" link references the next page, which
+ * references the one after it; a form field spanning pages references every page through its
+ * widgets' /P. One extracted page would then carry the whole document as orphan objects (deleted
+ * pages included, so recoverable), and a merge would write such pages twice. Those references are
+ * hidden for the duration of the copy (buildHidePlan, computed once per document): internal page
+ * links are dropped, annotations lose /P and page jumps. Web links, notes, widgets and links to
+ * named destinations stay. `src` is restored exactly, also when the copy throws; concurrent copies
+ * of one document share the hidden state.
+ * Throws PdfToolError('noPages') unless every index is an integer page index of `src`.
+ */
+export async function copyPagesWithoutInternalLinks(out, src, indices) {
+  const count = src.getPageCount();
+  for (const index of indices) {
+    if (!Number.isInteger(index) || index < 0 || index >= count) {
+      throw new PdfToolError('noPages', `page index ${index} is not in 0..${count - 1}`);
+    }
+  }
+  const lib = await getPdfLib();
+  const state = hideFromCopier(lib, src);
+  try {
     return await out.copyPages(src, indices);
   } finally {
-    for (const [node, raw] of replaced) node.set(ANNOTS, raw);
+    restoreAfterCopy(state);
   }
 }
 
