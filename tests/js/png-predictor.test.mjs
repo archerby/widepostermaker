@@ -30,3 +30,15 @@ test('unpredictPng rejects short data and unknown filter types', () => {
   bad[5] = 7; // row 2 filter byte
   assert.throws(() => unpredictPng(bad, { rowBytes: 4, bpp: 1, rows: 3 }), /filter type 7/);
 });
+
+test('unpredictPng works in place: the result is the start of the input buffer, which it overwrites', () => {
+  const w = 50;
+  const h = 40;
+  const raw = gradient(w, h, 3, 2);
+  const filtered = pngFilterRows(raw, w * 3, 3, [4, 3, 2, 1, 0]);
+  const out = unpredictPng(filtered, { rowBytes: w * 3, bpp: 3, rows: h });
+  assert.equal(out.buffer, filtered.buffer);
+  assert.equal(out.byteOffset, filtered.byteOffset);
+  assert.equal(out.length, w * 3 * h);
+  assert.deepEqual(out, raw);
+});

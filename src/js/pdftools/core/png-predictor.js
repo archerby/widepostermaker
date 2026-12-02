@@ -1,12 +1,19 @@
 /**
  * Undo PNG row filters, as used by PDF /FlateDecode /DecodeParms /Predictor 10–15: every row is one
  * filter-type byte (0 None, 1 Sub, 2 Up, 3 Average, 4 Paeth) followed by rowBytes filtered bytes.
- * bpp = bytes per pixel (left neighbour distance). Pure; throws on short data or an unknown type.
+ * bpp = bytes per pixel (left neighbour distance). Throws on short data or an unknown type.
+ *
+ * Works IN PLACE and OVERWRITES `data` (also when it throws part-way): the result is
+ * data.subarray(0, rowBytes * rows). A 36-megapixel image would otherwise need a second buffer of
+ * ~100 MB next to the inflated one. This is safe because writes never overtake reads: row y is
+ * written to [y·rowBytes, (y+1)·rowBytes), while its input starts at y·(rowBytes+1)+1, past both
+ * the output position of every byte still to be read and the filter-type byte, which is read first;
+ * the rows above, which Up/Average/Paeth read, lie below and are no longer written to.
  */
 export function unpredictPng(data, { rowBytes, bpp, rows }) {
   const stride = rowBytes + 1;
   if (data.length < stride * rows) throw new Error(`PNG predictor: short data (${data.length} < ${stride * rows})`);
-  const out = new Uint8Array(rowBytes * rows);
+  const out = data; // same memory: see above
   for (let y = 0; y < rows; y += 1) {
     const type = data[y * stride];
     const src = y * stride + 1;
@@ -33,5 +40,5 @@ export function unpredictPng(data, { rowBytes, bpp, rows }) {
       out[dst + i] = v & 0xff;
     }
   }
-  return out;
+  return data.subarray(0, rowBytes * rows);
 }

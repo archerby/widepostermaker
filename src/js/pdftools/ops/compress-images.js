@@ -194,6 +194,8 @@ async function codecInput(stream, info) {
   const rowBytes = info.width * info.comps;
   const stored = (info.predictor ? rowBytes + 1 : rowBytes) * info.height; // + 1 filter-type byte per row
   const inflated = info.inflate ? await inflate(stream.contents, stored) : stream.contents;
+  // unpredictPng overwrites its input: only ever our own inflated copy (a predictor implies Flate),
+  // never stream.contents, which stays in the file when the image is not replaced.
   const pixels = info.predictor ? unpredictPng(inflated, { rowBytes, bpp: info.comps, rows: info.height }) : inflated;
   if (pixels.length < rowBytes * info.height) throw new Error('image data too short');
   return { kind: 'raw', pixels: pixels.subarray(0, rowBytes * info.height), comps: info.comps };
