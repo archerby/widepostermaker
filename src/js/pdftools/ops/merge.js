@@ -1,5 +1,5 @@
 /** Merge PDFs and images (JPEG/PNG bytes) into one PDF, in list order. */
-import { PdfToolError, openPdf, newPdf, savePdf, yieldToUi, checkAbort } from '../core/pdf-io.js';
+import { PdfToolError, openPdf, newPdf, savePdf, yieldToUi, checkAbort, copyPagesWithoutInternalLinks } from '../core/pdf-io.js';
 
 const PT_PER_MM = 72 / 25.4;
 const PAGE_SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
@@ -37,7 +37,7 @@ export async function mergeItems(items, opts = {}) {
     try {
       if (item.kind === 'pdf') {
         const src = await openPdf(item.bytes);
-        const pages = await out.copyPages(src, src.getPageIndices());
+        const pages = await copyPagesWithoutInternalLinks(out, src, src.getPageIndices());
         for (const page of pages) out.addPage(page);
       } else {
         let img;
