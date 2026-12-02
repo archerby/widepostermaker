@@ -129,3 +129,113 @@ export function targetSize(width, height, longestSidePt, dpi) {
   const scale = dpi / effective;
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
+
+/** zlib-inflate with the platform's DecompressionStream (browser, worker and Node ≥ 18). */
+export async function inflate(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+/** Everything the codec needs for one image: { kind:'jpeg', bytes } or { kind:'raw', pixels, comps }. */
+async function codecInput(stream, info) {
+  if (info.kind === 'jpeg') return { kind: 'jpeg', bytes: stream.contents, comps: info.comps };
+  const rowBytes = info.width * info.comps;
+  const inflated = await inflate(stream.contents);
+  const pixels = info.predictor ? unpredictPng(inflated, { rowBytes, bpp: info.comps, rows: info.height }) : inflated;
+  if (pixels.length < rowBytes * info.height) throw new Error('image data too short');
+  return { kind: 'raw', pixels: pixels.subarray(0, rowBytes * info.height), comps: info.comps };
+}
+
+/** Keys of the old image dict that describe the old encoding; every other key (SMask, Intent, Metadata, OC…) is kept. */
+const ENCODING_KEYS = ['Filter', 'DecodeParms', 'Length', 'Width', 'Height', 'BitsPerComponent', 'ColorSpace', 'DL'];
+
+function jpegImageStream(lib, ctx, oldDict, jpeg, width, height) {
+  const { PDFDict, PDFName, PDFNumber, PDFRawStream } = lib;
+  const drop = new Set(ENCODING_KEYS.map((k) => PDFName.of(k)));
+  const map = new Map();
+  for (const [key, value] of oldDict.entries()) if (!drop.has(key)) map.set(key, value);
+  map.set(PDFName.of('Width'), PDFNumber.of(width));
+  map.set(PDFName.of('Height'), PDFNumber.of(height));
+  map.set(PDFName.of('BitsPerComponent'), PDFNumber.of(8));
+  map.set(PDFName.of('ColorSpace'), PDFName.of('DeviceRGB'));
+  map.set(PDFName.of('Filter'), PDFName.of('DCTDecode'));
+  return PDFRawStream.of(PDFDict.fromMapWithContext(map, ctx), jpeg);
+}
+
+/**
+ * Re-encode every eligible image at the level's DPI and quality; replace it only when the JPEG is
+ * ≤ REPLACE_RATIO of the old bytes. An image that fails to inflate or decode is left as it was.
+ * codec.encode({ kind, bytes | pixels, comps, width, height, targetWidth, targetHeight, quality }) → Promise<Uint8Array>.
+ * Returns { images: eligible count, replaced }.
+ */
+export async function recompressImages(lib, doc, { dpi, quality, codec, signal, onProgress }) {
+  const { eligible } = findImages(lib, doc);
+  const longest = longestPageSide(doc);
+  let replaced = 0;
+  for (let i = 0; i < eligible.length; i += 1) {
+    checkAbort(signal);
+    const { ref, stream, info } = eligible[i];
+    const target = targetSize(info.width, info.height, longest, dpi);
+    let jpeg = null;
+    try {
+      const input = await codecInput(stream, info);
+      jpeg = await codec.encode({ ...input, width: info.width, height: info.height, targetWidth: target.width, targetHeight: target.height, quality });
+    } catch {
+      jpeg = null; // undecodable or unsupported in this browser: keep the original
+    }
+    checkAbort(signal);
+    if (jpeg && jpeg.length <= stream.contents.length * REPLACE_RATIO) {
+      doc.context.assign(ref, jpegImageStream(lib, doc.context, stream.dict, jpeg, target.width, target.height));
+      replaced += 1;
+    }
+    onProgress?.(i + 1, eligible.length);
+    await yieldToUi();
+  }
+  return { images: eligible.length, replaced };
+}
+
+/** Remove /Thumb from every page and delete the thumbnail streams (pdf-lib would still write orphans). */
+export function removeThumbnails(lib, doc) {
+  const { PDFName, PDFRef } = lib;
+  const key = PDFName.of('Thumb');
+  for (const page of doc.getPages()) {
+    const thumb = page.node.get(key);
+    if (thumb === undefined) continue;
+    page.node.delete(key);
+    if (thumb instanceof PDFRef) doc.context.delete(thumb);
+  }
+}
+
+/**
+ * Delete every indirect object that /Root and /Info do not reach (old revisions of incremental
+ * updates, orphaned thumbnails, unused fonts). Returns the number of objects deleted.
+ */
+export function pruneUnreachable(lib, doc) {
+  const { PDFRef, PDFDict, PDFArray, PDFStream } = lib;
+  const ctx = doc.context;
+  const seen = new Set();
+  const stack = [ctx.trailerInfo.Root, ctx.trailerInfo.Info].filter((v) => v !== undefined);
+  while (stack.length) {
+    const value = stack.pop();
+    if (value instanceof PDFRef) {
+      if (seen.has(value)) continue;
+      seen.add(value);
+      const target = ctx.lookup(value);
+      if (target !== undefined) stack.push(target);
+    } else if (value instanceof PDFDict) {
+      for (const [, v] of value.entries()) stack.push(v);
+    } else if (value instanceof PDFArray) {
+      for (const v of value.asArray()) stack.push(v);
+    } else if (value instanceof PDFStream) {
+      stack.push(value.dict);
+    }
+  }
+  let removed = 0;
+  for (const [ref] of ctx.enumerateIndirectObjects()) {
+    if (!seen.has(ref)) {
+      ctx.delete(ref);
+      removed += 1;
+    }
+  }
+  return removed;
+}
