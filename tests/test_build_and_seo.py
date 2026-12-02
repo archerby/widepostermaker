@@ -33,6 +33,10 @@ SLUGS = (
     "print-pdf-on-multiple-pages",
 )
 NEW_SLUGS = SLUGS[-4:]
+PDF_TOOL_SLUGS = ("merge-pdf", "jpg-to-pdf", "split-pdf", "delete-pdf-pages")
+PDF_SLUGS = ("pdf-tools",) + PDF_TOOL_SLUGS
+ALL_SLUGS = SLUGS + PDF_SLUGS
+PDF_TOOL_KIND = {"merge-pdf": "merge", "jpg-to-pdf": "merge", "split-pdf": "split", "delete-pdf-pages": "organize"}
 EXPECTED_CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self'; "
     "img-src 'self' blob: data:; worker-src 'self' blob:; "
@@ -151,7 +155,7 @@ def test_build_script_runs_and_emits_required_files() -> None:
     required = [
         rel_file_for(route_for(loc, slug))
         for loc in LOCALES
-        for slug in SLUGS
+        for slug in ALL_SLUGS
     ] + [
         "404.html",
         "sitemap.xml",
@@ -168,6 +172,11 @@ def test_build_script_runs_and_emits_required_files() -> None:
         "js/pdf-reader.js",
         "js/preview.js",
         "js/exif.js",
+        "js/vendor-loaders.js",
+        "js/pdftools/main.js",
+        "js/pdftools/core/pdf-io.js",
+        "js/pdftools/ops/merge.js",
+        "js/pdftools/ui/shell.js",
         "js/sample.js",
         "assets/favicon.svg",
         "assets/og-image.png",
@@ -190,7 +199,7 @@ def test_all_30_pages_seo_hreflang_csp_and_links() -> None:
     entries = [
         (loc, slug, rel_file_for(route_for(loc, slug)), f"{DOMAIN}{route_for(loc, slug)}")
         for loc in LOCALES
-        for slug in SLUGS
+        for slug in ALL_SLUGS
     ]
 
     for loc, slug, rel, expected_canonical in entries + [("en", "", "404.html", f"{DOMAIN}/")]:
@@ -291,9 +300,9 @@ def test_sitemap_30_urls_and_og_image() -> None:
         "xhtml": "http://www.w3.org/1999/xhtml",
     }
     url_nodes = root.findall("sm:url", ns)
-    assert len(url_nodes) == len(LOCALES) * len(SLUGS)
+    assert len(url_nodes) == len(LOCALES) * len(ALL_SLUGS)
 
-    expected_locs = {f"{DOMAIN}{route_for(loc, slug)}" for loc in LOCALES for slug in SLUGS}
+    expected_locs = {f"{DOMAIN}{route_for(loc, slug)}" for loc in LOCALES for slug in ALL_SLUGS}
     found_locs = set()
     for node in url_nodes:
         loc_text = node.findtext("sm:loc", default="", namespaces=ns)
@@ -383,7 +392,7 @@ def test_build_csp_rejects_bad_token() -> None:
 def test_mobile_menus_mirror_desktop_nav() -> None:
     hrefs = lambda s: re.findall(r'href="([^"]+)"', s)  # noqa: E731
     for loc in LOCALES:
-        for slug in SLUGS:
+        for slug in ALL_SLUGS:
             text = (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8")
             assert text.count('<details class="nav-menu">') == 1, (loc, slug)
             assert text.count('<details class="lang-menu">') == 1, (loc, slug)
@@ -418,16 +427,16 @@ def _main_words(html_text: str) -> int:
 
 def test_main_content_word_counts() -> None:
     for loc in LOCALES:
-        for slug in SLUGS:
+        for slug in ALL_SLUGS:
             text = (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8")
             n = _main_words(text)
-            need = 500 if slug in NEW_SLUGS else 400
+            need = 450 if slug in PDF_TOOL_SLUGS else 300 if slug == "pdf-tools" else 500 if slug in NEW_SLUGS else 400
             assert n >= need, f"{loc}/{slug or 'home'}: {n} words < {need}"
 
 
 def test_new_pages_are_linked_and_related_resolves() -> None:
     for loc in LOCALES:
-        pages = {slug: (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8") for slug in SLUGS}
+        pages = {slug: (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8") for slug in ALL_SLUGS}
         for slug, text in pages.items():
             if slug in NEW_SLUGS:
                 assert '<nav class="related"' in text, f"{loc}/{slug}: no related block"
@@ -444,16 +453,18 @@ def test_assets_are_cache_busted_consistently() -> None:
     for page in DIST.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
         assert 'href="/css/style.css"' not in text, f"Unversioned CSS in {page}"
-        assert 'src="/js/app.js"' not in text, f"Unversioned app.js in {page}"
+        assert 'src="/js/app.js"' not in text and 'src="/js/pdftools/main.js"' not in text, f"Unversioned entry in {page}"
         versions.update(re.findall(r'/css/style\.css\?v=([0-9a-f]{10})"', text))
-        versions.update(re.findall(r'/js/app\.js\?v=([0-9a-f]{10})"', text))
+        versions.update(re.findall(r'/js/(?:app|pdftools/main)\.js\?v=([0-9a-f]{10})"', text))
     assert len(versions) == 1, f"Mixed asset versions: {versions}"
     ver = versions.pop()
-    for js in (DIST / "js").glob("*.js"):
+    for js in (DIST / "js").rglob("*.js"):
         src = js.read_text(encoding="utf-8")
-        for spec in re.findall(r"""(?:from\s*|import\s*\(\s*)['"](\./[^'"]+)['"]""", src):
-            assert spec.endswith(f"?v={ver}"), f"{js.name}: unversioned import {spec}"
-            assert (DIST / "js" / spec[2:].split("?")[0]).is_file(), f"{js.name}: missing {spec}"
+        for spec in re.findall(r"""(?:from\s*|import\s*\(\s*)['"](\.{1,2}/[^'"]+)['"]""", src):
+            if "/vendor/" in spec:
+                continue
+            assert spec.endswith(f"?v={ver}"), f"{js.relative_to(DIST)}: unversioned import {spec}"
+            assert (js.parent / spec.split("?")[0]).resolve().is_file(), f"{js.relative_to(DIST)}: missing {spec}"
 
 
 def test_auto_tables_render_computed_counts() -> None:
@@ -482,7 +493,7 @@ def test_indexnow_key_file_and_payload() -> None:
     payload = mod.build_payload()
     assert payload["host"] == "widepostermaker.com"
     assert payload["keyLocation"] == f"{DOMAIN}/{key}.txt"
-    assert len(payload["urlList"]) == len(LOCALES) * len(SLUGS)
+    assert len(payload["urlList"]) == len(LOCALES) * len(ALL_SLUGS)
     assert all(u.startswith(f"{DOMAIN}/") for u in payload["urlList"])
 
 
@@ -507,3 +518,41 @@ def test_pdftools_i18n_complete_in_every_locale() -> None:
         data = json.loads((ROOT / f"content/i18n/{loc}.json").read_text(encoding="utf-8"))
         _same_shape_and_placeholders(en, data["pdftools"], loc)
         assert [n["slug"] for n in data["nav"]] == ["", "pdf-tools"], f"{loc}: nav must be [home, pdf-tools]"
+
+
+def test_pdftool_pages_wire_the_right_tool() -> None:
+    for loc in LOCALES:
+        for slug in PDF_TOOL_SLUGS:
+            t = (DIST / rel_file_for(route_for(loc, slug))).read_text(encoding="utf-8")
+            assert f'data-tool="{PDF_TOOL_KIND[slug]}"' in t, (loc, slug)
+            assert re.search(r'<script type="module" src="/js/pdftools/main\.js\?v=[0-9a-f]{10}"></script>', t), (loc, slug)
+            assert "/js/app.js" not in t, (loc, slug)
+            data = json.loads(re.search(r'<script id="pdftools-i18n" type="application/json">(.*?)</script>', t, re.S).group(1))
+            assert data["lang"] == loc and data["homeHref"] == route_for(loc, "") and data["download"], (loc, slug)
+            input_tag = re.search(r'<input id="pt-file-input"[^>]*>', t).group(0)
+            assert (" multiple" in input_tag) == (PDF_TOOL_KIND[slug] == "merge"), (loc, slug, input_tag)
+            ld = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)]
+            assert any(x.get("@type") == "WebApplication" for x in ld), (loc, slug)
+        assert 'data-preset="images"' in (DIST / rel_file_for(route_for(loc, "jpg-to-pdf"))).read_text(encoding="utf-8")
+
+
+def test_header_nav_is_poster_maker_and_pdf_tools() -> None:
+    for loc in LOCALES:
+        t = (DIST / rel_file_for(route_for(loc, "merge-pdf"))).read_text(encoding="utf-8")
+        nav = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', t, re.S).group(1)
+        assert re.findall(r'href="([^"]+)"', nav) == [route_for(loc, ""), route_for(loc, "pdf-tools")], loc
+        assert f'href="{route_for(loc, "pdf-tools")}" aria-current="page"' not in nav  # not the hub page
+        hub = (DIST / rel_file_for(route_for(loc, "pdf-tools"))).read_text(encoding="utf-8")
+        hub_nav = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', hub, re.S).group(1)
+        assert f'href="{route_for(loc, "pdf-tools")}" aria-current="page"' in hub_nav, loc
+
+
+def test_hub_links_every_tool_and_the_poster_maker() -> None:
+    for loc in LOCALES:
+        hub = (DIST / rel_file_for(route_for(loc, "pdf-tools"))).read_text(encoding="utf-8")
+        cards = re.findall(r'class="related-card" href="([^"]+)"', hub)
+        assert cards == [route_for(loc, s) for s in PDF_TOOL_SLUGS] + [route_for(loc, "")], (loc, cards)
+        ld = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', hub, re.S)]
+        assert any(x.get("@type") == "CollectionPage" and x.get("inLanguage") == loc for x in ld), loc
+        footer = (DIST / rel_file_for(route_for(loc, ""))).read_text(encoding="utf-8").split('<footer', 1)[1]
+        assert f'href="{route_for(loc, "pdf-tools")}"' in footer, loc

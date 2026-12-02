@@ -1,0 +1,44 @@
+<section class="hero">
+  <div class="breadcrumbs"><a href="{{HUB_HREF}}">{{HUB_LABEL}}</a> / <span>{{BREADCRUMB_TITLE}}</span></div>
+  <div class="eyebrow">{{EYEBROW}}</div>
+  <h1>{{H1}}</h1>
+  <p class="hero-lead">{{LEAD}}</p>
+</section>
+
+<section id="pdftool-app" class="tool-card pdftool" aria-label="{{PT_WORKSPACE_ARIA}}" data-tool="{{PDFTOOL}}" data-preset="{{PDFTOOL_PRESET}}">
+  <div id="pt-dropzone" class="dropzone">
+    <p class="dropzone-title"><span class="drop-title-mouse">{{PT_DROP_TITLE}}</span><span class="drop-title-touch">{{PT_DROP_TITLE_TOUCH}}</span></p>
+    <p class="dropzone-sub">{{PT_DROP_SUB}}</p>
+    <div class="dropzone-actions">
+      <label class="btn btn-primary" for="pt-file-input">{{PT_CHOOSE}}</label>
+      <input id="pt-file-input" class="file-input-hidden" type="file" accept="{{PT_ACCEPT}}"{{PT_MULTIPLE}}>
+    </div>
+  </div>
+
+  <div id="pt-workspace" class="pt-workspace" hidden>
+    <div id="pt-files" class="pt-files"></div>
+    <div id="pt-options" class="pt-options"></div>
+    <div class="pt-actions">
+      <button id="pt-run" class="btn btn-primary" type="button" disabled>{{PT_RUN}}</button>
+      <button id="pt-reset" class="btn btn-secondary" type="button">{{PT_START_OVER}}</button>
+    </div>
+    <progress id="pt-progress" class="pt-progress" max="1" value="0" hidden></progress>
+    <p id="pt-status" class="export-status" role="status" aria-live="polite"></p>
+    <div id="pt-results" class="pt-results" hidden></div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="{{PT_TRUST_ARIA}}">
+{{PT_TRUST_CARDS}}
+</section>
+
+{{BODY_SECTIONS}}
+
+{{RELATED}}
+
+<section class="content-section">
+  <h2>{{UI_FAQ_HEADING}}</h2>
+  <div class="faq-list">
+{{FAQ_ITEMS}}
+  </div>
+</section>

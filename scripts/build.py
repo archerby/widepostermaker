@@ -29,6 +29,9 @@ BEACON_TOKEN_RE = re.compile(r"^[0-9a-f]{32}$")
 INDEXNOW_KEY_RE = re.compile(r"^[A-Za-z0-9-]{8,128}$")
 CF_SCRIPT_ORIGIN = "https://static.cloudflareinsights.com"
 CF_CONNECT_ORIGIN = "https://cloudflareinsights.com"
+DEFAULT_PRESETS = {"paper": "auto", "units": "auto", "mode": "sheets-width", "value": 3, "map": True}
+PDFTOOL_KINDS = {"merge", "split", "organize"}
+HUB_SLUG = "pdf-tools"
 
 
 def esc(val: object) -> str:
@@ -112,9 +115,7 @@ def render_chips(chips: list[dict], i18n: dict, route: str) -> str:
     return f'  <div class="chips" aria-label="{esc(i18n["chipsLabel"])}">\n' + "\n".join(links) + "\n  </div>"
 
 
-def render_related(slugs: list[str], loc_pages: dict[str, dict], i18n: dict) -> str:
-    if not slugs:
-        return ""
+def render_cards(slugs: list[str], loc_pages: dict[str, dict], i18n: dict) -> str:
     cards: list[str] = []
     for slug in slugs:
         if slug not in loc_pages:
@@ -124,33 +125,46 @@ def render_related(slugs: list[str], loc_pages: dict[str, dict], i18n: dict) -> 
             f'    <a class="related-card" href="{esc(target["route"])}">'
             f'<strong>{esc(target["h1"])}</strong><span>{esc(target["description"])}</span></a>'
         )
+    return "\n".join(cards)
+
+
+def render_related(slugs: list[str], loc_pages: dict[str, dict], i18n: dict) -> str:
+    if not slugs:
+        return ""
     heading = esc(i18n["relatedHeading"])
     return (
         f'<nav class="related" aria-label="{heading}">\n  <h2>{heading}</h2>\n  <div class="related-grid">\n'
-        + "\n".join(cards)
+        + render_cards(slugs, loc_pages, i18n)
         + "\n  </div>\n</nav>"
     )
 
 
-ASSET_IMPORT_RE = re.compile(r"""(from\s*|import\s*\(\s*)(['"])(\./[a-z0-9-]+\.js)\2""")
+ASSET_IMPORT_RE = re.compile(r"""(from\s*|import\s*\(\s*)(['"])((?:\./|(?:\.\./)+)(?:[a-z0-9-]+/)*[a-z0-9-]+\.js)\2""")
+ENTRY_SCRIPTS = ("/js/app.js", "/js/pdftools/main.js")
 
 
 def cache_bust(dist: pathlib.Path) -> str:
-    """Version app CSS/JS URLs by content hash so a deploy never mixes old assets with new HTML."""
+    """Version CSS/JS URLs by content hash so a deploy never mixes old assets with new HTML."""
     digest = hashlib.sha256()
-    assets = sorted([*dist.glob("css/*.css"), *dist.glob("js/*.js")])
+    assets = sorted([*dist.glob("css/*.css"), *dist.glob("js/**/*.js")])
     for asset in assets:
         digest.update(asset.relative_to(dist).as_posix().encode())
         digest.update(asset.read_bytes())
     ver = digest.hexdigest()[:10]
-    for js in dist.glob("js/*.js"):
+
+    def version_import(m: re.Match) -> str:
+        if "/vendor/" in m.group(3):
+            return m.group(0)
+        return f"{m.group(1)}{m.group(2)}{m.group(3)}?v={ver}{m.group(2)}"
+
+    for js in dist.glob("js/**/*.js"):
         src = js.read_text(encoding="utf-8")
-        out = ASSET_IMPORT_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}?v={ver}{m.group(2)}", src)
-        js.write_text(out, encoding="utf-8", newline="\n")
+        js.write_text(ASSET_IMPORT_RE.sub(version_import, src), encoding="utf-8", newline="\n")
     for page in dist.rglob("*.html"):
         html_text = page.read_text(encoding="utf-8")
         html_text = html_text.replace('href="/css/style.css"', f'href="/css/style.css?v={ver}"')
-        html_text = html_text.replace('src="/js/app.js"', f'src="/js/app.js?v={ver}"')
+        for entry in ENTRY_SCRIPTS:
+            html_text = html_text.replace(f'src="{entry}"', f'src="{entry}?v={ver}"')
         page.write_text(html_text, encoding="utf-8", newline="\n")
     return ver
 
@@ -229,7 +243,7 @@ def build_json_ld(page: dict, i18n: dict) -> str:
     lang = i18n["lang"]
     schemas: list[dict] = []
 
-    if page["template"] == "tool":
+    if page["template"] in ("tool", "pdftool"):
         schemas.append(
             {
                 "@context": "https://schema.org",
@@ -247,6 +261,17 @@ def build_json_ld(page: dict, i18n: dict) -> str:
                     "price": "0",
                     "priceCurrency": "USD",
                 },
+            }
+        )
+    elif page["template"] == "hub":
+        schemas.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": page["h1"],
+                "url": canonical,
+                "inLanguage": lang,
+                "description": page["description"],
             }
         )
     else:
@@ -491,6 +516,42 @@ def build_404_page(base_tpl: str, i18n_map: dict[str, dict], site: dict) -> str:
     )
 
 
+def pdftool_tokens(page: dict, i18n: dict, loc_pages: dict[str, dict]) -> dict[str, str]:
+    s = i18n["pdftools"]["static"]
+    tokens = {
+        "PT_TRUST_ARIA": esc(s["trustAria"]),
+        "PT_TRUST_CARDS": render_trust_cards(s["trust"]),
+        "HUB_CARDS": render_cards(page.get("hubCards", []), loc_pages, i18n) if page["template"] == "hub" else "",
+    }
+    if page["template"] != "pdftool":
+        return tokens
+    tool = page["pdftool"]["tool"]
+    preset = page["pdftool"].get("preset", "")
+    if tool not in PDFTOOL_KINDS:
+        raise ValueError(f"Unknown pdftool {tool!r} in {page['route']}")
+    variant = "images" if preset == "images" else tool
+    many = tool == "merge"
+    hub = loc_pages[HUB_SLUG]
+    tokens.update(
+        {
+            "PDFTOOL": esc(tool),
+            "PDFTOOL_PRESET": esc(preset),
+            "HUB_HREF": esc(hub["route"]),
+            "HUB_LABEL": esc(hub.get("navLabel") or hub["breadcrumbTitle"]),
+            "PT_WORKSPACE_ARIA": esc(s["workspaceAria"]),
+            "PT_DROP_TITLE": esc(s["dropTitleImages"] if preset == "images" else s["dropTitleMany"] if many else s["dropTitleOne"]),
+            "PT_DROP_TITLE_TOUCH": esc(s["dropTitleTouch"]),
+            "PT_DROP_SUB": esc(s["dropSub"][variant]),
+            "PT_CHOOSE": esc(s["chooseFiles"] if many else s["chooseFile"]),
+            "PT_ACCEPT": "image/*,application/pdf,.pdf" if many else "application/pdf,.pdf",
+            "PT_MULTIPLE": " multiple" if many else "",
+            "PT_RUN": esc(s["run"][variant]),
+            "PT_START_OVER": esc(s["startOver"]),
+        }
+    )
+    return tokens
+
+
 def main() -> None:
     i18n_map = {
         loc: json.loads((CONTENT / "i18n" / f"{loc}.json").read_text(encoding="utf-8"))
@@ -500,6 +561,9 @@ def main() -> None:
     base_tpl = (TEMPLATES / "base.html").read_text(encoding="utf-8")
     tool_tpl = (TEMPLATES / "tool.html").read_text(encoding="utf-8")
     guide_tpl = (TEMPLATES / "guide.html").read_text(encoding="utf-8")
+    pdftool_tpl = (TEMPLATES / "pdftool.html").read_text(encoding="utf-8")
+    hub_tpl = (TEMPLATES / "hub.html").read_text(encoding="utf-8")
+    templates = {"tool": tool_tpl, "guide": guide_tpl, "pdftool": pdftool_tpl, "hub": hub_tpl}
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -530,12 +594,12 @@ def main() -> None:
         ui = i18n["ui"]
         guide = i18n["guide"]
         domain = i18n["domain"].rstrip("/")
-        tpl = tool_tpl if page["template"] == "tool" else guide_tpl
-        presets = page["presets"]
+        tpl = templates[page["template"]]
+        presets = page.get("presets") or DEFAULT_PRESETS
         tool_footer_links = [
             {"label": p.get("navLabel") or p["breadcrumbTitle"], "href": p["route"]}
             for p in pages_by_loc[loc].values()
-            if p["template"] == "tool"
+            if p["template"] in ("tool", "hub")
         ]
 
         main_html = apply_tokens(
@@ -603,6 +667,7 @@ def main() -> None:
                 "GUIDE_CAP_2": esc(guide["cap2"]),
                 "GUIDE_CAP_3": esc(guide["cap3"]),
                 "GUIDE_OPEN_TOOL": esc(guide["openTool"]),
+                **pdftool_tokens(page, i18n, pages_by_loc[loc]),
             },
         )
 
@@ -612,7 +677,12 @@ def main() -> None:
                 f'  <script id="i18n-data" type="application/json">\n{safe_json_for_script(i18n["js"])}\n  </script>\n'
                 '  <script type="module" src="/js/app.js"></script>'
             )
-
+        elif page["template"] == "pdftool":
+            pt_js = {**i18n["pdftools"]["js"], "lang": i18n["lang"], "homeHref": i18n["homeHref"]}
+            extra_scripts = (
+                f'  <script id="pdftools-i18n" type="application/json">\n{safe_json_for_script(pt_js)}\n  </script>\n'
+                '  <script type="module" src="/js/pdftools/main.js"></script>'
+            )
         canonical = f"{domain}{page['route']}"
         full_html = apply_tokens(
             base_tpl,
