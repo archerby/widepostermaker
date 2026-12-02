@@ -28,7 +28,7 @@
       "paragraphs": [
         "Zakresy stron: wpisz strony i zakresy oddzielone przecinkami, na przykład 1-3, 5, 8-. Zapis 8- oznacza od strony 8 do końca. Przy opcji „Osobny plik dla każdego zakresu” z 12-stronicowego PDF-a powstaną trzy pliki: strony 1–3, strona 5 i strony 8–12, nazwane na przykład umowa_p1-3.pdf. Przy opcji „Wszystkie wybrane strony w jednym pliku” dostaniesz jeden 9-stronicowy PDF; strony występują w kolejności, w jakiej je wpiszesz, a strona wpisana dwa razy pojawi się dwa razy.",
         "Co N stron: każdy plik dostaje N stron, a ostatni może być krótszy. 25-stronicowy PDF podzielony co 10 stron daje strony 1–10, 11–20 i 21–25. Wpisz 1, żeby dostać osobny plik dla każdej strony.",
-        "Rozmiar pliku: podaj maksymalny rozmiar jednego pliku w MB. Każda część zaczyna się tam, gdzie skończyła się poprzednia, i obejmuje tyle kolejnych stron, ile zmieści się w limicie. Części mogą wyjść mniejsze, niż się spodziewasz, bo czcionki i obrazy wspólne dla kilku stron trzeba skopiować do każdej części. Pojedyncza strona, która sama przekracza limit, dostaje własny plik i jest oznaczona w wynikach.",
+        "Rozmiar pliku: podaj maksymalny rozmiar jednego pliku w MB. Każda część zaczyna się tam, gdzie skończyła się poprzednia, i obejmuje tyle kolejnych stron, ile zmieści się w limicie. Części mogą wyjść mniejsze, niż się spodziewasz, bo czcionki i obrazy wspólne dla kilku stron trzeba skopiować do każdej części. Pojedyncza strona, która sama przekracza limit, dostaje własny plik i jest oznaczona w wynikach. Jeśli potrzebujesz mniejszego pliku, najpierw skompresuj PDF.",
         "Jeśli zamiast osobnych plików chcesz wydrukować jedną dużą stronę na kilku kartkach, użyj narzędzia „Plakat z PDF” — rozkłada ono stronę na kartki do druku, a nie tnie dokumentu na pliki."
       ]
     },
@@ -69,6 +69,7 @@
     }
   ],
   "related": [
+    "compress-pdf",
     "delete-pdf-pages",
     "merge-pdf",
     "pdf-poster-splitter"

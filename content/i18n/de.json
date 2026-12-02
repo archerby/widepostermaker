@@ -215,7 +215,7 @@
       "level3": "Stark — Bilder mit 72 dpi, kleinste Datei mit markierbarem Text",
       "level4": "Maximal — jede Seite wird ein Bild mit 100 dpi",
       "rasterWarning": "Text wird zum Bild: Er lässt sich nicht mehr markieren oder durchsuchen, Links und Formularfelder gehen verloren.",
-      "alreadyOptimized": "Bereits optimiert: Komprimieren macht die Datei nicht kleiner, daher gibt es nichts herunterzuladen.",
+      "alreadyOptimized": "Bereits optimiert: Weiteres Komprimieren macht die Datei nicht kleiner, daher gibt es nichts herunterzuladen.",
       "savedPct": "{pct} % kleiner",
       "compressFirst": "PDF zuerst komprimieren"
     }

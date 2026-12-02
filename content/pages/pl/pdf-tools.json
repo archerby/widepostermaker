@@ -3,6 +3,7 @@
   "route": "/pl/pdf-tools/",
   "template": "hub",
   "hubCards": [
+    "compress-pdf",
     "merge-pdf",
     "jpg-to-pdf",
     "split-pdf",
@@ -12,9 +13,9 @@
   "navLabel": "Narzędzia PDF",
   "breadcrumbTitle": "Narzędzia PDF",
   "title": "Darmowe narzędzia PDF online — bez wysyłania plików",
-  "description": "Połącz PDF, zamień JPG na PDF, podziel PDF i usuń lub obróć strony w przeglądarce. Bez wysyłania plików, bez konta, bez znaku wodnego, także offline.",
+  "description": "Skompresuj, połącz i podziel PDF, zamień JPG na PDF, usuń lub obróć strony w przeglądarce. Bez wysyłania plików i bez konta, także offline.",
   "h1": "Darmowe narzędzia PDF działające w przeglądarce",
-  "lead": "Darmowe narzędzia PDF w przeglądarce pozwolą Ci połączyć pliki PDF, zamienić zdjęcia na jeden PDF, podzielić dokument na osobne pliki oraz usunąć, obrócić lub przestawić strony. Każde narzędzie działa w karcie przeglądarki: nic nie jest wysyłane, nie trzeba zakładać konta, a wynik nie ma znaku wodnego.",
+  "lead": "Darmowe narzędzia PDF w przeglądarce pozwolą Ci zmniejszyć rozmiar PDF-ów, połączyć pliki PDF, zamienić zdjęcia na jeden PDF, podzielić dokument na osobne pliki oraz usunąć, obrócić lub przestawić strony. Każde narzędzie działa w karcie przeglądarki: nic nie jest wysyłane, nie trzeba zakładać konta, a wynik nie ma znaku wodnego.",
   "sections": [
     {
       "heading": "Dlaczego brak wysyłania ma znaczenie",
@@ -27,6 +28,7 @@
       "heading": "Którego narzędzia potrzebujesz?",
       "listType": "ul",
       "list": [
+        "Zmniejszyć PDF do wysłania e-mailem lub wgrania na portal: „Kompresuj PDF”.",
         "Połączyć kilka plików PDF albo PDF-y i obrazy w jeden plik: „Połącz PDF”.",
         "Zamienić zdjęcia i skany w jeden PDF: „JPG do PDF”.",
         "Wyciąć kilka stron, podzielić PDF co N stron albo zmieścić każdą część w limicie rozmiaru załącznika e-mail: „Podziel PDF”.",

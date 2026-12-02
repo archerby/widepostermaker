@@ -1,0 +1,115 @@
+{
+  "slug": "compress-pdf",
+  "route": "/pl/compress-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "compress",
+    "preset": ""
+  },
+  "navLabel": "Kompresuj PDF",
+  "breadcrumbTitle": "Kompresuj PDF",
+  "title": "Zmniejsz PDF bez wysyłania — kompresja online, za darmo",
+  "description": "Zmniejsz rozmiar PDF w przeglądarce: obrazy są kompresowane na Twoim urządzeniu, nic nie jest wysyłane. Cztery poziomy, rozmiar przed i po. Bez konta.",
+  "h1": "Zmniejsz PDF bez wysyłania go na serwer",
+  "lead": "Chcesz zmniejszyć PDF, żeby zmieścił się w załączniku e-mail albo w formularzu na portalu? Skany i dokumenty pełne zdjęć skompresujesz tutaj, w przeglądarce: nic nie jest wysyłane, nie trzeba się rejestrować, wynik nie ma znaku wodnego, a tekst pozostaje zaznaczalny na każdym poziomie oprócz Maksymalnego.",
+  "sections": [
+    {
+      "heading": "Jak zmniejszyć PDF",
+      "listType": "ol",
+      "list": [
+        "Upuść jeden lub kilka plików PDF na stronę albo kliknij „Wybierz pliki”.",
+        "Wybierz poziom kompresji. Do większości plików nadaje się „Zalecana”.",
+        "Kliknij „Kompresuj PDF”.",
+        "Sprawdź rozmiar każdego pliku przed i po kompresji i pobierz mniejszą kopię. Przy kilku plikach możesz pobrać je wszystkie naraz jako jeden ZIP."
+      ]
+    },
+    {
+      "heading": "Cztery poziomy kompresji",
+      "paragraphs": [
+        "Większość wagi PDF-a zwykle siedzi w obrazach: zeskanowanych stronach, zdjęciach i zrzutach ekranu. Poziomy od 1 do 3 kodują te obrazy ponownie jako JPEG w niższej rozdzielczości, a wszystko inne — tekst, czcionki, rysunki wektorowe, linki, zakładki i pola formularzy — zostawiają dokładnie tak, jak było. Poziom 4 zamienia każdą całą stronę w jeden obraz."
+      ],
+      "table": {
+        "headers": [
+          "Poziom",
+          "Obrazy",
+          "Tekst",
+          "Dobre do"
+        ],
+        "rows": [
+          [
+            "Lekka",
+            "150 dpi, wysoka jakość JPEG",
+            "Zaznaczalny",
+            "Dokumentów, które będziesz drukować"
+          ],
+          [
+            "Zalecana",
+            "110 dpi, dobra jakość JPEG",
+            "Zaznaczalny",
+            "E-maila, portali z formularzami, czytania na ekranie"
+          ],
+          [
+            "Mocna",
+            "72 dpi, niższa jakość JPEG",
+            "Zaznaczalny",
+            "Najmniejszego pliku, który zachowuje tekst"
+          ],
+          [
+            "Maksymalna",
+            "Cała strona jako obraz 100 dpi",
+            "Staje się częścią obrazu",
+            "Plików, które muszą zmieścić się w sztywnym limicie rozmiaru"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Co się zmniejszy, a co nie",
+      "paragraphs": [
+        "Najbardziej kurczą się skany i PDF-y ze zdjęciami. Strona zeskanowana w 300 dpi i zapisana na poziomie „Zalecana” zachowuje około (110 ÷ 300)² ≈ 13 % pikseli, więc skan o rozmiarze 20 MB często kończy z kilkoma megabajtami. Obrazy, które mają już rozdzielczość równą docelowej lub niższą, są tylko kodowane od nowa, a obraz jest podmieniany wyłącznie wtedy, gdy nowa wersja jest mniejsza o co najmniej 10 %.",
+        "PDF-y z samym tekstem — raporty, faktury, e-booki wyeksportowane z edytora tekstu — mają niewiele do skompresowania. Jeśli wynik nie byłby mniejszy o co najmniej 1 %, narzędzie informuje, że plik jest już zoptymalizowany, i nie oferuje pobierania, więc nigdy nie dostaniesz pliku większego od oryginału.",
+        "Niektóre rodzaje obrazów celowo zostają nietknięte: czarno-białe skany zapisane jako JBIG2 lub CCITT (i tak bardzo małe), JPEG 2000, obrazy CMYK i w innych przestrzeniach barw do druku, obrazy 16-bitowe oraz maski określające przezroczystość. Miniatury stron, które dodają niektóre skanery, i pozostałości po wcześniejszych edycjach są usuwane."
+      ]
+    },
+    {
+      "heading": "Kompresja PDF bez wysyłania: co dzieje się z Twoimi plikami",
+      "paragraphs": [
+        "Kompresja odbywa się w tej karcie przeglądarki: poziomy od 1 do 3 w osobnym wątku w tle, za pomocą pdf-lib, otwartej biblioteki do obsługi PDF, i wbudowanego w przeglądarkę kodera obrazów; poziom Maksymalna renderuje strony przy użyciu pdf.js. Nic nie jest wysyłane — zakładka Network w przeglądarce nie pokazuje żadnego żądania z Twoim plikiem — a po załadowaniu strony możesz się rozłączyć i pracować dalej. Oryginalny PDF nie jest zmieniany."
+      ]
+    },
+    {
+      "heading": "Ograniczenia",
+      "paragraphs": [
+        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję. Otwórz taki plik w czytniku PDF, wybierz Drukuj → Zapisz jako PDF i skompresuj zapisaną kopię. Bardzo duże pliki — setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie.",
+        "Jeśli po kompresji jeden plik nadal musi zmieścić się w limicie rozmiaru, „Podziel PDF” potrafi pociąć go na części, z których każda nie przekroczy podanej liczby megabajtów."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Czy mój PDF jest gdzieś wysyłany?",
+      "a": "Nie. PDF jest odczytywany i kompresowany w karcie przeglądarki i nigdy nie trafia na serwer. Po zamknięciu karty znika z pamięci."
+    },
+    {
+      "q": "Czy to jest darmowe?",
+      "a": "Tak. Bez rejestracji, bez znaku wodnego i bez limitu plików czy stron z naszej strony."
+    },
+    {
+      "q": "Czy tekst nadal będzie można przeszukiwać?",
+      "a": "Tak na poziomach Lekka, Zalecana i Mocna: zmieniają się tylko obrazy. Na poziomie Maksymalna każda strona staje się obrazem, więc tekstu nie da się już zaznaczać ani przeszukiwać, a linki i pola formularzy znikają."
+    },
+    {
+      "q": "Dlaczego mój PDF się nie zmniejszył?",
+      "a": "Prawdopodobnie jego rozmiar to tekst, czcionki lub rysunki wektorowe, a nie obrazy, albo obrazy są już skompresowane lub należą do rodzaju, którego narzędzie nie rusza, na przykład czarno-białych skanów JBIG2. Spróbuj poziomu „Mocna”, a jeśli możesz zrezygnować z zaznaczalnego tekstu — „Maksymalna”."
+    },
+    {
+      "q": "Czy działa offline?",
+      "a": "Tak. Otwórz stronę, gdy masz internet; po jej załadowaniu możesz się rozłączyć i dalej kompresować PDF-y w tej samej karcie."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

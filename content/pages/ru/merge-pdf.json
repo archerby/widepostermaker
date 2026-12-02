@@ -78,6 +78,7 @@
     }
   ],
   "related": [
+    "compress-pdf",
     "jpg-to-pdf",
     "split-pdf",
     "delete-pdf-pages"

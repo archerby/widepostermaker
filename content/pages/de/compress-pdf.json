@@ -1,0 +1,115 @@
+{
+  "slug": "compress-pdf",
+  "route": "/de/compress-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "compress",
+    "preset": ""
+  },
+  "navLabel": "PDF komprimieren",
+  "breadcrumbTitle": "PDF komprimieren",
+  "title": "PDF verkleinern ohne Upload – kostenlos, auch offline",
+  "description": "PDF komprimieren ohne Upload: Bilder werden im Browser neu kodiert, nichts verlässt Ihr Gerät. Vier Stufen, Größe vorher → nachher. Kostenlos.",
+  "h1": "PDF verkleinern und komprimieren – ohne Upload",
+  "lead": "Hier können Sie ein PDF verkleinern, damit gescannte Dokumente und Foto-PDFs klein genug für E-Mail-Anhänge oder Upload-Portale werden. Das PDF wird im Tab Ihres Browsers komprimiert: Es wird nichts hochgeladen, Sie brauchen keine Anmeldung, und es gibt kein Wasserzeichen. Der Text bleibt auf allen Stufen außer „Maximal“ markierbar.",
+  "sections": [
+    {
+      "heading": "So komprimieren Sie ein PDF",
+      "listType": "ol",
+      "list": [
+        "Legen Sie ein oder mehrere PDFs auf der Seite ab oder klicken Sie auf „Dateien auswählen“.",
+        "Wählen Sie eine Komprimierungsstufe. „Empfohlen“ passt für die meisten Dateien.",
+        "Klicken Sie auf „PDF komprimieren“.",
+        "Prüfen Sie die Größe jeder Datei vorher → nachher und laden Sie die kleinere Kopie herunter. Bei mehreren Dateien können Sie auch alle als ein ZIP herunterladen."
+      ]
+    },
+    {
+      "heading": "Die vier Komprimierungsstufen",
+      "paragraphs": [
+        "Den größten Teil eines PDFs machen meist die Bilder aus: gescannte Seiten, Fotos, Screenshots. Die Stufen 1 bis 3 kodieren diese Bilder mit geringerer Auflösung als JPEG neu und lassen alles andere – Text, Schriften, Vektorgrafiken, Links, Lesezeichen und Formularfelder – unverändert. Stufe 4 macht aus jeder ganzen Seite ein einziges Bild."
+      ],
+      "table": {
+        "headers": [
+          "Stufe",
+          "Bilder",
+          "Text",
+          "Geeignet für"
+        ],
+        "rows": [
+          [
+            "Leicht",
+            "150 dpi, hohe JPEG-Qualität",
+            "Markierbar",
+            "Dokumente, die Sie drucken"
+          ],
+          [
+            "Empfohlen",
+            "110 dpi, gute JPEG-Qualität",
+            "Markierbar",
+            "E-Mail, Upload-Portale, Lesen am Bildschirm"
+          ],
+          [
+            "Stark",
+            "72 dpi, geringere JPEG-Qualität",
+            "Markierbar",
+            "Die kleinste Datei, die ihren Text behält"
+          ],
+          [
+            "Maximal",
+            "Ganze Seite als Bild mit 100 dpi",
+            "Wird Teil des Bildes",
+            "Dateien, die unter eine feste Größengrenze müssen"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Was kleiner wird – und was nicht",
+      "paragraphs": [
+        "Scans und Foto-PDFs schrumpfen am stärksten. Eine mit 300 dpi gescannte Seite behält bei „Empfohlen“ nur etwa (110 ÷ 300)² ≈ 13 % ihrer Pixel; aus einem Scan mit 20 MB werden deshalb oft wenige Megabyte. Bilder, die bereits auf oder unter der Zielauflösung liegen, werden nur neu kodiert, und ein Bild wird nur ersetzt, wenn die neue Version mindestens 10 % kleiner ist.",
+        "PDFs, die nur aus Text bestehen – Berichte, Rechnungen, aus einer Textverarbeitung exportierte E-Books –, enthalten kaum etwas zum Komprimieren. Wäre das Ergebnis nicht mindestens 1 % kleiner, meldet das Werkzeug, dass die Datei bereits optimiert ist, und bietet keinen Download an. Sie erhalten also nie eine größere Datei.",
+        "Manche Bildarten bleiben absichtlich unangetastet: Schwarzweiß-Scans im Format JBIG2 oder CCITT (ohnehin sehr klein), JPEG 2000, CMYK und andere Druckfarbräume, 16-Bit-Bilder sowie Masken, die Transparenz festlegen. Vorschaubilder, die manche Scanner einbetten, und Reste früherer Bearbeitungen werden entfernt."
+      ]
+    },
+    {
+      "heading": "Was mit Ihren Dateien passiert",
+      "paragraphs": [
+        "Die Komprimierung läuft in diesem Tab: Die Stufen 1 bis 3 in einem Hintergrund-Thread mit pdf-lib, einer quelloffenen PDF-Bibliothek, und dem eigenen Bildkodierer des Browsers; „Maximal“ stellt die Seiten mit pdf.js dar. Es wird nichts hochgeladen – im Netzwerk-Tab des Browsers erscheint keine Anfrage mit Ihrer Datei –, und sobald die Seite geladen ist, können Sie die Verbindung trennen und weiterarbeiten. Ihr Original-PDF bleibt unverändert."
+      ]
+    },
+    {
+      "heading": "Grenzen",
+      "paragraphs": [
+        "Verschlüsselte oder eingeschränkte PDFs werden abgelehnt, auch Dateien, die sich ohne Passwort öffnen lassen, aber das Bearbeiten sperren. Öffnen Sie eine solche Datei in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und komprimieren Sie die gespeicherte Kopie. Sehr große Dateien – mehrere hundert Megabyte – können den Arbeitsspeicher des Browsers erschöpfen, besonders auf dem Smartphone.",
+        "Wenn eine Datei nach dem Komprimieren immer noch unter eine Größengrenze passen muss, kann „PDF aufteilen“ sie in Teile zerlegen, die jeweils unter einer vorgegebenen Zahl von Megabyte bleiben."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Wird mein PDF irgendwohin hochgeladen?",
+      "a": "Nein. Das PDF wird im Tab Ihres Browsers gelesen und komprimiert und nie an einen Server gesendet. Schließen Sie den Tab, ist es aus dem Arbeitsspeicher verschwunden."
+    },
+    {
+      "q": "Ist das kostenlos?",
+      "a": "Ja. Keine Anmeldung, kein Wasserzeichen und von unserer Seite keine Begrenzung bei Dateien oder Seiten."
+    },
+    {
+      "q": "Bleibt der Text durchsuchbar?",
+      "a": "Ja, bei „Leicht“, „Empfohlen“ und „Stark“: Nur die Bilder ändern sich. Bei „Maximal“ wird jede Seite zum Bild; Text lässt sich dann weder markieren noch durchsuchen, und Links und Formularfelder gehen verloren."
+    },
+    {
+      "q": "Warum ist mein PDF nicht kleiner geworden?",
+      "a": "Vermutlich steckt die Größe in Text, Schriften oder Vektorgrafiken statt in Bildern, oder die Bilder sind schon komprimiert oder gehören zu einer Art, die das Werkzeug auslässt, etwa Schwarzweiß-Scans im Format JBIG2. Probieren Sie „Stark“ – oder „Maximal“, wenn Sie auf markierbaren Text verzichten können."
+    },
+    {
+      "q": "Funktioniert das auch offline?",
+      "a": "Ja. Öffnen Sie die Seite, solange Sie online sind; nach dem Laden können Sie die Verbindung trennen und im selben Tab weiter PDFs komprimieren."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

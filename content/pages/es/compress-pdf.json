@@ -1,0 +1,115 @@
+{
+  "slug": "compress-pdf",
+  "route": "/es/compress-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "compress",
+    "preset": ""
+  },
+  "navLabel": "Comprimir PDF",
+  "breadcrumbTitle": "Comprimir PDF",
+  "title": "Comprimir PDF sin subir archivos — gratis y sin conexión",
+  "description": "Reduce el tamaño de un PDF en tu navegador: las imágenes se recomprimen en tu dispositivo y no se sube nada. Cuatro niveles y tamaño antes → después.",
+  "h1": "Comprimir un PDF sin subirlo",
+  "lead": "Para comprimir un PDF sin subir el archivo a ningún servidor, usa esta herramienta: reduce el tamaño de escaneos y PDF con muchas fotos hasta que quepan en un correo o en un portal de carga. El PDF se comprime dentro de la pestaña de tu navegador: no se sube nada, no hay registro ni marca de agua, y el texto sigue siendo seleccionable en todos los niveles salvo en Máxima.",
+  "sections": [
+    {
+      "heading": "Cómo reducir el tamaño de un PDF",
+      "listType": "ol",
+      "list": [
+        "Suelta uno o varios PDF en la página o pulsa «Elegir archivos».",
+        "Elige un nivel de compresión. «Recomendada» sirve para la mayoría de los archivos.",
+        "Pulsa «Comprimir PDF».",
+        "Mira el tamaño antes → después de cada archivo y descarga la copia más pequeña. Con varios archivos también puedes descargarlos todos en un ZIP."
+      ]
+    },
+    {
+      "heading": "Los cuatro niveles",
+      "paragraphs": [
+        "Casi todo el peso de un PDF suele estar en sus imágenes: páginas escaneadas, fotos, capturas de pantalla. Los niveles 1 a 3 vuelven a codificar esas imágenes como JPEG con menos resolución y dejan todo lo demás —texto, fuentes, dibujos vectoriales, enlaces, marcadores y campos de formulario— exactamente como estaba. El nivel 4 convierte cada página entera en una sola imagen."
+      ],
+      "table": {
+        "headers": [
+          "Nivel",
+          "Imágenes",
+          "Texto",
+          "Ideal para"
+        ],
+        "rows": [
+          [
+            "Ligera",
+            "150 ppp, calidad JPEG alta",
+            "Seleccionable",
+            "Documentos que vas a imprimir"
+          ],
+          [
+            "Recomendada",
+            "110 ppp, buena calidad JPEG",
+            "Seleccionable",
+            "Correo, portales de carga, lectura en pantalla"
+          ],
+          [
+            "Fuerte",
+            "72 ppp, calidad JPEG más baja",
+            "Seleccionable",
+            "El archivo más pequeño que conserva el texto"
+          ],
+          [
+            "Máxima",
+            "Página entera como imagen de 100 ppp",
+            "Pasa a formar parte de la imagen",
+            "Archivos que deben bajar de un límite de tamaño estricto"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Qué se reduce y qué no",
+      "paragraphs": [
+        "Los escaneos y los PDF de fotos son los que más se reducen. Una página escaneada a 300 ppp y guardada con «Recomendada» conserva aproximadamente (110 ÷ 300)² ≈ 13 % de sus píxeles, así que un escaneo de 20 MB suele quedar en unos pocos megabytes. Las imágenes que ya tienen la resolución de destino o menos solo se recodifican, y una imagen se sustituye únicamente si la nueva versión pesa al menos un 10 % menos.",
+        "Los PDF que solo contienen texto —informes, facturas, libros electrónicos exportados desde un procesador de textos— apenas tienen nada que comprimir. Si el resultado no fuera al menos un 1 % más pequeño, la herramienta avisa de que el archivo ya está optimizado y no ofrece descarga, de modo que nunca obtienes un archivo más grande.",
+        "Algunos tipos de imagen se dejan intactos a propósito: los escaneos en blanco y negro guardados como JBIG2 o CCITT (ya son muy pequeños), JPEG 2000, CMYK y otros espacios de color de impresión, las imágenes de 16 bits y las máscaras que definen la transparencia. Se eliminan las miniaturas de página que incrustan algunos escáneres y los restos de ediciones anteriores."
+      ]
+    },
+    {
+      "heading": "Qué pasa con tus archivos",
+      "paragraphs": [
+        "La compresión se ejecuta en esta pestaña: los niveles 1 a 3, en un hilo en segundo plano con pdf-lib, una biblioteca PDF de código abierto, y el codificador de imágenes del propio navegador; «Máxima» dibuja las páginas con pdf.js. No se sube nada —la pestaña Red (Network) del navegador no muestra ninguna petición con tu archivo— y, una vez cargada la página, puedes desconectarte y seguir trabajando. Tu PDF original no se modifica."
+      ]
+    },
+    {
+      "heading": "Límites",
+      "paragraphs": [
+        "Los PDF cifrados o con restricciones se rechazan, incluidos los que se abren sin contraseña pero impiden editar. Abre el archivo en un lector de PDF, elige Imprimir → Guardar como PDF y comprime la copia guardada. Los archivos muy grandes —cientos de megabytes— pueden agotar la memoria del navegador, sobre todo en un móvil.",
+        "Si tras comprimir un archivo sigue sin caber en el límite, «Dividir PDF» puede cortarlo en partes que no superen cierto número de megabytes."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Se sube mi PDF a algún sitio?",
+      "a": "No. El PDF se lee y se comprime dentro de la pestaña de tu navegador y nunca se envía a un servidor. Al cerrar la pestaña desaparece de la memoria."
+    },
+    {
+      "q": "¿Es gratis?",
+      "a": "Sí. Sin registro, sin marca de agua y sin límite de archivos ni de páginas por nuestra parte."
+    },
+    {
+      "q": "¿Se podrá seguir buscando en el texto?",
+      "a": "Sí, con «Ligera», «Recomendada» y «Fuerte»: solo cambian las imágenes. Con «Máxima» cada página pasa a ser una imagen, así que el texto ya no se puede seleccionar ni buscar, y se pierden los enlaces y los campos de formulario."
+    },
+    {
+      "q": "¿Por qué no se ha reducido mi PDF?",
+      "a": "Es probable que su peso esté en el texto, las fuentes o los dibujos vectoriales y no en las imágenes, o que sus imágenes ya estén comprimidas o sean de un tipo que la herramienta no toca, como los escaneos JBIG2 en blanco y negro. Prueba «Fuerte» o, si puedes prescindir del texto seleccionable, «Máxima»."
+    },
+    {
+      "q": "¿Funciona sin conexión?",
+      "a": "Sí. Abre la página con conexión; una vez cargada, puedes desconectarte y seguir comprimiendo PDF en la misma pestaña."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

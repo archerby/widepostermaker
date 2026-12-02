@@ -3,6 +3,7 @@
   "route": "/es/pdf-tools/",
   "template": "hub",
   "hubCards": [
+    "compress-pdf",
     "merge-pdf",
     "jpg-to-pdf",
     "split-pdf",
@@ -12,9 +13,9 @@
   "navLabel": "Herramientas PDF",
   "breadcrumbTitle": "Herramientas PDF",
   "title": "Herramientas PDF gratis: sin subir tus archivos",
-  "description": "Une PDF, convierte JPG a PDF, divide y elimina o gira páginas en tu navegador. Sin subir archivos, sin registro ni marca de agua; funciona sin conexión.",
+  "description": "Comprime, une y divide PDF, convierte JPG a PDF, elimina o gira páginas en tu navegador. Sin subir archivos ni registro; funciona sin conexión.",
   "h1": "Herramientas PDF gratis que funcionan en tu navegador",
-  "lead": "Estas herramientas PDF gratis te permiten unir PDF, convertir fotos a PDF, dividir un PDF en archivos separados y eliminar, girar o reordenar páginas. Cada herramienta se ejecuta dentro de la pestaña de tu navegador: no se sube nada, no hay cuenta y el resultado no lleva marca de agua.",
+  "lead": "Estas herramientas PDF gratis te permiten comprimir PDF, unirlos, convertir fotos a PDF, dividir un PDF en archivos separados y eliminar, girar o reordenar páginas. Cada herramienta se ejecuta dentro de la pestaña de tu navegador: no se sube nada, no hay cuenta y el resultado no lleva marca de agua.",
   "sections": [
     {
       "heading": "Por qué importa que no se suba nada",
@@ -27,6 +28,7 @@
       "heading": "¿Qué herramienta necesito?",
       "listType": "ul",
       "list": [
+        "Reducir el tamaño de un PDF para enviarlo por correo o subirlo a un portal: «Comprimir PDF».",
         "Juntar varios PDF, o PDF e imágenes, en un solo archivo: «Unir PDF».",
         "Convertir fotos y escaneos en un único PDF: «JPG a PDF».",
         "Sacar unas cuantas páginas, cortar un PDF cada N páginas o mantener cada archivo por debajo del límite de tamaño de un correo: «Dividir PDF».",

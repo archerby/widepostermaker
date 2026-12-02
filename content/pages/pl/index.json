@@ -87,6 +87,7 @@
     "print-large-image-on-multiple-pages",
     "split-image-into-pages",
     "a0-a1-a2-poster-on-a4",
+    "compress-pdf",
     "merge-pdf",
     "split-pdf"
   ]

@@ -3,6 +3,7 @@
   "route": "/de/pdf-tools/",
   "template": "hub",
   "hubCards": [
+    "compress-pdf",
     "merge-pdf",
     "jpg-to-pdf",
     "split-pdf",
@@ -12,9 +13,9 @@
   "navLabel": "PDF-Tools",
   "breadcrumbTitle": "PDF-Tools",
   "title": "Kostenlose PDF-Tools – ohne Upload, direkt im Browser",
-  "description": "PDF zusammenfügen, aufteilen, JPG in PDF umwandeln, Seiten löschen oder drehen – im Browser, ohne Upload, ohne Anmeldung, ohne Wasserzeichen.",
+  "description": "PDF komprimieren, zusammenfügen, aufteilen, JPG in PDF umwandeln, Seiten löschen – im Browser, ohne Upload, ohne Anmeldung, ohne Wasserzeichen.",
   "h1": "Kostenlose PDF-Tools, die in Ihrem Browser laufen",
-  "lead": "Mit diesen kostenlosen PDF-Tools fügen Sie PDFs zusammen, wandeln Fotos in ein PDF um, teilen ein PDF in einzelne Dateien auf und löschen, drehen oder ordnen Seiten neu. Jedes Werkzeug arbeitet im Tab Ihres Browsers: Es wird nichts hochgeladen, Sie brauchen kein Konto, und die Ergebnisse tragen kein Wasserzeichen.",
+  "lead": "Mit diesen kostenlosen PDF-Tools komprimieren Sie PDFs, fügen sie zusammen, wandeln Fotos in ein PDF um, teilen ein PDF in einzelne Dateien auf und löschen, drehen oder ordnen Seiten neu. Jedes Werkzeug arbeitet im Tab Ihres Browsers: Es wird nichts hochgeladen, Sie brauchen kein Konto, und die Ergebnisse tragen kein Wasserzeichen.",
   "sections": [
     {
       "heading": "Warum „ohne Upload“ wichtig ist",
@@ -27,6 +28,7 @@
       "heading": "Welches Werkzeug brauche ich?",
       "listType": "ul",
       "list": [
+        "Ein PDF für E-Mail oder ein Upload-Portal verkleinern: PDF komprimieren.",
         "Mehrere PDFs oder PDFs und Bilder zu einer Datei verbinden: PDF zusammenfügen.",
         "Fotos und Scans in ein einziges PDF umwandeln: JPG in PDF.",
         "Einzelne Seiten herauslösen, ein PDF alle N Seiten zerschneiden oder jede Datei unter der Größengrenze für E-Mail-Anhänge halten: PDF aufteilen.",
