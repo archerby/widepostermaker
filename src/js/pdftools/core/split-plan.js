@@ -15,8 +15,13 @@ export function planEveryN(pageCount, n) {
  * Shared resources (fonts, images) are copied into every part, so sizes cannot be summed per page:
  * for each part we double the run until it no longer fits, then binary-search the boundary.
  * A single page larger than the limit becomes its own part with oversize: true.
+ * The final `end` of every part is the largest `end` measured as fitting for that start
+ * (or `start` itself for an oversize page). Throws RangeError unless `limit` is a finite number > 0.
  */
 export async function planBySize(pageCount, limit, measure, { onProgress } = {}) {
+  if (typeof limit !== 'number' || !Number.isFinite(limit) || limit <= 0) {
+    throw new RangeError(`planBySize: limit must be a positive number of bytes, got ${limit}`);
+  }
   const parts = [];
   let s = 1;
   while (s <= pageCount) {

@@ -57,3 +57,10 @@ test('planBySize reports progress per part', async () => {
   await planBySize(6, 130, measure, { onProgress: (done, total) => seen.push([done, total]) });
   assert.deepEqual(seen, [[3, 6], [6, 6]]);
 });
+
+test('planBySize rejects a limit that is not a positive finite number', async () => {
+  const { measure } = fakeMeasure([10, 10]);
+  for (const bad of [0, -1, NaN, Infinity, undefined, '100']) {
+    await assert.rejects(planBySize(2, bad, measure), RangeError, `limit ${bad}`);
+  }
+});
