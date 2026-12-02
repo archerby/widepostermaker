@@ -478,3 +478,11 @@ def test_single_file_error_names_the_file(fx: pathlib.Path) -> None:
     for level in (2, 4):
         status = rep[f"encrypted{level}"]
         assert status.startswith("encrypted.pdf is encrypted"), (level, status)
+
+
+def test_level_change_during_a_run_applies_to_the_next_run(fx: pathlib.Path) -> None:
+    rep = _ui(fx, "level")
+    outs = dict(item.split(":", 1) for item in rep["levelBatch"])
+    assert sorted(outs) == ["many_compressed.pdf", "photos_compressed.pdf"]
+    for name, b64 in outs.items():  # level 2 keeps the text; level 4 would have rasterised it
+        assert "Marker page 1" in _pdf(b64)[0].get_text(), name

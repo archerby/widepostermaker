@@ -34,15 +34,16 @@ export function mountCompress(shell) {
   });
   shell.setQueuedBytes(() => items.reduce((n, i) => n + (i.bytes?.length || 0), 0));
 
-  async function compressOne(bytes, opts) {
-    if (level === 4) {
+  async function compressOne(bytes, runLevel, opts) {
+    if (runLevel === 4) {
       await openPdf(bytes); // same refusals as levels 1–3: encrypted, restricted or cut-off files
       return rasterizePdf(bytes, opts);
     }
-    return (await runner.compress(bytes, level, opts)).bytes;
+    return (await runner.compress(bytes, runLevel, opts)).bytes;
   }
 
   shell.setRunHandler(async ({ signal, progress }) => {
+    const runLevel = level; // the radios stay live during a run: a change applies to the next run
     const ok = items.filter((i) => i.bytes);
     const names = uniqueNames(ok.map((i) => outName(baseName(i.name), 'compressed')));
     const outputs = [];
@@ -51,7 +52,7 @@ export function mountCompress(shell) {
       const before = item.bytes.length;
       if (ok.length > 1) progress(k, ok.length);
       try {
-        const bytes = await compressOne(item.bytes, { signal, onProgress: ok.length === 1 ? progress : undefined });
+        const bytes = await compressOne(item.bytes, runLevel, { signal, onProgress: ok.length === 1 ? progress : undefined });
         outputs.push(worthKeeping(before, bytes.length)
           ? { name: names[k], label: item.name, bytes, before, note: t('savedPct', { pct: Math.round((1 - bytes.length / before) * 100) }), noteKind: 'ok' }
           : { name: names[k], label: item.name, bytes: null, before, note: t('alreadyOptimized') });
