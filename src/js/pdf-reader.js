@@ -3,21 +3,7 @@
  */
 
 import { PT_PER_MM } from './layout.js';
-
-let pdfjsPromise = null;
-
-async function getPdfJs() {
-  if (!pdfjsPromise) {
-    pdfjsPromise = import('../vendor/pdfjs/pdf.min.mjs').then((mod) => {
-      mod.GlobalWorkerOptions.workerSrc = new URL(
-        '../vendor/pdfjs/pdf.worker.min.mjs',
-        import.meta.url,
-      ).href;
-      return mod;
-    });
-  }
-  return pdfjsPromise;
-}
+import { getPdfJs } from './vendor-loaders.js';
 
 /**
  * Load a PDF from Uint8Array using a sliced copy so the caller's buffer is never detached.

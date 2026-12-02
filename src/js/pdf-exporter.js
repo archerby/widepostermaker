@@ -3,15 +3,7 @@
  */
 
 import { formatDimensions, mmToPt, rowLabel } from './layout.js';
-
-let pdfLibPromise = null;
-
-async function getPdfLib() {
-  if (!pdfLibPromise) {
-    pdfLibPromise = import('../vendor/pdf-lib/pdf-lib.esm.min.js');
-  }
-  return pdfLibPromise;
-}
+import { getPdfLib } from './vendor-loaders.js';
 
 const TRANSLIT = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i',
