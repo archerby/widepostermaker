@@ -64,9 +64,12 @@ function trailerDictAt(lib, ctx, bytes, offset) {
  * section at the end has just /Size. So an encrypted such file opened as unencrypted (the output:
  * ciphertext without /Encrypt) and an unencrypted one lost its /Info.
  * Only real trailer dictionaries are read: the chain a PDF reader follows, from the last "startxref"
- * along /Prev, newest section first; per key the newest section that has it wins. A broken chain
- * (wrong offsets, which pdf-lib tolerates) recovers nothing, as before. Only keys pdf-lib left empty
- * are filled. /Root is never empty after load: pdf-lib then looks for a catalog object itself.
+ * along /Prev, newest section first. /Info and /ID come only from the section at the last
+ * "startxref", as readers take them (for a linearized file that is the first-page section, which
+ * carries them), so an /Info that a later update dropped stays dropped. /Encrypt is looked for along
+ * the whole chain: finding one there only makes openPdf refuse the file. A broken chain (wrong
+ * offsets, which pdf-lib tolerates) recovers nothing, as before. Only keys pdf-lib left empty are
+ * filled. /Root is never empty after load: pdf-lib then looks for a catalog object itself.
  */
 function restoreTrailerEntries(lib, ctx, bytes) {
   const { PDFName, PDFNumber, PDFDict, PDFArray } = lib;
@@ -82,7 +85,7 @@ function restoreTrailerEntries(lib, ctx, bytes) {
       dict = undefined; // not parseable as a dictionary: no section here
     }
     if (!dict) break;
-    for (const key of ['Info', 'ID', 'Encrypt']) {
+    for (const key of visited.size === 1 ? ['Info', 'ID', 'Encrypt'] : ['Encrypt']) {
       const value = dict.get(PDFName.of(key));
       if (value !== undefined && found[key] === undefined) found[key] = value;
     }

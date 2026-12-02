@@ -128,3 +128,40 @@ test('openPdf reads the same trailer as pdf-lib for files pdf-lib reads right', 
     for (const key of ['Root', 'Info', 'ID', 'Encrypt']) assert.equal(String(actual[key]), String(expected[key]), `${name}: ${key}`);
   }
 });
+
+/** `bytes` plus an incremental update whose cross-reference stream has /Root (and /ID) but no /Info. */
+async function appendUpdateWithoutInfo(bytes) {
+  const { PDFDocument } = await getPdfLib();
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false, ignoreEncryption: true });
+  const { Root, ID } = doc.context.trailerInfo;
+  const tail = new TextDecoder('latin1').decode(bytes.subarray(bytes.length - 64));
+  const prev = Number(/startxref\s+(\d+)/.exec(tail)[1]);
+  const n = doc.context.largestObjectNumber + 1;
+  const at = bytes.length + 1;
+  const row = new Uint8Array(7);
+  new DataView(row.buffer).setUint8(0, 1);
+  new DataView(row.buffer).setUint32(1, at);
+  const head = ascii(`\n${n} 0 obj\n<< /Type /XRef /Size ${n + 1} /W [1 4 2] /Index [${n} 1] /Root ${Root}${ID ? ` /ID ${ID}` : ''} /Prev ${prev} /Length 7 >>\nstream\n`);
+  const foot = ascii(`\nendstream\nendobj\nstartxref\n${at}\n%%EOF\n`);
+  const out = new Uint8Array(bytes.length + head.length + row.length + foot.length);
+  out.set(bytes, 0);
+  out.set(head, bytes.length);
+  out.set(row, bytes.length + head.length);
+  out.set(foot, bytes.length + head.length + row.length);
+  return out;
+}
+
+test('an /Info the newest update dropped stays dropped (readers use only the newest trailer)', async () => {
+  const { PDFDocument } = await getPdfLib();
+  const titled = await PDFDocument.load(await makePdf([200, 300]));
+  titled.setTitle('Old title');
+  const base = await titled.save({ useObjectStreams: true }); // the trailer is a cross-reference stream
+  assert.equal((await openPdf(base)).getTitle(), 'Old title');
+  const updated = await appendUpdateWithoutInfo(base);
+  const doc = await openPdf(updated);
+  assert.equal(doc.context.trailerInfo.Info, undefined);
+  assert.equal(doc.getTitle(), undefined);
+  // ...while an /Encrypt in an older section is still found (refusing is the safe direction)
+  const encrypted = await appendUpdateWithoutInfo(linearizedXrefStreams({ encrypt: true }));
+  await assert.rejects(openPdf(encrypted), (err) => err instanceof PdfToolError && err.code === 'encrypted');
+});
