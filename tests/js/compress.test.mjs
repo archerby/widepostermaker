@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { deflateSync } from 'node:zlib';
 import { getPdfLib } from '../../src/js/vendor-loaders.js';
 import { compressPdf, worthKeeping } from '../../src/js/pdftools/ops/compress.js';
-import { pruneUnreachable } from '../../src/js/pdftools/ops/compress-images.js';
+import { pruneUnreachable, inflate } from '../../src/js/pdftools/ops/compress-images.js';
 import { rasterScale, RASTER } from '../../src/js/pdftools/ops/compress-raster.js';
 import { makeImagePdf, imageInfo, fakeCodec, gradient, pngFilterRows } from './image-fixtures.mjs';
 
@@ -65,6 +65,33 @@ test('an image without any filter goes to the codec as it is stored, and is repl
   const short = await makeImagePdf([{ w: 700, h: 500, data: raw.subarray(0, raw.length - 1), cs: 'DeviceRGB' }]);
   const kept = await compressPdf(short.bytes, { level: 2, codec: fakeCodec() });
   assert.equal(kept.replaced, 0);
+});
+
+test('inflate: a zlib stream without its Adler-32 checksum still gives the expected bytes; a cut one does not', async () => {
+  const raw = gradient(300, 200, 3, 4);
+  const z = new Uint8Array(deflateSync(raw));
+  assert.deepEqual(await inflate(z, raw.length), raw);
+  assert.deepEqual(await inflate(z), raw); // length unknown: everything there is
+  assert.deepEqual(await inflate(z.subarray(0, z.length - 4), raw.length), raw);
+  await assert.rejects(inflate(z.subarray(0, z.length - 4))); // no expected length: an error is an error
+  await assert.rejects(inflate(z.subarray(0, Math.floor(z.length * 0.8)), raw.length));
+  // More data than the image needs is not kept.
+  assert.deepEqual(await inflate(z, 1000), raw.subarray(0, 1000));
+});
+
+test('a Flate image without the zlib checksum is recompressed; a truncated one is kept', async () => {
+  const raw = gradient(700, 500, 3, 2);
+  const z = new Uint8Array(deflateSync(raw));
+  const { bytes, nums } = await makeImagePdf([
+    { w: 700, h: 500, data: z.subarray(0, z.length - 4), filter: 'FlateDecode', cs: 'DeviceRGB' },
+    { w: 700, h: 500, data: z.subarray(0, z.length - 200), filter: 'FlateDecode', cs: 'DeviceRGB' },
+  ]);
+  const codec = fakeCodec();
+  const result = await compressPdf(bytes, { level: 2, codec });
+  assert.equal(codec.calls.length, 1);
+  assert.deepEqual(codec.calls[0].pixels, raw);
+  assert.deepEqual([result.images, result.replaced], [2, 1]);
+  assert.deepEqual((await imageInfo(result.bytes, nums[1])).contents, z.subarray(0, z.length - 200));
 });
 
 test('a Flate image that does not inflate is skipped without failing the document', async () => {

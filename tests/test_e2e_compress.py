@@ -116,6 +116,7 @@ def _red_gradient(pdf: fitz.Document, xref: int) -> tuple[float, float, float, f
 RUNNER_JS = HELPERS_JS + r"""
 import { compressPdf } from '/js/pdftools/ops/compress.js';
 import { canvasCodec } from '/js/pdftools/ops/image-codec.js';
+import { inflate } from '/js/pdftools/ops/compress-images.js';
 
 async function compressOn(page, names, level) {
   await setFiles(page, names.map((n) => [n, 'application/pdf']));
@@ -166,6 +167,15 @@ async function main() {
   // Main-thread fallback path: the same ops with a <canvas> codec on this (harness) page
   const direct = await compressPdf(await fixtureBytes('photos.pdf'), { level: 2, codec: canvasCodec({ offscreen: false }) });
   rep.mainThread = { before: (await fixtureBytes('photos.pdf')).length, after: direct.bytes.length, replaced: direct.replaced };
+
+  // Chrome's DecompressionStream: a zlib stream without its Adler-32 checksum still inflates to the
+  // expected length; a stream cut in the middle does not
+  let seed = 7;
+  const sample = new Uint8Array(30000).map(() => (seed = (seed * 1103515245 + 12345) >>> 0) >>> 24);
+  const z = new Uint8Array(await new Response(new Blob([sample]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+  const got = await inflate(z.subarray(0, z.length - 4), sample.length);
+  rep.noChecksum = got.length === sample.length && got.every((v, i) => v === sample[i]);
+  rep.cutRejects = await inflate(z.subarray(0, z.length >> 1), sample.length).then(() => false, () => true);
 
   // Offline after load: worker (levels 1–3) and pdf.js (level 4) were started while online
   await fetch('/__test__/go-offline', { method: 'POST' });
@@ -239,6 +249,9 @@ def test_compress_end_to_end(fx: pathlib.Path) -> None:
 
     # Main-thread codec gives the same kind of saving
     assert rep["mainThread"]["replaced"] == 3 and rep["mainThread"]["after"] <= 0.6 * rep["mainThread"]["before"]
+
+    # Flate data without the zlib checksum
+    assert rep["noChecksum"] is True and rep["cutRejects"] is True
 
     # Offline after load
     assert rep["offline2"] == 1 and rep["offline4"] == 1

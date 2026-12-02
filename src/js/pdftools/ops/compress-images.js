@@ -158,17 +158,42 @@ export function targetSize(width, height, longestSidePt, dpi) {
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
 
-/** zlib-inflate with the platform's DecompressionStream (browser, worker and Node ≥ 18). */
-export async function inflate(bytes) {
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+/**
+ * zlib-inflate with the platform's DecompressionStream (browser, worker and Node ≥ 18).
+ * With `expectedLength` (what the image needs), the output goes straight into one buffer of that
+ * size and inflation stops there: no second copy of a large image, and a stream that inflates to far
+ * more is not kept. Many writers leave out the 4-byte Adler-32 checksum at the end; the stream then
+ * fails with "unexpected end of file", but only after all the data: reading stops at
+ * `expectedLength` bytes, before that error. A failure before them is thrown (truncated data).
+ * Without `expectedLength`, everything is collected and every error thrown.
+ */
+export async function inflate(bytes, expectedLength) {
+  const limit = expectedLength ?? Infinity;
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+  let out = new Uint8Array(Number.isFinite(limit) ? limit : Math.max(1024, bytes.length * 4));
+  let size = 0;
+  while (size < limit) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const take = Math.min(value.length, limit - size);
+    if (size + take > out.length) {
+      const grown = new Uint8Array(Math.max(out.length * 2, size + take));
+      grown.set(out.subarray(0, size));
+      out = grown;
+    }
+    out.set(value.subarray(0, take), size);
+    size += take;
+  }
+  if (size >= limit) reader.cancel().catch(() => {}); // the rest, and a missing checksum, do not matter
+  return out.subarray(0, size);
 }
 
 /** Everything the codec needs for one image: { kind:'jpeg', bytes } or { kind:'raw', pixels, comps }. */
 async function codecInput(stream, info) {
   if (info.kind === 'jpeg') return { kind: 'jpeg', bytes: stream.contents, comps: info.comps };
   const rowBytes = info.width * info.comps;
-  const inflated = info.inflate ? await inflate(stream.contents) : stream.contents;
+  const stored = (info.predictor ? rowBytes + 1 : rowBytes) * info.height; // + 1 filter-type byte per row
+  const inflated = info.inflate ? await inflate(stream.contents, stored) : stream.contents;
   const pixels = info.predictor ? unpredictPng(inflated, { rowBytes, bpp: info.comps, rows: info.height }) : inflated;
   if (pixels.length < rowBytes * info.height) throw new Error('image data too short');
   return { kind: 'raw', pixels: pixels.subarray(0, rowBytes * info.height), comps: info.comps };
