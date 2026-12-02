@@ -34,6 +34,28 @@ PACKAGES = [
             "package/legacy/build/pdf.min.mjs": ROOT / "src/vendor/pdfjs/pdf.min.mjs",
             "package/legacy/build/pdf.worker.min.mjs": ROOT / "src/vendor/pdfjs/pdf.worker.min.mjs",
             "package/LICENSE": ROOT / "src/vendor/pdfjs/LICENSE",
+            # Image decoders pdf.js loads from the `wasmUrl` option: JBIG2 + CCITT fax (jbig2) and
+            # JPEG 2000 (openjpeg), each as wasm plus a plain-JS module used when wasm cannot run
+            "package/wasm/jbig2.wasm": ROOT / "src/vendor/pdfjs/wasm/jbig2.wasm",
+            "package/wasm/jbig2_nowasm_fallback.js": ROOT / "src/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+            "package/wasm/LICENSE_JBIG2": ROOT / "src/vendor/pdfjs/wasm/LICENSE_JBIG2",
+            "package/wasm/LICENSE_PDFJS_JBIG2": ROOT / "src/vendor/pdfjs/wasm/LICENSE_PDFJS_JBIG2",
+            "package/wasm/openjpeg.wasm": ROOT / "src/vendor/pdfjs/wasm/openjpeg.wasm",
+            "package/wasm/openjpeg_nowasm_fallback.js": ROOT / "src/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+            "package/wasm/LICENSE_OPENJPEG": ROOT / "src/vendor/pdfjs/wasm/LICENSE_OPENJPEG",
+            "package/wasm/LICENSE_PDFJS_OPENJPEG": ROOT / "src/vendor/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+        },
+        # Licences that differ from the package's (read from the LICENSE_* files in the tarball):
+        # PDFium's JBIG2 decoder is BSD-3-Clause, pdf.js's jbig2 build Apache-2.0; OpenJPEG and
+        # pdf.js's OpenJPEG wrapper are BSD-2-Clause
+        "file_licenses": {
+            "package/wasm/jbig2.wasm": "Apache-2.0 AND BSD-3-Clause",
+            "package/wasm/jbig2_nowasm_fallback.js": "Apache-2.0 AND BSD-3-Clause",
+            "package/wasm/LICENSE_JBIG2": "Apache-2.0 AND BSD-3-Clause",
+            "package/wasm/openjpeg.wasm": "BSD-2-Clause",
+            "package/wasm/openjpeg_nowasm_fallback.js": "BSD-2-Clause",
+            "package/wasm/LICENSE_OPENJPEG": "BSD-2-Clause",
+            "package/wasm/LICENSE_PDFJS_OPENJPEG": "BSD-2-Clause",
         },
     },
 ]
@@ -79,7 +101,7 @@ def main() -> None:
                     (
                         pkg["name"],
                         pkg["version"],
-                        pkg["license"],
+                        pkg.get("file_licenses", {}).get(member_name, pkg["license"]),
                         pkg["url"],
                         rel,
                         len(raw),
@@ -106,7 +128,7 @@ def main() -> None:
     lines.append("")
 
     vendor_md = ROOT / "VENDOR.md"
-    vendor_md.write_text("\n".join(lines), encoding="utf-8")
+    vendor_md.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"Wrote {vendor_md.relative_to(ROOT)}")
 
 

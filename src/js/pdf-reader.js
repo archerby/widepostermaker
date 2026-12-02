@@ -3,7 +3,7 @@
  */
 
 import { PT_PER_MM } from './layout.js';
-import { getPdfJs } from './vendor-loaders.js';
+import { getPdfJs, pdfJsDocumentOptions } from './vendor-loaders.js';
 
 /**
  * Load a PDF from Uint8Array using a sliced copy so the caller's buffer is never detached.
@@ -14,11 +14,9 @@ export async function loadPdfDocument(uint8Array, { worker = null } = {}) {
   const pdfjs = await getPdfJs();
   const dataCopy = uint8Array.slice();
   const loadingTask = pdfjs.getDocument({
+    ...pdfJsDocumentOptions(),
     ...(worker ? { worker } : {}),
     data: dataCopy,
-    useSystemFonts: true,
-    isEvalSupported: false,
-    enableXfa: false,
     maxImageSize: 33_554_432,
     canvasMaxAreaInBytes: 67_108_864,
   });

@@ -187,6 +187,10 @@ def test_build_script_runs_and_emits_required_files() -> None:
         "vendor/pdf-lib/pdf-lib.esm.min.js",
         "vendor/pdfjs/pdf.min.mjs",
         "vendor/pdfjs/pdf.worker.min.mjs",
+        "vendor/pdfjs/wasm/jbig2.wasm",
+        "vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+        "vendor/pdfjs/wasm/openjpeg.wasm",
+        "vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
     ]
     for rel in required:
         assert (DIST / rel).exists(), f"Missing built artifact: dist/{rel}"
@@ -337,7 +341,7 @@ def test_vendor_sha256_integrity() -> None:
             assert hashlib.sha256((ROOT / rel_src).read_bytes()).hexdigest() == expected_sha, f"Mismatch in {rel_src}"
             assert hashlib.sha256((DIST / rel_dist).read_bytes()).hexdigest() == expected_sha, f"Mismatch in dist/{rel_dist}"
             checked += 1
-    assert checked == 5, f"Expected 5 vendored entries in VENDOR.md, checked {checked}"
+    assert checked == 13, f"Expected 13 vendored entries in VENDOR.md, checked {checked}"
 
 
 def test_ssg_hardening_guards() -> None:

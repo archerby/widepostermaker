@@ -4,7 +4,7 @@
  * (rotation applied). Text becomes an image. Browser main thread only (pdf.js renders into a document
  * canvas; it parses in its own worker).
  */
-import { getPdfJs, getPdfWorker } from '../../vendor-loaders.js';
+import { getPdfJs, getPdfWorker, pdfJsDocumentOptions } from '../../vendor-loaders.js';
 import { newPdf, savePdf, checkAbort, yieldToUi } from '../core/pdf-io.js';
 
 export const RASTER = { dpi: 100, quality: 0.6, maxSide: 4096 };
@@ -23,7 +23,7 @@ function canvasToJpeg(canvas, quality) {
 export async function rasterizePdf(bytes, { signal, onProgress } = {}) {
   const pdfjs = await getPdfJs();
   const worker = await getPdfWorker();
-  const task = pdfjs.getDocument({ worker, data: bytes.slice(), isEvalSupported: false, enableXfa: false, useSystemFonts: true });
+  const task = pdfjs.getDocument({ ...pdfJsDocumentOptions(), worker, data: bytes.slice() });
   const src = await task.promise;
   try {
     const out = await newPdf();
