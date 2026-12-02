@@ -50,6 +50,6 @@ export async function rasterizePdf(bytes, { signal, onProgress } = {}) {
     checkAbort(signal);
     return await savePdf(out);
   } finally {
-    await src.destroy();
+    await task.destroy(); // pdf.js 6: the document proxy has no destroy(); the loading task owns it
   }
 }
