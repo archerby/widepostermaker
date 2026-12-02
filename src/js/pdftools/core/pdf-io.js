@@ -19,6 +19,83 @@ function endsWithEof(bytes) {
   return false;
 }
 
+const latin1 = (bytes) => new TextDecoder('latin1').decode(bytes); // one char per byte
+
+/** The offset after the last "startxref" near the end of the file, or -1. */
+function lastStartXref(bytes) {
+  const tail = latin1(bytes.subarray(Math.max(0, bytes.length - 2048)));
+  const m = /^startxref\s+(\d+)/.exec(tail.slice(Math.max(0, tail.lastIndexOf('startxref'))));
+  return m ? Number(m[1]) : -1;
+}
+
+/**
+ * The trailer dictionary of the cross-reference section at `offset`: the dict after "trailer" for a
+ * classic "xref" table, the stream dict for a cross-reference stream ("N G obj << /Type /XRef …").
+ * Undefined when there is no such section at that offset.
+ */
+function trailerDictAt(lib, ctx, bytes, offset) {
+  const { PDFObjectParser, PDFDict, PDFRawStream, PDFName } = lib;
+  const head = latin1(bytes.subarray(offset, offset + 64));
+  const isTable = /^\s*xref\b/.test(head);
+  let dictStart;
+  if (isTable) {
+    // A cross-reference table holds only digits, spaces, "n" and "f": the next "trailer" is its own.
+    // Tables over 64 KB are left alone; pdf-lib already reads classic trailers with fallback.
+    const m = /trailer\s*<</.exec(latin1(bytes.subarray(offset, offset + 64 * 1024)));
+    if (!m) return undefined;
+    dictStart = offset + m.index + m[0].length - 2;
+  } else {
+    const m = /^\s*\d+\s+\d+\s+obj\s*(?=<<)/.exec(head);
+    if (!m) return undefined;
+    dictStart = offset + m[0].length;
+  }
+  const obj = PDFObjectParser.forBytes(bytes.subarray(dictStart), ctx).parseObject();
+  const dict = obj instanceof PDFRawStream ? obj.dict : obj;
+  if (!(dict instanceof PDFDict)) return undefined;
+  if (!isTable && dict.get(PDFName.of('Type')) !== PDFName.of('XRef')) return undefined;
+  return dict;
+}
+
+/**
+ * Put back the trailer entries pdf-lib dropped; returns true when it dropped an /Encrypt.
+ * pdf-lib reads the file front to back and lets every cross-reference stream replace /Root /Info /ID
+ * /Encrypt, with "missing" too (classic trailers do fall back to the earlier values). A linearized
+ * file with cross-reference streams has them only in the first-page section at the start; the main
+ * section at the end has just /Size. So an encrypted such file opened as unencrypted (the output:
+ * ciphertext without /Encrypt) and an unencrypted one lost its /Info.
+ * Only real trailer dictionaries are read: the chain a PDF reader follows, from the last "startxref"
+ * along /Prev, newest section first; per key the newest section that has it wins. A broken chain
+ * (wrong offsets, which pdf-lib tolerates) recovers nothing, as before. Only keys pdf-lib left empty
+ * are filled. /Root is never empty after load: pdf-lib then looks for a catalog object itself.
+ */
+function restoreTrailerEntries(lib, ctx, bytes) {
+  const { PDFName, PDFNumber, PDFDict, PDFArray } = lib;
+  const found = {};
+  const visited = new Set();
+  let offset = lastStartXref(bytes);
+  while (offset >= 0 && offset < bytes.length && !visited.has(offset) && visited.size < 1000) {
+    visited.add(offset);
+    let dict;
+    try {
+      dict = trailerDictAt(lib, ctx, bytes, offset);
+    } catch {
+      dict = undefined; // not parseable as a dictionary: no section here
+    }
+    if (!dict) break;
+    for (const key of ['Info', 'ID', 'Encrypt']) {
+      const value = dict.get(PDFName.of(key));
+      if (value !== undefined && found[key] === undefined) found[key] = value;
+    }
+    const prev = dict.get(PDFName.of('Prev'));
+    offset = prev instanceof PDFNumber ? prev.asNumber() : -1;
+  }
+  const info = ctx.trailerInfo;
+  if (info.Info === undefined && found.Info !== undefined && ctx.lookup(found.Info) instanceof PDFDict) info.Info = found.Info;
+  if (info.ID === undefined && found.ID !== undefined && ctx.lookup(found.ID) instanceof PDFArray) info.ID = found.ID;
+  // Same test as pdf-lib's doc.isEncrypted, which only saw the entries it kept.
+  return info.Encrypt === undefined && found.Encrypt !== undefined && !!ctx.lookup(found.Encrypt);
+}
+
 /**
  * Load a PDF for the tools. Throws PdfToolError 'encrypted' for any encrypted file, and 'corrupt'
  * when pdf-lib cannot parse it, it has no pages, or it looks cut off (no %%EOF near the end, or
@@ -26,7 +103,8 @@ function endsWithEof(bytes) {
  * @param {Uint8Array|ArrayBuffer} input
  */
 export async function openPdf(input) {
-  const { PDFDocument, PDFName, PDFNumber } = await getPdfLib();
+  const lib = await getPdfLib();
+  const { PDFDocument, PDFName, PDFNumber } = lib;
   const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
   // pdf-lib recovers what it can from a cut-off file, so a truncated upload would otherwise open
   // with pages or page content missing, or (an unfinished incremental update) as an older revision.
@@ -37,7 +115,7 @@ export async function openPdf(input) {
   } catch (err) {
     throw new PdfToolError('corrupt', err?.message || String(err));
   }
-  if (doc.isEncrypted) throw new PdfToolError('encrypted');
+  if (doc.isEncrypted || restoreTrailerEntries(lib, doc.context, bytes)) throw new PdfToolError('encrypted');
   let count = 0;
   try {
     count = doc.getPageCount(); // pdf-lib parses leniently; a missing catalog throws here
