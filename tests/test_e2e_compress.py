@@ -182,6 +182,21 @@ async function main() {
   rep.offline2 = (await compressOn(page, ['photos.pdf'], 2)).files.length;
   page.doc.getElementById('pt-reset').click();
   rep.offline4 = (await compressOn(page, ['photos.pdf'], 4)).files.length;
+  page.doc.getElementById('pt-reset').click();
+
+  // Offline, cancel a run, run again: the fresh worker can no longer fetch pdf-lib from the network;
+  // the job must then run from the cache or on this thread, not fail
+  await setFiles(page, [['many.pdf', 'application/pdf']]);
+  (await waitFor(() => page.doc.getElementById('pt-level-2'), 'level radio')).click();
+  const run2 = await waitFor(() => { const b = runButton(page); return !b.disabled && b; }, 'run enabled');
+  run2.click();
+  await sleep(450);
+  await waitFor(() => page.doc.getElementById('pt-progress').value >= 1, 'first image done (offline)', 60000);
+  run2.click();
+  await idle(page);
+  rep.offlineCancel = { status: page.doc.getElementById('pt-status').textContent, results: resultLinks(page) };
+  const again = await compressOn(page, ['many.pdf'], 2);
+  rep.offlineAfterCancel = { files: again.files.length, notes: again.rows.map((r) => r.note), status: page.doc.getElementById('pt-status').textContent };
   return rep;
 }
 report(main);
@@ -193,7 +208,8 @@ def _pdf(b64: str) -> fitz.Document:
 
 
 def test_compress_end_to_end(fx: pathlib.Path) -> None:
-    rep = run_harness(DIST, fx, RUNNER_JS, timeout=300)
+    # pdf-lib uncached: a worker started offline cannot load it (a phone that evicted its cache)
+    rep = run_harness(DIST, fx, RUNNER_JS, timeout=300, no_store=("/vendor/pdf-lib/",))
     assert rep.get("ok"), rep.get("failure")
     assert not rep["errors"] and not rep["csp"], (rep["errors"], rep["csp"])
     assert rep["engine"] == "worker"
@@ -255,3 +271,6 @@ def test_compress_end_to_end(fx: pathlib.Path) -> None:
 
     # Offline after load
     assert rep["offline2"] == 1 and rep["offline4"] == 1
+    assert rep["offlineCancel"]["results"] == 0 and "wrong" not in rep["offlineCancel"]["status"].lower()
+    assert rep["offlineAfterCancel"]["files"] == 1, rep["offlineAfterCancel"]
+    assert rep["offlineAfterCancel"]["notes"][0].endswith("% smaller"), rep["offlineAfterCancel"]

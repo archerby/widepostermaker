@@ -21,11 +21,15 @@ def site_csp(dist: pathlib.Path) -> str:
     return re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html).group(1)
 
 
-def run_harness(dist: pathlib.Path, fixtures: pathlib.Path, runner_js: str, timeout: float = 90) -> dict:
+def run_harness(
+    dist: pathlib.Path, fixtures: pathlib.Path, runner_js: str, timeout: float = 90, no_store: tuple[str, ...] = ()
+) -> dict:
     """Run ``runner_js`` in headless Chrome and return the report it POSTs to /__test__/report.
 
     Test endpoints for the runner: GET /__test__/requested lists the paths served so far;
     POST /__test__/go-offline makes every later GET answer 503 (the "offline after load" case).
+    Paths starting with a ``no_store`` prefix are sent with ``Cache-Control: no-store``, so once offline
+    a fresh context (a new worker) cannot get them from the HTTP cache either.
     """
     harness = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -44,6 +48,11 @@ def run_harness(dist: pathlib.Path, fixtures: pathlib.Path, runner_js: str, time
 
         def log_message(self, *args):
             pass
+
+        def end_headers(self):
+            if any(self.path.split("?", 1)[0].startswith(prefix) for prefix in no_store):
+                self.send_header("Cache-Control", "no-store")
+            super().end_headers()
 
         def _send(self, body: bytes, ctype: str) -> None:
             self.send_response(200)
