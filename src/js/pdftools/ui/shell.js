@@ -7,6 +7,8 @@ import { makeZipParts } from '../core/zip.js';
 import { el, button } from './dom.js';
 
 export const LARGE_BYTES = 300 * 1024 * 1024;
+/** Clicks on Run this soon after it started are the second half of a double-click, not a cancel. */
+const CANCEL_GRACE_MS = 400;
 
 export function createShell(root, strings) {
   const $ = (id) => root.querySelector(`#${id}`);
@@ -29,6 +31,7 @@ export function createShell(root, strings) {
   let resetCb = async () => {};
   let runHandler = null;
   let controller = null;
+  let runStartedAt = 0;
   let urls = [];
 
   function setStatus(message, kind = '') {
@@ -50,10 +53,12 @@ export function createShell(root, strings) {
 
   async function accept(fileList) {
     const list = [...(fileList || [])];
-    if (!list.length) return;
+    // files offered while a run is in progress are ignored (the run works on what was loaded)
+    if (!list.length || controller) return;
     const files = await Promise.all(
       list.map(async (file) => ({ name: file.name, mime: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })),
     );
+    if (controller) return;
     els.dropzone.hidden = true;
     els.workspace.hidden = false;
     clearResults();
@@ -141,19 +146,26 @@ export function createShell(root, strings) {
     if (e.dataTransfer?.files?.length) accept(e.dataTransfer.files);
   });
 
+  // Start over and "Add more files" are unavailable while a run is in progress.
+  function setBusy(on) {
+    els.reset.disabled = on;
+    for (const b of els.files.querySelectorAll('[data-action="add"]')) b.disabled = on;
+  }
+
   els.run.addEventListener('click', async () => {
     if (controller) {
-      controller.abort();
+      if (performance.now() - runStartedAt >= CANCEL_GRACE_MS) controller.abort();
       return;
     }
     if (!runHandler) return;
     controller = new AbortController();
+    runStartedAt = performance.now();
     els.run.textContent = t('cancel');
-    els.reset.disabled = true;
+    setBusy(true);
     clearResults();
     els.progress.hidden = false;
     els.progress.value = 0;
-    const started = performance.now();
+    const started = runStartedAt;
     try {
       const result = await runHandler({ signal: controller.signal, progress: setProgress });
       showResults(result);
@@ -163,7 +175,7 @@ export function createShell(root, strings) {
     } finally {
       controller = null;
       els.run.textContent = runLabel;
-      els.reset.disabled = false;
+      setBusy(false);
       els.progress.hidden = true;
     }
   });
@@ -189,6 +201,7 @@ export function createShell(root, strings) {
     onReset(cb) { resetCb = cb; },
     setRunHandler(fn) { runHandler = fn; },
     setRunEnabled(on) { els.run.disabled = !on; },
+    isRunning() { return Boolean(controller); },
     openPicker() { els.input.click(); },
   };
 }

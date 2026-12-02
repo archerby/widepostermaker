@@ -89,7 +89,8 @@ export function mountMerge(shell, preset) {
       });
       ul.append(li);
     });
-    els.files.replaceChildren(ul, button(t('addMore'), 'btn btn-secondary btn-sm', () => shell.openPicker(), { action: 'add' }));
+    const addMore = button(t('addMore'), 'btn btn-secondary btn-sm', () => shell.openPicker(), { action: 'add', disabled: shell.isRunning() });
+    els.files.replaceChildren(ul, addMore);
     restoreFocus(els.files, focus, 'id');
     shell.setRunEnabled(items.some((x) => !x.error));
   }
