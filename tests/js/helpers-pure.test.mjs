@@ -71,3 +71,13 @@ test('fill only uses own properties', () => {
   assert.equal(fill('{n}', null), '{n}');
   assert.equal(fill('{n}', { n: 0 }), '0');
 });
+
+test('fill works without Object.hasOwn (Safari before 15.4)', () => {
+  const saved = Object.hasOwn;
+  delete Object.hasOwn;
+  try {
+    assert.equal(fill('{a} {constructor}', { a: 1 }), '1 {constructor}');
+  } finally {
+    Object.hasOwn = saved;
+  }
+});

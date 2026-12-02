@@ -16,5 +16,5 @@ export function formatBytes(n, lang) {
 
 export function fill(template, vars) {
   const own = vars ?? {};
-  return String(template).replace(/\{(\w+)\}/g, (m, key) => (Object.hasOwn(own, key) ? String(own[key]) : m));
+  return String(template).replace(/\{(\w+)\}/g, (m, key) => (Object.prototype.hasOwnProperty.call(own, key) ? String(own[key]) : m));
 }
