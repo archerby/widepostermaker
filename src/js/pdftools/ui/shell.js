@@ -1,2 +1,194 @@
-/** PDF tools shell (implemented in Task 14). */
-export {};
+/**
+ * Shared page shell for every PDF tool: file intake (picker, drop zone, drop anywhere),
+ * run/cancel, progress, status line, result list with download links and a ZIP button.
+ */
+import { fill, formatBytes } from '../core/format.js';
+import { makeZipParts } from '../core/zip.js';
+import { el, button } from './dom.js';
+
+export const LARGE_BYTES = 300 * 1024 * 1024;
+
+export function createShell(root, strings) {
+  const $ = (id) => root.querySelector(`#${id}`);
+  const els = {
+    dropzone: $('pt-dropzone'),
+    input: $('pt-file-input'),
+    workspace: $('pt-workspace'),
+    files: $('pt-files'),
+    options: $('pt-options'),
+    run: $('pt-run'),
+    reset: $('pt-reset'),
+    progress: $('pt-progress'),
+    status: $('pt-status'),
+    results: $('pt-results'),
+  };
+  const lang = strings.lang || 'en';
+  const runLabel = els.run.textContent;
+  const t = (key, vars = {}) => fill(strings[key] ?? key, vars);
+  let filesCb = async () => {};
+  let resetCb = async () => {};
+  let runHandler = null;
+  let controller = null;
+  let urls = [];
+
+  function setStatus(message, kind = '') {
+    els.status.textContent = message || '';
+    els.status.className = `export-status${kind ? ` status-${kind}` : ''}`;
+  }
+
+  function describeError(err, name = '') {
+    const fileName = err?.fileName || name;
+    switch (err?.code) {
+      case 'encrypted': return t('errEncrypted', { name: fileName });
+      case 'corrupt': return t('errCorrupt', { name: fileName });
+      case 'unsupported': return t('errUnsupported', { name: fileName });
+      case 'badImage': return t('errImage', { name: fileName });
+      case 'noPages': return t('noPagesLeft');
+      default: return t('errGeneric', { msg: err?.message || String(err) });
+    }
+  }
+
+  async function accept(fileList) {
+    const list = [...(fileList || [])];
+    if (!list.length) return;
+    const files = await Promise.all(
+      list.map(async (file) => ({ name: file.name, mime: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })),
+    );
+    els.dropzone.hidden = true;
+    els.workspace.hidden = false;
+    clearResults();
+    const total = files.reduce((n, f) => n + f.bytes.length, 0);
+    setStatus(total > LARGE_BYTES ? t('warnLarge', { size: formatBytes(total, lang) }) : '', total > LARGE_BYTES ? 'warn' : '');
+    await filesCb(files);
+  }
+
+  function setProgress(done, total) {
+    els.progress.max = Math.max(1, total);
+    els.progress.value = done;
+    setStatus(t('working', { done, total }));
+  }
+
+  function urlFor(bytesOrParts, type) {
+    const parts = Array.isArray(bytesOrParts) ? bytesOrParts : [bytesOrParts];
+    const url = URL.createObjectURL(new Blob(parts, { type }));
+    urls.push(url);
+    return url;
+  }
+
+  function clearResults() {
+    urls.forEach((u) => URL.revokeObjectURL(u));
+    urls = [];
+    els.results.replaceChildren();
+    els.results.hidden = true;
+  }
+
+  function showResults({ outputs, zipName }) {
+    clearResults();
+    const list = el('ul', 'pt-result-list');
+    for (const out of outputs) {
+      const li = el('li', `pt-result${out.note ? ' has-note' : ''}`);
+      const info = el('div', 'pt-result-info');
+      info.append(el('strong', '', out.label || out.name));
+      const size = out.before
+        ? t('sizeChange', { before: formatBytes(out.before, lang), after: formatBytes(out.bytes.length, lang) })
+        : formatBytes(out.bytes.length, lang);
+      info.append(el('span', 'pt-result-size', size));
+      if (out.note) info.append(el('p', 'pt-result-note', out.note));
+      const a = el('a', 'btn btn-primary btn-sm', t('download'));
+      a.href = urlFor(out.bytes, 'application/pdf');
+      a.download = out.name;
+      a.dataset.output = out.name;
+      li.append(info, a);
+      list.append(li);
+    }
+    const actions = el('div', 'pt-results-actions');
+    if (outputs.length > 1) {
+      actions.append(
+        button(t('downloadZip'), 'btn btn-secondary', () => {
+          const parts = makeZipParts(outputs.map((o) => ({ name: o.name, bytes: o.bytes })));
+          const a = document.createElement('a');
+          a.href = urlFor(parts, 'application/zip');
+          a.download = zipName || 'pdf-files.zip';
+          a.click();
+        }, { action: 'zip' }),
+      );
+    } else {
+      const poster = el('a', 'pt-poster-link', t('printAsPoster'));
+      poster.href = strings.homeHref || '/';
+      actions.append(poster);
+    }
+    els.results.append(list, actions);
+    els.results.hidden = false;
+  }
+
+  els.input.addEventListener('change', async () => {
+    const files = els.input.files;
+    await accept(files);
+    els.input.value = '';
+  });
+  for (const ev of ['dragenter', 'dragover']) {
+    els.dropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      els.dropzone.classList.add('is-dragover');
+    });
+  }
+  els.dropzone.addEventListener('dragleave', () => els.dropzone.classList.remove('is-dragover'));
+  // Files dropped anywhere on the page are taken (and never open as a new tab).
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    els.dropzone.classList.remove('is-dragover');
+    if (e.dataTransfer?.files?.length) accept(e.dataTransfer.files);
+  });
+
+  els.run.addEventListener('click', async () => {
+    if (controller) {
+      controller.abort();
+      return;
+    }
+    if (!runHandler) return;
+    controller = new AbortController();
+    els.run.textContent = t('cancel');
+    els.reset.disabled = true;
+    clearResults();
+    els.progress.hidden = false;
+    els.progress.value = 0;
+    const started = performance.now();
+    try {
+      const result = await runHandler({ signal: controller.signal, progress: setProgress });
+      showResults(result);
+      setStatus(t('doneIn', { s: ((performance.now() - started) / 1000).toFixed(1) }), 'ok');
+    } catch (err) {
+      setStatus(err?.code === 'aborted' ? '' : describeError(err), err?.code === 'aborted' ? '' : 'error');
+    } finally {
+      controller = null;
+      els.run.textContent = runLabel;
+      els.reset.disabled = false;
+      els.progress.hidden = true;
+    }
+  });
+
+  els.reset.addEventListener('click', async () => {
+    clearResults();
+    setStatus('');
+    els.files.replaceChildren();
+    els.options.replaceChildren();
+    els.run.disabled = true;
+    els.workspace.hidden = true;
+    els.dropzone.hidden = false;
+    await resetCb();
+  });
+
+  return {
+    t,
+    lang,
+    els,
+    setStatus,
+    describeError,
+    onFiles(cb) { filesCb = cb; },
+    onReset(cb) { resetCb = cb; },
+    setRunHandler(fn) { runHandler = fn; },
+    setRunEnabled(on) { els.run.disabled = !on; },
+    openPicker() { els.input.click(); },
+  };
+}
