@@ -11,7 +11,7 @@
   "title": "JPG do PDF — zdjęcia w jednym PDF, bez wysyłania plików",
   "description": "Zamień JPG, PNG i WebP na jeden PDF w przeglądarce, bez wysyłania. Wybierz rozmiar obrazu, stronę A4 lub US Letter i margines. Za darmo, bez konta.",
   "h1": "JPG do PDF: zdjęcia i skany w jednym pliku PDF",
-  "lead": "JPG do PDF bez wysyłania plików: zdjęcia, fotografie z telefonu i skany zamienisz w jeden PDF prosto w przeglądarce. Wrzuć obrazy, ustaw kolejność i rozmiar strony, kliknij „Utwórz PDF” — za darmo, bez rejestracji i bez znaku wodnego.",
+  "lead": "JPG do PDF bez wysyłania plików: zdjęcia JPG, obrazy z telefonu i skany zamienisz w jeden PDF prosto w przeglądarce. Wrzuć obrazy, ustaw kolejność i rozmiar strony, kliknij „Utwórz PDF” — za darmo, bez rejestracji i bez znaku wodnego.",
   "sections": [
     {
       "heading": "Jak zamienić JPG na PDF",
@@ -19,7 +19,7 @@
       "list": [
         "Upuść obrazy na stronę albo kliknij „Wybierz pliki”. Na jednej liście możesz mieszać pliki JPG, PNG, WebP i PDF.",
         "Ułóż je w kolejności, przeciągając albo przyciskami „W górę” i „W dół”. Przycisk „Usuń” (×) usuwa obraz z listy.",
-        "Wybierz „Rozmiar strony dla obrazów”, „Orientacja” i „Margines”.",
+        "Ustaw opcje „Rozmiar strony dla obrazów”, „Orientacja” i „Margines”.",
         "Kliknij „Utwórz PDF”.",
         "Kliknij „Pobierz”, by zapisać PDF. Każdy obraz staje się jedną stroną."
       ]
@@ -28,14 +28,14 @@
       "heading": "Rozmiar strony, orientacja i marginesy",
       "paragraphs": [
         "„Jak obraz” sprawia, że każda strona ma dokładnie rozmiar swojego obrazu przy 96 dpi: jeden piksel to 0,75 punktu. „A4” (210 × 297 mm) i „US Letter” (8,5 × 11 cali) dają strony, które normalnie się drukują; obraz jest skalowany tak, by zmieścił się na stronie, i wyśrodkowany — nigdy nie jest rozciągany ani przycinany.",
-        "„Orientacja” decyduje, jak ustawione są strony A4 i US Letter. „Zgodna z obrazem” wybiera układ poziomy dla szerokich zdjęć i pionowy dla wysokich lub kwadratowych; „Pionowa” i „Pozioma” wymuszają jeden kierunek na wszystkich stronach. „Margines” zostawia pusty pas 10 mm z każdej strony, a „Brak” pozwala obrazowi sięgnąć krawędzi strony. Przy opcji „Jak obraz” margines jest dodawany wokół zdjęcia.",
+        "„Orientacja” decyduje, jak ustawione są strony A4 i US Letter. „Zgodna z obrazem” wybiera układ poziomy dla szerokich zdjęć i pionowy dla wysokich lub kwadratowych; „Pionowa” i „Pozioma” wymuszają jeden kierunek na wszystkich stronach. Opcja „10 mm” w polu „Margines” zostawia pusty pas 10 mm z każdej strony, a „Brak” pozwala obrazowi sięgnąć krawędzi strony. Przy opcji „Jak obraz” margines jest dodawany wokół zdjęcia.",
         "Przykład: zdjęcie 4000 × 3000 px. Na A4 z orientacją „Zgodna z obrazem” strona staje się poziomym A4 (297 × 210 mm), a zdjęcie jest skalowane do jej wnętrza: bez marginesu wypełnia całą wysokość 210 mm, ma 280 mm szerokości i leży pośrodku, między dwoma pustymi pasami po 8,5 mm. Przy opcji „Jak obraz” strona ma 4000 × 3000 px przy 96 dpi = 3000 × 2250 pt ≈ 1058 × 794 mm — więcej niż arkusz A1. Na ekranie to nie przeszkadza, ale do drukarki domowej wybierz A4 lub US Letter."
       ]
     },
     {
       "heading": "Co dzieje się z Twoimi plikami",
       "paragraphs": [
-        "PDF powstaje w karcie Twojej przeglądarki dzięki pdf-lib, otwartej bibliotece do obsługi PDF. Pliki JPEG ustawione pionowo są osadzane bez ponownej kompresji, a PNG zapisywane bezstratnie, więc PDF zachowuje ich pełną jakość. Zdjęcia z telefonu ze znacznikiem obrotu EXIF są prostowane, a obrazy WebP, GIF, AVIF i BMP są najpierw zamieniane na JPEG wysokiej jakości; przezroczyste obszary stają się wtedy białe.",
+        "PDF powstaje w karcie Twojej przeglądarki dzięki pdf-lib, otwartej bibliotece do obsługi PDF. Pliki JPEG zapisane we właściwej orientacji są osadzane bez ponownej kompresji, a PNG zapisywane bezstratnie, więc PDF zachowuje ich pełną jakość. Zdjęcia z telefonu ze znacznikiem obrotu EXIF są prostowane, a obrazy WebP, GIF, AVIF i BMP są najpierw zamieniane na JPEG wysokiej jakości; przezroczyste obszary stają się wtedy białe.",
         "Nic nie jest wysyłane — zakładka Network w przeglądarce nie pokazuje żadnego żądania z Twoimi zdjęciami. Pliki obrazów nie są zmieniane, a po zamknięciu karty wszystko znika z pamięci."
       ]
     },
@@ -43,7 +43,7 @@
       "heading": "Ograniczenia",
       "paragraphs": [
         "Ponieważ zdjęcia nie są ponownie kompresowane, PDF waży mniej więcej tyle, ile wszystkie obrazy razem: dwadzieścia zdjęć po 5 MB daje PDF o rozmiarze około 100 MB. Bardzo duże partie — setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie; zamiast tego zrób kilka mniejszych plików PDF.",
-        "Zaszyfrowane lub zabezpieczone PDF-y na liście są odrzucane; otwórz taki plik w przeglądarce PDF, wybierz Drukuj → Zapisz jako PDF i dodaj zapisaną kopię."
+        "Zaszyfrowane lub zabezpieczone PDF-y na liście są odrzucane; otwórz taki plik w czytniku PDF, wybierz Drukuj → Zapisz jako PDF i dodaj zapisaną kopię."
       ]
     }
   ],
@@ -62,7 +62,7 @@
     },
     {
       "q": "Czy zamiana JPG na PDF obniża jakość obrazu?",
-      "a": "Nie w przypadku plików JPEG ustawionych pionowo, które są osadzane bajt w bajt, ani plików PNG, które są zapisywane bezstratnie. Obrócone zdjęcia z telefonu oraz obrazy WebP, GIF, AVIF i BMP są raz kodowane ponownie jako JPEG wysokiej jakości."
+      "a": "Nie w przypadku plików JPEG zapisanych we właściwej orientacji, które są osadzane bajt w bajt, ani plików PNG, które są zapisywane bezstratnie. Obrócone zdjęcia z telefonu oraz obrazy WebP, GIF, AVIF i BMP są raz kodowane ponownie jako JPEG wysokiej jakości."
     },
     {
       "q": "Dlaczego strona w moim PDF-ie jest tak duża?",

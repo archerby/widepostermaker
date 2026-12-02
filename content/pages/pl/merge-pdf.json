@@ -19,7 +19,7 @@
       "list": [
         "Upuść pliki PDF i obrazy na stronę albo kliknij „Wybierz pliki”. Kolejne dodasz później przyciskiem „Dodaj kolejne pliki”.",
         "Ułóż pliki w kolejności: przeciągnij wiersz w nowe miejsce albo użyj przycisków „W górę” i „W dół”. Plik usuniesz przyciskiem „Usuń” (×).",
-        "Jeśli na liście są obrazy, wybierz „Rozmiar strony dla obrazów”, „Orientacja” i „Margines”.",
+        "Jeśli na liście są obrazy, ustaw opcje „Rozmiar strony dla obrazów”, „Orientacja” i „Margines”.",
         "Kliknij „Połącz PDF” i poczekaj, aż licznik postępu dojdzie do końca.",
         "Kliknij „Pobierz”. Nowy plik dostaje nazwę po pierwszym pliku z listy, na przykład raport_merged.pdf."
       ],
@@ -41,7 +41,7 @@
       ],
       "listType": "ul",
       "list": [
-        "Pliki JPEG ustawione pionowo są osadzane bez ponownej kompresji, a PNG zapisywane bezstratnie, więc oba formaty zachowują pełną jakość.",
+        "Pliki JPEG zapisane we właściwej orientacji są osadzane bez zmian i bez ponownej kompresji, a PNG zapisywane bezstratnie, więc oba formaty zachowują pełną jakość.",
         "Zdjęcia z telefonu zapisane bokiem ze znacznikiem obrotu EXIF są prostowane, a obrazy WebP, GIF (pierwsza klatka), AVIF i BMP są najpierw zamieniane na JPEG wysokiej jakości.",
         "„Rozmiar strony dla obrazów”: „Jak obraz” (strona odpowiada obrazowi przy 96 dpi), „A4” lub „US Letter”. Na A4 i US Letter obraz jest skalowany tak, by się zmieścił, i wyśrodkowany — nigdy nie jest przycinany.",
         "„Orientacja” („Zgodna z obrazem”, „Pionowa” lub „Pozioma”) określa, jak ustawione są strony A4 i US Letter. „Margines”: „Brak” albo „10 mm”."
@@ -50,8 +50,8 @@
     {
       "heading": "Ograniczenia",
       "paragraphs": [
-        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję; narzędzie podaje nazwę pliku. Otwórz go w przeglądarce PDF, wybierz Drukuj → Zapisz jako PDF i dodaj zapisaną kopię.",
-        "Zakładki, wypełnialne pola formularzy i linki prowadzące do innej strony nie są przenoszone do połączonego pliku; linki do stron internetowych nadal działają. Bardzo duże pliki — razem setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie. Poza tym nic nie jest ograniczone."
+        "Zaszyfrowane lub zabezpieczone PDF-y są odrzucane, także te, które otwierają się bez hasła, ale blokują edycję; narzędzie podaje nazwę pliku. Otwórz go w czytniku PDF, wybierz Drukuj → Zapisz jako PDF i dodaj zapisaną kopię.",
+        "Zakładki, wypełnialne pola formularzy i linki prowadzące do innej strony nie są przenoszone do połączonego pliku; linki do stron internetowych nadal działają. Bardzo duże zestawy plików — razem setki megabajtów — mogą wyczerpać pamięć przeglądarki, zwłaszcza w telefonie. Poza tym nic nie jest ograniczone."
       ]
     }
   ],
