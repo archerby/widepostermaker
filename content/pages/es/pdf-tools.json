@@ -12,9 +12,9 @@
   "navLabel": "Herramientas PDF",
   "breadcrumbTitle": "Herramientas PDF",
   "title": "Herramientas PDF gratis: sin subir tus archivos",
-  "description": "Une PDF, convierte JPG a PDF, divide y elimina o gira páginas en tu navegador. Sin subir archivos, sin registro, sin marca de agua y sin conexión.",
+  "description": "Une PDF, convierte JPG a PDF, divide y elimina o gira páginas en tu navegador. Sin subir archivos, sin registro ni marca de agua; funciona sin conexión.",
   "h1": "Herramientas PDF gratis que funcionan en tu navegador",
-  "lead": "Une PDF, convierte fotos a PDF, divide un PDF en archivos separados y elimina, gira o reordena páginas. Cada herramienta se ejecuta dentro de la pestaña de tu navegador: no se sube nada, no hay cuenta y el resultado no lleva marca de agua.",
+  "lead": "Estas herramientas PDF gratis te permiten unir PDF, convertir fotos a PDF, dividir un PDF en archivos separados y eliminar, girar o reordenar páginas. Cada herramienta se ejecuta dentro de la pestaña de tu navegador: no se sube nada, no hay cuenta y el resultado no lleva marca de agua.",
   "sections": [
     {
       "heading": "Por qué importa que no se suba nada",
@@ -27,17 +27,17 @@
       "heading": "¿Qué herramienta necesito?",
       "listType": "ul",
       "list": [
-        "Juntar varios PDF, o PDF e imágenes, en un solo archivo: Unir PDF.",
-        "Convertir fotos y escaneos en un único PDF: JPG a PDF.",
-        "Sacar unas cuantas páginas, cortar un PDF cada N páginas o mantener cada archivo por debajo del límite de tamaño de un correo: Dividir PDF.",
-        "Quitar páginas en blanco o que sobran, girar las que están de lado o cambiar el orden de las páginas: Eliminar páginas de un PDF.",
+        "Juntar varios PDF, o PDF e imágenes, en un solo archivo: «Unir PDF».",
+        "Convertir fotos y escaneos en un único PDF: «JPG a PDF».",
+        "Sacar unas cuantas páginas, cortar un PDF cada N páginas o mantener cada archivo por debajo del límite de tamaño de un correo: «Dividir PDF».",
+        "Quitar páginas en blanco o que sobran, girar las que están de lado o cambiar el orden de las páginas: «Eliminar páginas de un PDF».",
         "Imprimir una página grande repartida en varias hojas A4 o US Letter: el creador de pósteres."
       ]
     },
     {
       "heading": "Imprimir páginas grandes",
       "paragraphs": [
-        "Dividir PDF reparte un documento en archivos separados. Para imprimir una sola página grande —un plano, un mapa o un póster A1— en muchas hojas pequeñas, usa el creador de pósteres: corta la página a escala real, con marcas de corte y solapes para pegar. Después de unir o editar un PDF aquí, el panel de resultados muestra un enlace «Imprimir como póster» que lleva al creador de pósteres."
+        "«Dividir PDF» reparte un documento en archivos separados. Para imprimir una sola página grande —un plano, un mapa o un póster A1— en muchas hojas pequeñas, usa el creador de pósteres: corta la página a escala real, con marcas de corte y solapes para pegar. Después de unir o editar un PDF aquí, el panel de resultados muestra un enlace «Imprimir como póster» que lleva al creador de pósteres."
       ]
     }
   ],

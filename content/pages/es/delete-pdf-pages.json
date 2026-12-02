@@ -11,25 +11,25 @@
   "title": "Eliminar páginas de un PDF, girar y reordenar — sin subir",
   "description": "Elimina páginas de un PDF, gira las que están de lado y reordénalas en tu navegador, sin subir nada. Gratis, sin registro y sin marca de agua.",
   "h1": "Eliminar páginas de un PDF, girarlas y reordenarlas",
-  "lead": "Eliminar páginas de un PDF es cuestión de un clic: quita las páginas en blanco o que sobran, endereza las que están de lado o boca abajo y cambia el orden, todo sobre miniaturas y en tu navegador. No se sube nada, no hay registro ni marca de agua, y el resultado se guarda como un PDF nuevo.",
+  "lead": "Aquí puedes eliminar páginas de un PDF —las que están en blanco o sobran—, enderezar las que están de lado o boca abajo y cambiar el orden, todo sobre miniaturas y en tu navegador. No se sube nada, no hay registro ni marca de agua, y el resultado se guarda como un PDF nuevo.",
   "sections": [
     {
       "heading": "Cómo eliminar páginas de un PDF",
       "listType": "ol",
       "list": [
-        "Suelta un PDF en la página o pulsa Elegir un PDF. Aparece una miniatura por cada página.",
+        "Suelta un PDF en la página o pulsa «Elegir un PDF». Aparece una miniatura por cada página.",
         "Pulsa × en las páginas que quieras eliminar, ↻ en las que haya que girar, y arrastra las páginas a otra posición.",
         "Mira el contador, por ejemplo «Se guardarán 10 de 12 páginas».",
-        "Pulsa Guardar PDF.",
-        "Pulsa Descargar. El archivo nuevo toma el nombre del original, por ejemplo escaneo_edited.pdf."
+        "Pulsa «Guardar PDF».",
+        "Pulsa «Descargar». El archivo nuevo toma el nombre del original, por ejemplo escaneo_edited.pdf."
       ]
     },
     {
       "heading": "Eliminar, girar, reordenar",
       "paragraphs": [
-        "Eliminar: × deja la página en gris en lugar de quitarla de golpe, para que veas qué se irá. Pulsa Restaurar para recuperarla; nada es definitivo hasta que guardas. Debe quedar al menos una página.",
+        "Eliminar: × deja la página en gris en lugar de quitarla de golpe, para que veas qué se irá. Pulsa «Restaurar» para recuperarla; nada es definitivo hasta que guardas. Debe quedar al menos una página.",
         "Girar: ↻ suma 90° en sentido horario a la rotación actual de la página. Una página que ya está girada 90° pasa a 180°, y cuatro clics la devuelven a como estaba.",
-        "Reordenar: arrastra una miniatura a otro lugar, o usa los botones ← y →, que también funcionan con el teclado y en un móvil. Restablecer todo deshace todas las eliminaciones, giros y movimientos.",
+        "Reordenar: arrastra una miniatura a otro lugar, o usa los botones ← y →, que también funcionan con el teclado y en un móvil. «Restablecer todo» deshace todas las eliminaciones, giros y movimientos.",
         "Ejemplo: un escaneo de 12 páginas tiene la página 4 en blanco y, en la página 9, una tabla apaisada que se lee de lado. Elimina la página 4, pulsa ↻ una o tres veces en la página 9 hasta que se lea bien, y guarda un PDF de 11 páginas."
       ]
     },
@@ -66,7 +66,7 @@
     },
     {
       "q": "¿Puedo deshacer una página eliminada?",
-      "a": "Sí, hasta que guardes: pulsa Restaurar en la página en gris, o Restablecer todo para empezar de nuevo. El archivo original nunca se modifica, así que también puedes volver a cargarlo."
+      "a": "Sí, hasta que guardes: pulsa «Restaurar» en la página en gris, o «Restablecer todo» para empezar de nuevo. El archivo original nunca se modifica, así que también puedes volver a cargarlo."
     }
   ],
   "related": [

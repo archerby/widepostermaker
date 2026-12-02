@@ -21,7 +21,7 @@
       "paragraphs": [
         "Muchas webs convierten el PDF en una imagen rasterizada antes de cortarlo, pixelando planos y textos pequeños. WidePosterMaker incrusta la página PDF una sola vez como Form XObject y aplica recortes vectoriales exactos para cada hoja.",
         "El resultado: las cotas de un plano, la letra pequeña de un póster científico o las líneas finas de un mapa se imprimen en cada hoja tan nítidas como en el original, y el PDF descargado sigue siendo ligero porque la página no se copia entera en cada hoja.",
-        "¿Necesitas archivos separados en lugar de un póster: las páginas 1–3 en un PDF y la página 4 en otro? Usa Dividir PDF."
+        "¿Necesitas archivos separados en lugar de un póster, por ejemplo las páginas 1–3 en un PDF y la página 4 en otro? Usa «Dividir PDF»."
       ]
     },
     {

@@ -11,17 +11,17 @@
   "title": "Unir PDF sin subir archivos — gratis y sin marca de agua",
   "description": "Une archivos PDF e imágenes en un solo PDF en tu navegador, sin subir nada. Arrastra para ordenar, mezcla JPG y PNG y descarga. Gratis y sin marca de agua.",
   "h1": "Unir PDF sin subir archivos",
-  "lead": "Unir PDF sin subir archivos es posible: combina varios PDF —y también imágenes, si lo necesitas— en un solo PDF directamente en tu navegador. Suelta los archivos, ponlos en orden y pulsa Unir PDF. No se sube nada, no hay registro ni marca de agua, y una vez cargada la página sigue funcionando sin conexión.",
+  "lead": "Para unir PDF sin subir archivos, combina varios PDF —y también imágenes, si lo necesitas— en uno solo directamente en tu navegador. Suelta los archivos, ponlos en orden y pulsa «Unir PDF». No se sube nada, no hay registro ni marca de agua, y una vez cargada la página sigue funcionando sin conexión.",
   "sections": [
     {
       "heading": "Cómo unir archivos PDF",
       "listType": "ol",
       "list": [
-        "Suelta tus PDF e imágenes en la página o pulsa Elegir archivos. Más tarde puedes añadir otros con Añadir más archivos.",
+        "Suelta tus PDF e imágenes en la página o pulsa «Elegir archivos». Más tarde puedes añadir otros con «Añadir más archivos».",
         "Pon los archivos en orden: arrastra una fila a otra posición o usa los botones ↑ y ↓. Quita un archivo con ×.",
-        "Si la lista contiene imágenes, elige Tamaño de página para las imágenes, Orientación y Margen.",
-        "Pulsa Unir PDF y espera a que termine el contador de progreso.",
-        "Pulsa Descargar. El archivo nuevo toma el nombre del primero de la lista, por ejemplo informe_merged.pdf."
+        "Si la lista contiene imágenes, elige «Tamaño de página para las imágenes», «Orientación» y «Margen».",
+        "Pulsa «Unir PDF» y espera a que termine el contador de progreso.",
+        "Pulsa «Descargar». El archivo nuevo toma el nombre del primero de la lista, por ejemplo informe_merged.pdf."
       ],
       "paragraphs": [
         "Se incluyen todas las páginas de todos los PDF, en el orden de la lista. Después de unir, un enlace «Imprimir como póster» lleva al creador de pósteres."
@@ -43,8 +43,8 @@
       "list": [
         "Los JPEG que ya están derechos se incrustan tal cual, sin recomprimir, y los PNG se guardan sin pérdidas, así que ambos conservan toda su calidad.",
         "Las fotos de móvil guardadas de lado con una etiqueta de rotación EXIF se enderezan, y las imágenes WebP, GIF (primer fotograma), AVIF y BMP se convierten antes a JPEG de alta calidad.",
-        "Tamaño de página para las imágenes: Igual que la imagen (la página coincide con la imagen a 96 ppp), A4 o US Letter. En A4 y US Letter la imagen se escala para caber y se centra, sin recortarla nunca.",
-        "Orientación (Según la imagen, Vertical u Horizontal) define hacia dónde miran las páginas A4 y US Letter. Margen: Sin margen o 10 mm."
+        "«Tamaño de página para las imágenes»: «Igual que la imagen» (la página coincide con la imagen a 96 ppp), «A4» o «US Letter». En A4 y US Letter la imagen se escala para caber y se centra, sin recortarla nunca.",
+        "«Orientación» («Según la imagen», «Vertical» u «Horizontal») define cómo se colocan las páginas A4 y US Letter. «Margen»: «Sin margen» o «10 mm»."
       ]
     },
     {
