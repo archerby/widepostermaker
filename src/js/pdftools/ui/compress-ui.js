@@ -97,6 +97,8 @@ export function mountCompress(shell) {
     warning = el('p', 'export-status status-warn pt-raster-warning', t('rasterWarning'));
     warning.id = 'pt-raster-warning';
     warning.hidden = level !== 4;
+    // read out with the level-4 option when it gets focus (the warning appears when that is picked)
+    levels.querySelector('#pt-level-4').setAttribute('aria-describedby', warning.id);
     els.options.append(levels, warning);
   }
 }

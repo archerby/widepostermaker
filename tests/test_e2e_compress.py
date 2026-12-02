@@ -486,3 +486,9 @@ def test_level_change_during_a_run_applies_to_the_next_run(fx: pathlib.Path) -> 
     assert sorted(outs) == ["many_compressed.pdf", "photos_compressed.pdf"]
     for name, b64 in outs.items():  # level 2 keeps the text; level 4 would have rasterised it
         assert "Marker page 1" in _pdf(b64)[0].get_text(), name
+
+
+def test_raster_warning_describes_level_4(fx: pathlib.Path) -> None:
+    rep = _ui(fx, "aria")
+    assert rep["warningId"] == "pt-raster-warning"
+    assert rep["describedBy"] == "pt-raster-warning"
