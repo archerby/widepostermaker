@@ -1224,6 +1224,7 @@ th {
 .pt-file-name { font-weight: 600; overflow-wrap: anywhere; }
 .pt-file-info { color: var(--muted); font-size: 0.9rem; }
 .pt-file-actions, .pt-page-actions { display: flex; gap: 4px; }
+.pt-page-actions { flex-wrap: wrap; justify-content: center; }
 .pt-icon-btn {
   min-width: 36px; min-height: 36px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: 8px;
   background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
@@ -1254,12 +1255,17 @@ th {
 .pt-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .pt-page {
   margin: 0; padding: 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius);
-  display: grid; gap: 6px; justify-items: center; cursor: grab;
+  display: grid; gap: 6px; justify-items: center; cursor: grab; min-width: 0;
 }
 .pt-page.is-deleted { opacity: 0.4; border-style: dashed; }
 .pt-page.is-dragging { opacity: 0.5; }
-.pt-thumb { width: 120px; height: 160px; display: grid; place-items: center; overflow: hidden; background: var(--surface); }
-.pt-thumb canvas { max-width: 100%; max-height: 100%; box-shadow: var(--shadow); transition: transform 0.15s ease; }
+.pt-thumb {
+  --thumb-w: 120px; --thumb-h: 160px;
+  width: var(--thumb-w); height: var(--thumb-h); display: grid; place-items: center; overflow: hidden; background: var(--surface);
+}
+.pt-thumb canvas { max-width: var(--thumb-w); max-height: var(--thumb-h); box-shadow: var(--shadow); transition: transform 0.15s ease; }
+/* a quarter turn swaps the sides, so size the canvas for the swapped box before rotating it */
+.pt-rot-90 canvas, .pt-rot-270 canvas { max-width: var(--thumb-h); max-height: var(--thumb-w); }
 .pt-rot-90 canvas { transform: rotate(90deg); }
 .pt-rot-180 canvas { transform: rotate(180deg); }
 .pt-rot-270 canvas { transform: rotate(270deg); }
@@ -1267,6 +1273,8 @@ th {
 @media (max-width: 520px) {
   .pt-file { grid-template-columns: 1fr; }
   .pt-result { flex-direction: column; align-items: stretch; }
-  .pt-pages { grid-template-columns: repeat(2, 1fr); }
+  .pt-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pt-page { padding: 6px; }
+  .pt-page-actions .pt-icon-btn { min-width: 32px; min-height: 32px; padding: 0 4px; }
   .pt-actions .btn { flex: 1 1 auto; }
 }
