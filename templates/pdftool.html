@@ -23,7 +23,10 @@
       <button id="pt-reset" class="btn btn-secondary" type="button">{{PT_START_OVER}}</button>
     </div>
     <progress id="pt-progress" class="pt-progress" max="1" value="0" hidden></progress>
-    <p id="pt-status" class="export-status" role="status" aria-live="polite"></p>
+    <div class="pt-messages">
+      <p id="pt-notice" class="export-status status-warn pt-notice" role="status" aria-live="polite"></p>
+      <p id="pt-status" class="export-status" role="status" aria-live="polite"></p>
+    </div>
     <div id="pt-results" class="pt-results" hidden></div>
   </div>
 </section>

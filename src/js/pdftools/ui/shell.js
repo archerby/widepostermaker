@@ -21,6 +21,7 @@ export function createShell(root, strings) {
     run: $('pt-run'),
     reset: $('pt-reset'),
     progress: $('pt-progress'),
+    notice: $('pt-notice'),
     status: $('pt-status'),
     results: $('pt-results'),
   };
@@ -32,7 +33,21 @@ export function createShell(root, strings) {
   let runHandler = null;
   let controller = null;
   let runStartedAt = 0;
+  let queuedBytes = () => 0;
+  let notices = [];
   let urls = [];
+
+  // Notices (large files, "one PDF at a time", unreadable files) stay up until the next intake or Start over;
+  // the status line below them is free for the tools' own messages.
+  function addNotice(message) {
+    notices.push(message);
+    els.notice.textContent = notices.join(' ');
+  }
+
+  function clearNotices() {
+    notices = [];
+    els.notice.textContent = '';
+  }
 
   function setStatus(message, kind = '') {
     els.status.textContent = message || '';
@@ -62,8 +77,11 @@ export function createShell(root, strings) {
     els.dropzone.hidden = true;
     els.workspace.hidden = false;
     clearResults();
-    const total = files.reduce((n, f) => n + f.bytes.length, 0);
-    setStatus(total > LARGE_BYTES ? t('warnLarge', { size: formatBytes(total, lang) }) : '', total > LARGE_BYTES ? 'warn' : '');
+    clearNotices();
+    setStatus('');
+    // merge keeps adding to its queue, so the warning is about everything that will be processed together
+    const total = queuedBytes() + files.reduce((n, f) => n + f.bytes.length, 0);
+    if (total > LARGE_BYTES) addNotice(t('warnLarge', { size: formatBytes(total, lang) }));
     await filesCb(files);
   }
 
@@ -182,6 +200,7 @@ export function createShell(root, strings) {
 
   els.reset.addEventListener('click', async () => {
     clearResults();
+    clearNotices();
     setStatus('');
     els.files.replaceChildren();
     els.options.replaceChildren();
@@ -196,9 +215,12 @@ export function createShell(root, strings) {
     lang,
     els,
     setStatus,
+    addNotice,
     describeError,
     onFiles(cb) { filesCb = cb; },
     onReset(cb) { resetCb = cb; },
+    /** Bytes already queued by the tool, added to each new batch for the large-file warning. */
+    setQueuedBytes(fn) { queuedBytes = fn; },
     setRunHandler(fn) { runHandler = fn; },
     setRunEnabled(on) { els.run.disabled = !on; },
     isRunning() { return Boolean(controller); },

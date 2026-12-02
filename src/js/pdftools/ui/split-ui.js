@@ -20,7 +20,7 @@ export function mountSplit(shell) {
 
   shell.onFiles(async (files) => {
     const f = files[0];
-    if (files.length > 1) shell.setStatus(t('onePdfOnly', { name: f.name }), 'warn');
+    if (files.length > 1) shell.addNotice(t('onePdfOnly', { name: f.name }));
     try {
       if (sniffKind(f.bytes, f.mime) !== 'pdf') throw new PdfToolError('unsupported');
       src = await openPdf(f.bytes);

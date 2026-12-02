@@ -20,6 +20,7 @@ export function mountMerge(shell, preset) {
   shell.onReset(async () => {
     items = [];
   });
+  shell.setQueuedBytes(() => items.reduce((n, i) => n + i.origSize, 0));
   shell.setRunHandler(async ({ signal, progress }) => {
     const ok = items.filter((i) => !i.error);
     const base = baseName(ok[0].name);
@@ -47,7 +48,7 @@ export function mountMerge(shell, preset) {
       }
       throw new PdfToolError('unsupported');
     } catch (err) {
-      return { id, name: f.name, error: shell.describeError(err, f.name) };
+      return { id, name: f.name, origSize: 0, error: shell.describeError(err, f.name) };
     }
   }
 

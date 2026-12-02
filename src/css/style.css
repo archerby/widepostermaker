@@ -1240,6 +1240,9 @@ th {
 .pt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .pt-progress { width: 100%; height: 8px; }
 .export-status.status-warn { color: var(--warn); }
+.pt-messages { display: flex; flex-direction: column; }
+.pt-notice:empty { min-height: 0; }
+.pt-notice:not(:empty) { margin-bottom: 4px; }
 .export-status.status-ok { color: var(--ok); }
 .pt-results { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 10px; }
 .pt-result-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
