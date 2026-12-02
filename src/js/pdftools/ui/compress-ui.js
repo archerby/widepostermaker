@@ -56,6 +56,8 @@ export function mountCompress(shell) {
           ? { name: names[k], label: item.name, bytes, before, note: t('savedPct', { pct: Math.round((1 - bytes.length / before) * 100) }), noteKind: 'ok' }
           : { name: names[k], label: item.name, bytes: null, before, note: t('alreadyOptimized') });
       } catch (err) {
+        // the shell names no file when it reports a failed run: the error has to carry the name
+        if (err && typeof err === 'object' && !err.fileName) err.fileName = item.name;
         if (err?.code === 'aborted' || ok.length === 1) throw err;
         outputs.push({ name: names[k], label: item.name, bytes: null, note: shell.describeError(err, item.name) });
       }

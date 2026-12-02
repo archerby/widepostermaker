@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import base64
 import io
+import json
 import pathlib
 
 import fitz
+import pypdf
 import pytest
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -130,6 +132,10 @@ def fx(tmp_path_factory: pytest.TempPathFactory) -> pathlib.Path:
     _text_pdf(d / "text.pdf")
     _mixed_pdf(d / "mixed.pdf")
     _decoders_pdf(d / "decoders.pdf")
+    writer = pypdf.PdfWriter(clone_from=str(d / "text.pdf"))
+    writer.encrypt("secret")
+    with open(d / "encrypted.pdf", "wb") as fh:
+        writer.write(fh)
     return d
 
 
@@ -399,3 +405,76 @@ def test_level4_and_thumbnails_decode_ccitt_and_jpx_offline(fx: pathlib.Path) ->
     for n, thumb in enumerate(rep["thumbs"]):
         orig = _mean(_gray(src[n])[2])
         assert abs(thumb - orig) < 15, (n, thumb, orig)
+
+
+UI_JS = HELPERS_JS + r"""
+const CHECKS = __CHECKS__;
+
+async function startRun(page, names, level) {
+  await setFiles(page, names.map((n) => [n, 'application/pdf']));
+  await waitFor(() => page.doc.querySelectorAll('.pt-file').length === names.length, 'file rows');
+  if (level) (await waitFor(() => page.doc.getElementById(`pt-level-${level}`), 'level radio')).click();
+  const run = await waitFor(() => { const b = runButton(page); return !b.disabled && b; }, 'run enabled');
+  run.click();
+  return run;
+}
+
+async function main() {
+  const rep = {};
+  const page = await openPage('/compress-pdf/');
+  if (CHECKS.includes('names')) {
+    // a single file that fails: the message names it, on the worker path (2) and the pdf.js path (4)
+    for (const level of [2, 4]) {
+      await startRun(page, ['encrypted.pdf'], level);
+      await idle(page);
+      rep[`encrypted${level}`] = page.doc.getElementById('pt-status').textContent;
+      page.doc.getElementById('pt-reset').click();
+    }
+  }
+  if (CHECKS.includes('level')) {
+    // the level picked when the run started applies to every file of the batch
+    await startRun(page, ['many.pdf', 'photos.pdf'], 2);
+    page.doc.getElementById('pt-level-4').click();
+    await waitFor(() => !page.doc.getElementById('pt-results').hidden, 'results', 120000);
+    rep.levelBatch = (await outputs(page)).map((o) => o.name + ':' + o.b64);
+    page.doc.getElementById('pt-reset').click();
+    await sleep(300);
+  }
+  if (CHECKS.includes('aria')) {
+    await setFiles(page, [['photos.pdf', 'application/pdf']]);
+    await waitFor(() => page.doc.getElementById('pt-level-4'), 'level radio');
+    rep.describedBy = page.doc.getElementById('pt-level-4').getAttribute('aria-describedby');
+    rep.warningId = page.doc.getElementById('pt-raster-warning')?.id || null;
+    page.doc.getElementById('pt-reset').click();
+    await sleep(300);
+  }
+  if (CHECKS.includes('remove')) {
+    // removing every file during a run keeps Cancel usable; afterwards Run reflects the (empty) list
+    for (const [path, names] of [['/compress-pdf/', ['many.pdf', 'photos.pdf']], ['/merge-pdf/', ['many.pdf', 'photos.pdf']]]) {
+      const p = path === '/compress-pdf/' ? page : await openPage(path);
+      const run = await startRun(p, names, path === '/compress-pdf/' ? 2 : 0);
+      for (const b of [...p.doc.querySelectorAll('.pt-file [data-action="remove"]')]) b.click();
+      const r = { rowsLeft: p.doc.querySelectorAll('.pt-file').length, cancelDisabled: run.disabled, label: run.textContent };
+      await idle(p);
+      r.runDisabledAfter = runButton(p).disabled;
+      rep[`remove ${path}`] = r;
+    }
+  }
+  return rep;
+}
+report(main);
+"""
+
+
+def _ui(fx: pathlib.Path, *checks: str) -> dict:
+    rep = run_harness(DIST, fx, UI_JS.replace("__CHECKS__", json.dumps(list(checks))), timeout=240)
+    assert rep.get("ok"), rep.get("failure")
+    assert not rep["errors"] and not rep["csp"], (rep["errors"], rep["csp"])
+    return rep
+
+
+def test_single_file_error_names_the_file(fx: pathlib.Path) -> None:
+    rep = _ui(fx, "names")
+    for level in (2, 4):
+        status = rep[f"encrypted{level}"]
+        assert status.startswith("encrypted.pdf is encrypted"), (level, status)
