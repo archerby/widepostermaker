@@ -17,7 +17,7 @@
       "heading": "How to split a PDF",
       "listType": "ol",
       "list": [
-        "Drop a PDF onto the page, or click Choose files. The tool works on one PDF at a time.",
+        "Drop a PDF onto the page, or click Choose a PDF. The tool works on one PDF at a time.",
         "Under Split by, choose Page ranges, Every N pages or File size, and fill in the field that appears.",
         "Click Split PDF.",
         "Download each part with its Download button, or click Download all as ZIP when there are several."

@@ -17,7 +17,7 @@
       "heading": "How to delete pages from a PDF",
       "listType": "ol",
       "list": [
-        "Drop a PDF onto the page, or click Choose files. A thumbnail appears for every page.",
+        "Drop a PDF onto the page, or click Choose a PDF. A thumbnail appears for every page.",
         "Click × on the pages you want to delete, ↻ on pages that need turning, and drag pages to a new position.",
         "Check the counter, for example 10 of 12 pages will be saved.",
         "Click Save PDF.",
