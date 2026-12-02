@@ -126,6 +126,18 @@ test('compressPdf refuses unknown levels and passes on pdf-io errors', async () 
   await assert.rejects(compressPdf(bytes.subarray(0, bytes.length - 40), { level: 2, codec: fakeCodec() }), (err) => err.code === 'corrupt');
 });
 
+test('a page without any MediaBox does not fail the run', async () => {
+  const { PDFDocument, PDFName } = await getPdfLib();
+  const { bytes } = await makeImagePdf([{ w: 3000, h: 2250, data: BIG_JPEG, filter: 'DCTDecode', cs: 'DeviceRGB' }]);
+  const doc = await PDFDocument.load(bytes);
+  doc.getPage(0).node.delete(PDFName.of('MediaBox'));
+  const codec = fakeCodec();
+  const result = await compressPdf(await doc.save(), { level: 2, codec });
+  assert.deepEqual([result.images, result.replaced], [1, 1]);
+  // 3000 px over 842 pt (A4 long side) = 257 dpi → 110 dpi
+  assert.deepEqual([codec.calls[0].targetWidth, codec.calls[0].targetHeight], [1286, 965]);
+});
+
 test('worthKeeping: only results at least 1 % smaller', () => {
   assert.equal(worthKeeping(1000, 989), true);
   assert.equal(worthKeeping(1000, 990), false);

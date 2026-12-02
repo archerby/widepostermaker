@@ -108,14 +108,32 @@ export function findImages(lib, doc) {
   return { eligible, skipped };
 }
 
-/** The largest MediaBox side, in points, over all pages. */
-export function longestPageSide(doc) {
+/** The reference when no page has a usable MediaBox: the long side of A4, in points. */
+const FALLBACK_PAGE_SIDE = 842;
+
+/**
+ * The longest side of one page in points times its /UserUnit (a large-format page may say "1 unit =
+ * 10 pt"), or 0 when the page has no usable MediaBox. Read directly: pdf-lib's page.getSize() throws
+ * when the box is missing, which readers tolerate.
+ */
+function pageSide(lib, ctx, page) {
+  const { PDFArray, PDFName, PDFNumber } = lib;
+  const box = ctx.lookup(page.node.getInheritableAttribute(PDFName.of('MediaBox')));
+  if (!(box instanceof PDFArray) || box.size() !== 4) return 0;
+  const n = box.asArray().map((v) => ctx.lookup(v));
+  if (!n.every((v) => v instanceof PDFNumber)) return 0;
+  const [x1, y1, x2, y2] = n.map((v) => v.asNumber());
+  const unit = ctx.lookup(page.node.get(PDFName.of('UserUnit')));
+  const scale = unit instanceof PDFNumber && unit.asNumber() > 0 ? unit.asNumber() : 1;
+  const side = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) * scale;
+  return Number.isFinite(side) ? side : 0;
+}
+
+/** The longest page side over all pages, in points (UserUnit applied); FALLBACK_PAGE_SIDE if no page has one. */
+export function longestPageSide(lib, doc) {
   let longest = 0;
-  for (const page of doc.getPages()) {
-    const { width, height } = page.getSize();
-    longest = Math.max(longest, width, height);
-  }
-  return longest;
+  for (const page of doc.getPages()) longest = Math.max(longest, pageSide(lib, doc.context, page));
+  return longest > 0 ? longest : FALLBACK_PAGE_SIDE;
 }
 
 /**
@@ -170,7 +188,7 @@ function jpegImageStream(lib, ctx, oldDict, jpeg, width, height) {
  */
 export async function recompressImages(lib, doc, { dpi, quality, codec, signal, onProgress }) {
   const { eligible } = findImages(lib, doc);
-  const longest = longestPageSide(doc);
+  const longest = longestPageSide(lib, doc);
   let replaced = 0;
   for (let i = 0; i < eligible.length; i += 1) {
     checkAbort(signal);

@@ -93,5 +93,28 @@ test('longestPageSide: the largest MediaBox side of any page', async () => {
   const doc = await lib.PDFDocument.create();
   doc.addPage([595, 842]);
   doc.addPage([1191, 400]);
-  assert.equal(longestPageSide(doc), 1191);
+  assert.equal(longestPageSide(lib, doc), 1191);
+});
+
+test('longestPageSide: a page without a MediaBox is ignored; with none at all it is A4 (842 pt)', async () => {
+  const lib = await getPdfLib();
+  const doc = await lib.PDFDocument.create();
+  doc.addPage([595, 600]);
+  const boxless = doc.addPage([2000, 2000]);
+  boxless.node.delete(lib.PDFName.of('MediaBox'));
+  assert.equal(longestPageSide(lib, doc), 600);
+  doc.getPage(0).node.set(lib.PDFName.of('MediaBox'), doc.context.obj([0, 0, 'x', 10])); // not numbers: unusable
+  assert.equal(longestPageSide(lib, doc), 842);
+  doc.catalog.Pages().set(lib.PDFName.of('MediaBox'), doc.context.obj([0, 0, 300, 1000])); // inherited
+  assert.equal(longestPageSide(lib, doc), 1000);
+});
+
+test('longestPageSide: sides are multiplied by the page /UserUnit', async () => {
+  const lib = await getPdfLib();
+  const doc = await lib.PDFDocument.create();
+  doc.addPage([842, 595]);
+  doc.addPage([1440, 720]).node.set(lib.PDFName.of('UserUnit'), lib.PDFNumber.of(10)); // 200 in × 100 in
+  assert.equal(longestPageSide(lib, doc), 14400);
+  doc.getPage(1).node.set(lib.PDFName.of('UserUnit'), lib.PDFNumber.of(-3)); // invalid: 1
+  assert.equal(longestPageSide(lib, doc), 1440);
 });
