@@ -21,3 +21,17 @@ def test_node_unit_tests_pass() -> None:
         [NODE, "--test", *files], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
     )
     assert proc.returncode == 0, proc.stdout[-6000:] + proc.stderr[-3000:]
+
+
+def test_zip_writer_interop_with_python(tmp_path: pathlib.Path) -> None:
+    out = tmp_path / "t.zip"
+    proc = subprocess.run(
+        [NODE, "tests/js/write_zip_fixture.mjs", str(out)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
+    assert proc.returncode == 0, proc.stderr
+    with zipfile.ZipFile(out) as zf:
+        assert zf.testzip() is None
+        assert zf.namelist() == ["a.pdf", "пример_p1-3.pdf", "empty.txt"]
+        assert zf.read("a.pdf") == b"%PDF-1.7 hello"
+        assert zf.read("пример_p1-3.pdf") == bytes(i % 256 for i in range(1024))
+        assert zf.read("empty.txt") == b""
