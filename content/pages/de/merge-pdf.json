@@ -1,0 +1,85 @@
+{
+  "slug": "merge-pdf",
+  "route": "/de/merge-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "merge",
+    "preset": ""
+  },
+  "navLabel": "PDF zusammenfügen",
+  "breadcrumbTitle": "PDF zusammenfügen",
+  "title": "PDF zusammenfügen offline – kostenlos, ohne Upload",
+  "description": "PDF zusammenfügen und Bilder einbinden, direkt im Browser und ohne Upload. Reihenfolge per Ziehen ändern, JPG und PNG mischen. Kostenlos.",
+  "h1": "PDF zusammenfügen, ohne die Dateien hochzuladen",
+  "lead": "PDF zusammenfügen offline: Verbinden Sie mehrere PDF-Dateien – und bei Bedarf Bilder – direkt im Browser zu einem einzigen PDF. Dateien ablegen, Reihenfolge festlegen und auf „PDF zusammenfügen“ klicken. Es wird nichts hochgeladen, Sie brauchen keine Anmeldung, das Ergebnis hat kein Wasserzeichen, und nach dem Laden der Seite funktioniert alles auch ohne Internet.",
+  "sections": [
+    {
+      "heading": "So fügen Sie PDF-Dateien zusammen",
+      "listType": "ol",
+      "list": [
+        "Legen Sie Ihre PDFs und Bilder auf der Seite ab oder klicken Sie auf „Dateien auswählen“. Weitere Dateien fügen Sie später mit „Weitere Dateien hinzufügen“ hinzu.",
+        "Bringen Sie die Dateien in die richtige Reihenfolge: Ziehen Sie eine Zeile an eine neue Stelle oder nutzen Sie die Schaltflächen ↑ und ↓ („Nach oben“, „Nach unten“). Mit × („Entfernen“) nehmen Sie eine Datei aus der Liste.",
+        "Enthält die Liste Bilder, wählen Sie „Seitengröße für Bilder“, „Ausrichtung“ und „Rand“.",
+        "Klicken Sie auf „PDF zusammenfügen“ und warten Sie, bis der Fortschrittszähler fertig ist.",
+        "Klicken Sie auf „Herunterladen“. Die neue Datei trägt den Namen der ersten Datei in der Liste, zum Beispiel bericht_merged.pdf."
+      ],
+      "paragraphs": [
+        "Jede Seite jedes PDFs wird übernommen, in der Reihenfolge der Liste. Nach dem Zusammenfügen führt der Link „Als Poster drucken“ zum Poster-Teiler."
+      ]
+    },
+    {
+      "heading": "Was mit Ihren Dateien passiert",
+      "paragraphs": [
+        "Das Zusammenfügen läuft im Tab Ihres Browsers mit pdf-lib, einer quelloffenen JavaScript-Bibliothek für PDFs. Ihre Dateien werden in den Arbeitsspeicher des Tabs gelesen, das neue PDF wird dort aufgebaut und direkt auf Ihrem Gerät gespeichert. Es wird nichts an einen Server gesendet.",
+        "Das können Sie selbst prüfen: Öffnen Sie die Entwicklerwerkzeuge des Browsers, wechseln Sie zum Netzwerk-Tab und fügen Sie ein paar Dateien zusammen – keine Anfrage enthält sie. Schließen Sie den Tab, sind Dateien und Ergebnis aus dem Arbeitsspeicher verschwunden. Ihre Originaldateien werden nie verändert; das Ergebnis ist immer eine neue Datei."
+      ]
+    },
+    {
+      "heading": "PDFs und Bilder mischen",
+      "paragraphs": [
+        "PDFs und Bilder können in einer gemeinsamen Liste stehen. Ein PDF bringt alle seine Seiten in ihrer eigenen Größe mit; jedes Bild wird zu einer Seite. Die Bildoptionen gelten nur für Bildseiten."
+      ],
+      "listType": "ul",
+      "list": [
+        "JPEG-Dateien, die bereits aufrecht stehen, werden unverändert und ohne erneute Komprimierung eingebettet, PNG-Dateien verlustfrei gespeichert – beide behalten ihre volle Qualität.",
+        "Handyfotos, die mit einem EXIF-Drehwinkel seitlich gespeichert sind, werden aufgerichtet; WebP-, GIF- (erstes Bild), AVIF- und BMP-Bilder werden zuerst in hochwertiges JPEG umgewandelt.",
+        "Seitengröße für Bilder: „Wie das Bild“ (die Seite entspricht dem Bild bei 96 dpi), „A4“ oder „US Letter“. Bei A4 und US Letter wird das Bild passend skaliert und zentriert, nie beschnitten.",
+        "„Ausrichtung“ („Wie das Bild“, „Hochformat“ oder „Querformat“) legt fest, wie A4- und US-Letter-Seiten stehen. „Rand“: „Kein Rand“ oder „10 mm“."
+      ]
+    },
+    {
+      "heading": "Grenzen",
+      "paragraphs": [
+        "Verschlüsselte oder eingeschränkte PDFs werden abgelehnt, auch Dateien, die sich ohne Passwort öffnen lassen, aber das Bearbeiten sperren. Das Werkzeug nennt die betroffene Datei. Öffnen Sie sie in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und fügen Sie stattdessen die gespeicherte Kopie hinzu.",
+        "Lesezeichen, ausfüllbare Formularfelder und Links, die auf eine andere Seite springen, werden nicht in die zusammengefügte Datei übernommen; Links zu Webseiten funktionieren weiter. Sehr große Eingaben – insgesamt mehrere hundert Megabyte – können dazu führen, dass dem Browser der Speicher ausgeht, besonders auf dem Smartphone. Weitere Beschränkungen gibt es nicht."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Werden meine Dateien hochgeladen?",
+      "a": "Nein. Die Dateien werden im Tab Ihres Browsers gelesen und zusammengefügt, nichts wird an einen Server gesendet. Sie können das im Netzwerk-Tab des Browsers bestätigen."
+    },
+    {
+      "q": "Ist das kostenlos?",
+      "a": "Ja. Es gibt keine Anmeldung, kein Wasserzeichen im zusammengefügten PDF und kein Tageslimit."
+    },
+    {
+      "q": "Funktioniert es offline?",
+      "a": "Ja, sobald die Seite geladen ist. Sie können die Internetverbindung trennen und im selben Tab weiter PDFs zusammenfügen."
+    },
+    {
+      "q": "Wie ändere ich die Reihenfolge der Dateien?",
+      "a": "Ziehen Sie eine Datei an eine neue Stelle oder nutzen Sie die Schaltflächen ↑ und ↓. Die Dateien werden in der Reihenfolge der Liste verbunden; jedes PDF behält seine eigene Seitenfolge."
+    },
+    {
+      "q": "Bleiben Lesezeichen erhalten, wenn ich PDFs zusammenfüge?",
+      "a": "Nein. Lesezeichen und ausfüllbare Formularfelder werden nicht übernommen. Der Seiteninhalt wird ohne Umwandlung kopiert, deshalb bleibt Text markierbar."
+    }
+  ],
+  "related": [
+    "jpg-to-pdf",
+    "split-pdf",
+    "delete-pdf-pages"
+  ]
+}

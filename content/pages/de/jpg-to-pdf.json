@@ -1,0 +1,77 @@
+{
+  "slug": "jpg-to-pdf",
+  "route": "/de/jpg-to-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "merge",
+    "preset": "images"
+  },
+  "navLabel": "JPG in PDF",
+  "breadcrumbTitle": "JPG in PDF",
+  "title": "JPG in PDF umwandeln – mehrere Bilder, ohne Upload",
+  "description": "JPG in PDF umwandeln: JPG, PNG und WebP zu einem PDF verbinden, im Browser und ohne Upload. A4, US Letter oder Bildgröße, mit Rand. Kostenlos.",
+  "h1": "JPG in PDF umwandeln: Fotos und Scans zu einem PDF",
+  "lead": "JPG in PDF umwandeln, ohne die Bilder hochzuladen: Verbinden Sie JPG-Fotos, Handybilder und Scans zu einem PDF. Bilder ablegen, Reihenfolge und Seitengröße festlegen und auf „PDF erstellen“ klicken – kostenlos, ohne Anmeldung und ohne Wasserzeichen.",
+  "sections": [
+    {
+      "heading": "So wandeln Sie JPG in PDF um",
+      "listType": "ol",
+      "list": [
+        "Legen Sie die Bilder auf der Seite ab oder klicken Sie auf „Dateien auswählen“. JPG-, PNG-, WebP- und PDF-Dateien lassen sich in einer Liste mischen.",
+        "Bringen Sie die Bilder per Ziehen oder mit den Schaltflächen ↑ und ↓ in die richtige Reihenfolge. Mit × („Entfernen“) nehmen Sie ein Bild heraus.",
+        "Wählen Sie „Seitengröße für Bilder“, „Ausrichtung“ und „Rand“.",
+        "Klicken Sie auf „PDF erstellen“.",
+        "Klicken Sie auf „Herunterladen“, um das PDF zu speichern. Jedes Bild wird zu einer Seite."
+      ]
+    },
+    {
+      "heading": "Seitengröße, Ausrichtung und Rand",
+      "paragraphs": [
+        "„Wie das Bild“ macht jede Seite exakt so groß wie ihr Bild bei 96 dpi: Ein Pixel wird zu 0,75 Punkt. „A4“ (210 × 297 mm) und „US Letter“ (8,5 × 11 Zoll) ergeben Seiten, die sich normal drucken lassen; das Bild wird so skaliert, dass es in die Seite passt, und zentriert – nie verzerrt oder beschnitten.",
+        "„Ausrichtung“ bestimmt, wie A4- und US-Letter-Seiten stehen. „Wie das Bild“ nimmt Querformat für breite Bilder und Hochformat für hohe oder quadratische; „Hochformat“ und „Querformat“ erzwingen für alle Seiten eine Richtung. „Rand“ lässt rundum einen leeren Rand von 10 mm; „Kein Rand“ lässt das Bild bis an die Seitenkante reichen. Bei „Wie das Bild“ wird der Rand um das Bild herum hinzugefügt.",
+        "Rechenbeispiel: ein Foto mit 4000 × 3000 px. Auf A4 mit „Wie das Bild“ wird die Seite zu A4 quer (297 × 210 mm), und das Foto wird eingepasst: Ohne Rand füllt es die volle Höhe von 210 mm, ist 280 mm breit und sitzt zentriert zwischen zwei leeren Streifen von je 8,5 mm. Mit der Seitengröße „Wie das Bild“ ist die Seite 4000 × 3000 px bei 96 dpi = 3000 × 2250 pt ≈ 1058 × 794 mm – größer als ein A1-Bogen. Am Bildschirm ist das in Ordnung; für einen Drucker zu Hause wählen Sie A4 oder US Letter."
+      ]
+    },
+    {
+      "heading": "Was mit Ihren Dateien passiert",
+      "paragraphs": [
+        "Das PDF wird im Tab Ihres Browsers mit pdf-lib, einer quelloffenen PDF-Bibliothek, zusammengesetzt. Aufrechte JPEG-Dateien werden ohne erneute Komprimierung eingebettet, PNG-Dateien verlustfrei gespeichert – das PDF behält also ihre volle Qualität. Handyfotos mit EXIF-Drehwinkel werden aufgerichtet; WebP-, GIF-, AVIF- und BMP-Bilder werden zuerst in hochwertiges JPEG umgewandelt, transparente Bereiche darin werden weiß.",
+        "Es wird nichts hochgeladen – im Netzwerk-Tab des Browsers erscheint keine Anfrage mit Ihren Bildern. Ihre Bilddateien bleiben unverändert, und beim Schließen des Tabs verschwindet alles aus dem Arbeitsspeicher."
+      ]
+    },
+    {
+      "heading": "Grenzen",
+      "paragraphs": [
+        "Weil Fotos nicht neu komprimiert werden, ist das PDF ungefähr so groß wie alle Bilder zusammen: Zwanzig Fotos mit je 5 MB ergeben ein PDF von etwa 100 MB. Sehr große Stapel – mehrere hundert Megabyte – können den Arbeitsspeicher des Browsers erschöpfen, besonders auf dem Smartphone; erstellen Sie dann lieber mehrere kleinere PDFs.",
+        "Verschlüsselte oder eingeschränkte PDFs in der Liste werden abgelehnt; öffnen Sie eine solche Datei in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und fügen Sie die gespeicherte Kopie hinzu."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Werden meine Dateien hochgeladen?",
+      "a": "Nein. Die Bilder werden im Tab Ihres Browsers gelesen und in ein PDF umgewandelt; keine Datei wird an einen Server gesendet."
+    },
+    {
+      "q": "Ist das kostenlos?",
+      "a": "Ja. Keine Anmeldung, kein Wasserzeichen und von unserer Seite keine Begrenzung der Bildanzahl."
+    },
+    {
+      "q": "Funktioniert es offline?",
+      "a": "Ja, sobald die Seite geladen ist. Sie können die Internetverbindung trennen und im selben Tab weiter Bilder umwandeln."
+    },
+    {
+      "q": "Verschlechtert sich die Bildqualität, wenn ich JPG in PDF umwandle?",
+      "a": "Nicht bei aufrechten JPEG-Dateien, die Byte für Byte eingebettet werden, und nicht bei PNG-Dateien, die verlustfrei gespeichert werden. Gedrehte Handyfotos sowie WebP-, GIF-, AVIF- oder BMP-Bilder werden einmal als hochwertiges JPEG neu kodiert."
+    },
+    {
+      "q": "Warum ist meine PDF-Seite so groß?",
+      "a": "Mit „Wie das Bild“ wird ein Kamerafoto zu einer Seite von rund einem Meter Breite. Wählen Sie A4 oder US Letter, damit die Seiten in normaler Größe gedruckt werden."
+    }
+  ],
+  "related": [
+    "merge-pdf",
+    "delete-pdf-pages",
+    "print-large-image-on-multiple-pages"
+  ]
+}

@@ -20,7 +20,8 @@
       "heading": "Echtes PDF-Clipping statt unscharfer Rasterbilder",
       "paragraphs": [
         "Viele Online-Tools wandeln Ihr PDF zuerst in ein niedrig aufgelöstes Bild um – feine Linien werden treppenstufig und Dateigrößen explodieren.",
-        "WidePosterMaker bettet Ihre PDF-Seite genau einmal als Vektor-Form-XObject ein und setzt pro A4-Blatt einen exakten PDF-Clip-Rahmen. CropBox und Seitenrotation (/Rotate) werden automatisch berücksichtigt."
+        "WidePosterMaker bettet Ihre PDF-Seite genau einmal als Vektor-Form-XObject ein und setzt pro A4-Blatt einen exakten PDF-Clip-Rahmen. CropBox und Seitenrotation (/Rotate) werden automatisch berücksichtigt.",
+        "Sie brauchen stattdessen getrennte Dateien – etwa die Seiten 1–3 in einem PDF und Seite 4 in einem anderen? Dann nutzen Sie „PDF aufteilen“."
       ]
     },
     {
@@ -62,6 +63,7 @@
   "related": [
     "print-pdf-on-multiple-pages",
     "a0-a1-a2-poster-on-a4",
-    "sewing-pattern-tiler"
+    "sewing-pattern-tiler",
+    "split-pdf"
   ]
 }

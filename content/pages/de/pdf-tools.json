@@ -1,0 +1,62 @@
+{
+  "slug": "pdf-tools",
+  "route": "/de/pdf-tools/",
+  "template": "hub",
+  "hubCards": [
+    "merge-pdf",
+    "jpg-to-pdf",
+    "split-pdf",
+    "delete-pdf-pages",
+    ""
+  ],
+  "navLabel": "PDF-Tools",
+  "breadcrumbTitle": "PDF-Tools",
+  "title": "Kostenlose PDF-Tools – ohne Upload, direkt im Browser",
+  "description": "PDF zusammenfügen, aufteilen, JPG in PDF umwandeln, Seiten löschen oder drehen – im Browser, ohne Upload, ohne Anmeldung, ohne Wasserzeichen.",
+  "h1": "Kostenlose PDF-Tools, die in Ihrem Browser laufen",
+  "lead": "PDF zusammenfügen offline, Fotos in ein PDF umwandeln, ein PDF aufteilen sowie Seiten löschen, drehen oder neu anordnen. Jedes Werkzeug arbeitet im Tab Ihres Browsers: Es wird nichts hochgeladen, Sie brauchen kein Konto, und die Ergebnisse tragen kein Wasserzeichen.",
+  "sections": [
+    {
+      "heading": "Warum „ohne Upload“ wichtig ist",
+      "paragraphs": [
+        "Die meisten Online-Dienste für PDFs laden Ihre Datei hoch und verarbeiten sie auf ihrem Server. Bei Verträgen, Arztbriefen, Steuerunterlagen oder gescannten Ausweisen liegt dann eine weitere Kopie eines privaten Dokuments auf einem Rechner, den Sie nicht kontrollieren.",
+        "Diese Werkzeuge nutzen pdf-lib, eine quelloffene PDF-Bibliothek, und erledigen die Arbeit auf Ihrem eigenen Gerät. Sie können das im Netzwerk-Tab des Browsers nachprüfen: Keine Anfrage enthält Ihre Dateien. Sobald die Seite geladen ist, funktionieren die Werkzeuge auch ohne Internetverbindung. Ihre Originaldateien werden nie verändert; jedes Ergebnis ist eine neue Datei. Die Website ist Open Source unter der MIT-Lizenz, den GitHub-Link finden Sie in der Fußzeile."
+      ]
+    },
+    {
+      "heading": "Welches Werkzeug brauche ich?",
+      "listType": "ul",
+      "list": [
+        "Mehrere PDFs oder PDFs und Bilder zu einer Datei verbinden: PDF zusammenfügen.",
+        "Fotos und Scans in ein einziges PDF umwandeln: JPG in PDF.",
+        "Einzelne Seiten herauslösen, ein PDF alle N Seiten zerschneiden oder jede Datei unter der Größengrenze für E-Mail-Anhänge halten: PDF aufteilen.",
+        "Leere oder unerwünschte Seiten entfernen, seitlich liegende Seiten drehen oder die Reihenfolge ändern: PDF Seiten löschen.",
+        "Eine große Seite auf mehrere A4- oder US-Letter-Blätter verteilt drucken: der Poster-Teiler."
+      ]
+    },
+    {
+      "heading": "Große Seiten drucken",
+      "paragraphs": [
+        "PDF aufteilen zerlegt ein Dokument in einzelne Dateien. Um eine große Seite – einen Plan, eine Karte oder ein A1-Poster – auf viele kleine Blätter zu drucken, nutzen Sie den Poster-Teiler: Er kachelt die Seite maßstabsgetreu, mit Schnittmarken und Kleberändern. Nach dem Zusammenfügen oder Bearbeiten eines PDFs zeigt der Ergebnisbereich den Link „Als Poster drucken“, der zum Poster-Teiler führt."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Sind diese PDF-Tools wirklich kostenlos?",
+      "a": "Ja. Keine Anmeldung, kein Bezahlmodell, kein Wasserzeichen."
+    },
+    {
+      "q": "Werden meine Dateien irgendwohin hochgeladen?",
+      "a": "Nein. Jedes Werkzeug liest und schreibt die Dateien im Tab Ihres Browsers. Schließen Sie den Tab, sind die Dateien aus dem Arbeitsspeicher verschwunden."
+    },
+    {
+      "q": "Kann ich die Werkzeuge offline nutzen?",
+      "a": "Ja. Öffnen Sie die Werkzeugseite, solange Sie online sind; nach dem Laden können Sie die Verbindung trennen und in diesem Tab weiterarbeiten."
+    },
+    {
+      "q": "Kann ich passwortgeschützte oder eingeschränkte PDFs verwenden?",
+      "a": "Nein. Verschlüsselte PDFs werden abgelehnt, auch Dateien, die sich ohne Passwort öffnen lassen, aber das Bearbeiten sperren; Passwörter entfernen die Werkzeuge nicht. Öffnen Sie eine solche Datei in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und verwenden Sie die gespeicherte Kopie."
+    }
+  ]
+}

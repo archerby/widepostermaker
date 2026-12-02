@@ -1,0 +1,76 @@
+{
+  "slug": "split-pdf",
+  "route": "/de/split-pdf/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "split",
+    "preset": ""
+  },
+  "navLabel": "PDF aufteilen",
+  "breadcrumbTitle": "PDF aufteilen",
+  "title": "PDF aufteilen nach Seiten oder Größe – ohne Upload",
+  "description": "PDF aufteilen nach Seitenbereichen, alle N Seiten oder maximaler Dateigröße – im Browser, ohne Upload. Teile einzeln oder als ZIP laden. Kostenlos.",
+  "h1": "PDF aufteilen: in einzelne Dateien teilen",
+  "lead": "PDF aufteilen nach Seitenbereichen, alle N Seiten oder maximaler Dateigröße – zum Beispiel, damit jeder Teil unter der Grenze für E-Mail-Anhänge bleibt. Das PDF wird in Ihrem Browser geteilt: Es wird nichts hochgeladen, Sie brauchen keine Anmeldung, und es gibt kein Wasserzeichen.",
+  "sections": [
+    {
+      "heading": "So teilen Sie ein PDF nach Seiten",
+      "listType": "ol",
+      "list": [
+        "Legen Sie ein PDF auf der Seite ab oder klicken Sie auf „PDF auswählen“. Das Werkzeug verarbeitet jeweils ein PDF.",
+        "Wählen Sie unter „Teilen nach“ die Option „Seitenbereichen“, „Alle N Seiten“ oder „Dateigröße“ und füllen Sie das Feld aus, das erscheint.",
+        "Klicken Sie auf „PDF teilen“.",
+        "Laden Sie jeden Teil mit seiner Schaltfläche „Herunterladen“ herunter oder klicken Sie bei mehreren Teilen auf „Alle als ZIP herunterladen“."
+      ]
+    },
+    {
+      "heading": "Drei Arten, ein PDF zu teilen",
+      "paragraphs": [
+        "Seitenbereiche: Geben Sie Seiten und Bereiche durch Kommas getrennt ein, zum Beispiel 1-3, 5, 8-. Dabei bedeutet 8- Seite 8 bis zum Ende. Mit „Eine Datei pro Bereich“ ergibt ein PDF mit 12 Seiten drei Dateien: Seiten 1–3, Seite 5 und Seiten 8–12, benannt etwa vertrag_p1-3.pdf. Mit „Alle gewählten Seiten in einer Datei“ erhalten Sie ein einziges PDF mit 9 Seiten; die Seiten stehen in der Reihenfolge Ihrer Eingabe, und eine zweimal eingegebene Seite erscheint zweimal.",
+        "Alle N Seiten: Jede Datei erhält N Seiten, die letzte kann kürzer sein. Ein PDF mit 25 Seiten, alle 10 Seiten geteilt, ergibt die Seiten 1–10, 11–20 und 21–25. Mit 1 erhalten Sie eine Datei pro Seite.",
+        "Dateigröße: Geben Sie die maximale Größe pro Datei in MB ein. Jeder Teil ist die längste Folge von Seiten, ab dem Ende des vorigen Teils, die noch unter die Grenze passt. Teile können kleiner ausfallen als erwartet, weil Schriften und Bilder, die viele Seiten nutzen, in jeden Teil kopiert werden müssen. Eine einzelne Seite, die für sich schon größer als die Grenze ist, bekommt eine eigene Datei und wird in den Ergebnissen markiert.",
+        "Um eine große Seite auf mehrere Blätter zu drucken, nutzen Sie stattdessen den PDF-Poster-Teiler: Er kachelt eine Seite für den Druck, statt das Dokument in Dateien zu zerlegen."
+      ]
+    },
+    {
+      "heading": "Was mit Ihren Dateien passiert",
+      "paragraphs": [
+        "Das Teilen läuft in diesem Browser-Tab mit pdf-lib, einer quelloffenen JavaScript-Bibliothek für PDFs. Das PDF wird in den Arbeitsspeicher des Tabs gelesen, die Teile werden dort aufgebaut, und auch das ZIP entsteht im Tab. Es wird nichts hochgeladen; im Netzwerk-Tab des Browsers erscheint keine Anfrage mit Ihrer Datei. Ihr Original-PDF bleibt unverändert, und beim Schließen des Tabs verschwindet alles aus dem Arbeitsspeicher."
+      ]
+    },
+    {
+      "heading": "Grenzen",
+      "paragraphs": [
+        "Verschlüsselte oder eingeschränkte PDFs werden abgelehnt, auch Dateien, die sich ohne Passwort öffnen lassen, aber das Bearbeiten sperren. Öffnen Sie die Datei in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und verwenden Sie die gespeicherte Kopie. Sehr große Dateien – mehrere hundert Megabyte – können den Arbeitsspeicher des Browsers erschöpfen, besonders auf dem Smartphone, und das Teilen nach Größe dauert länger als die anderen Modi, weil jeder mögliche Teil erst aufgebaut werden muss, um ihn zu messen.",
+        "Links, die auf eine andere Seite innerhalb des PDFs springen, werden aus dem Ergebnis entfernt, weil sie auf nicht mehr vorhandene Seiten zeigen würden; Links zu Webseiten funktionieren weiter."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Werden meine Dateien hochgeladen?",
+      "a": "Nein. Das PDF wird im Tab Ihres Browsers geteilt und nie an einen Server gesendet."
+    },
+    {
+      "q": "Ist das kostenlos?",
+      "a": "Ja. Keine Anmeldung, kein Wasserzeichen auf den Teilen und von unserer Seite keine Seitenbegrenzung."
+    },
+    {
+      "q": "Funktioniert es offline?",
+      "a": "Ja, sobald die Seite geladen ist. Sie können die Verbindung trennen und im selben Tab weiter PDFs teilen."
+    },
+    {
+      "q": "Wie schreibe ich Seitenbereiche?",
+      "a": "Trennen Sie Seiten und Bereiche mit Kommas: 1-3, 5, 8-. Ein Bereich lautet erste-letzte, eine einzelne Zahl ist eine Seite, und eine Zahl mit nachgestelltem Bindestrich reicht bis zur letzten Seite. Leerzeichen werden ignoriert."
+    },
+    {
+      "q": "Kann ich alle Teile auf einmal herunterladen?",
+      "a": "Ja. Wenn beim Teilen mehr als eine Datei entsteht, klicken Sie auf „Alle als ZIP herunterladen“, um alle Teile in einem ZIP-Archiv zu speichern."
+    }
+  ],
+  "related": [
+    "delete-pdf-pages",
+    "merge-pdf",
+    "pdf-poster-splitter"
+  ]
+}

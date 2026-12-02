@@ -1,0 +1,77 @@
+{
+  "slug": "delete-pdf-pages",
+  "route": "/de/delete-pdf-pages/",
+  "template": "pdftool",
+  "pdftool": {
+    "tool": "organize",
+    "preset": ""
+  },
+  "navLabel": "PDF Seiten löschen",
+  "breadcrumbTitle": "PDF Seiten löschen",
+  "title": "PDF Seiten löschen, drehen, sortieren – ohne Upload",
+  "description": "PDF Seiten löschen, seitlich liegende Seiten drehen und die Reihenfolge per Ziehen ändern – im Browser, ohne Upload. Kostenlos, ohne Anmeldung.",
+  "h1": "PDF Seiten löschen, drehen und neu anordnen",
+  "lead": "PDF Seiten löschen: Entfernen Sie leere oder unerwünschte Seiten, drehen Sie seitlich oder auf dem Kopf stehende Seiten und ändern Sie die Reihenfolge – alles an Seitenvorschauen, direkt im Browser. Es wird nichts hochgeladen, Sie brauchen keine Anmeldung, es gibt kein Wasserzeichen, und das Ergebnis wird als neues PDF gespeichert.",
+  "sections": [
+    {
+      "heading": "So löschen Sie Seiten aus einem PDF",
+      "listType": "ol",
+      "list": [
+        "Legen Sie ein PDF auf der Seite ab oder klicken Sie auf „PDF auswählen“. Für jede Seite erscheint eine Vorschau.",
+        "Klicken Sie auf × bei den Seiten, die Sie löschen möchten, auf ↻ bei Seiten, die gedreht werden sollen, und ziehen Sie Seiten an eine neue Position.",
+        "Prüfen Sie den Zähler, zum Beispiel „10 von 12 Seiten werden gespeichert.“",
+        "Klicken Sie auf „PDF speichern“.",
+        "Klicken Sie auf „Herunterladen“. Die neue Datei trägt den Namen des Originals, zum Beispiel scan_edited.pdf."
+      ]
+    },
+    {
+      "heading": "Löschen, drehen, neu anordnen",
+      "paragraphs": [
+        "Löschen: × („Löschen“) graut eine Seite aus, statt sie sofort zu entfernen, damit Sie sehen, was wegfällt. Mit „Wiederherstellen“ holen Sie sie zurück; endgültig ist erst das Speichern. Mindestens eine Seite muss bleiben.",
+        "Drehen: ↻ („Um 90° drehen“) addiert 90° im Uhrzeigersinn zur aktuellen Drehung der Seite. Eine Seite, die schon um 90° gedreht ist, geht auf 180°, und nach vier Klicks steht sie wieder wie am Anfang.",
+        "Neu anordnen: Ziehen Sie eine Vorschau an eine neue Stelle oder nutzen Sie die Schaltflächen ← und →, die auch per Tastatur und auf dem Smartphone funktionieren. „Alles zurücksetzen“ macht jedes Löschen, Drehen und Verschieben rückgängig.",
+        "Beispiel: Ein Scan mit 12 Seiten hat eine leere Seite 4 und auf Seite 9 eine Querformat-Tabelle, die seitlich liegt. Löschen Sie Seite 4, klicken Sie bei Seite 9 einmal oder dreimal auf ↻, bis sie richtig lesbar ist, und speichern Sie ein PDF mit 11 Seiten."
+      ]
+    },
+    {
+      "heading": "Was mit Ihren Dateien passiert",
+      "paragraphs": [
+        "Das PDF wird gelesen und die Vorschauen werden im Tab Ihres Browsers gezeichnet; das neue PDF entsteht dort mit pdf-lib, einer quelloffenen JavaScript-Bibliothek für PDFs. Es wird nichts hochgeladen – im Netzwerk-Tab des Browsers erscheint keine Anfrage mit Ihrer Datei. Ihr Original-PDF bleibt unverändert, und beim Schließen des Tabs verschwindet alles aus dem Arbeitsspeicher. Nach dem Speichern führt der Link „Als Poster drucken“ zum Poster-Teiler."
+      ]
+    },
+    {
+      "heading": "Grenzen",
+      "paragraphs": [
+        "Verschlüsselte oder eingeschränkte PDFs werden abgelehnt, auch Dateien, die sich ohne Passwort öffnen lassen, aber das Bearbeiten sperren. Öffnen Sie die Datei in einem PDF-Betrachter, wählen Sie Drucken → Als PDF speichern und verwenden Sie die gespeicherte Kopie. Sehr große Dateien – mehrere hundert Megabyte – können den Arbeitsspeicher des Browsers erschöpfen, besonders auf dem Smartphone. Die Vorschauen werden beim Scrollen gezeichnet, deshalb kann es bei langen Dokumenten einen Moment dauern, bis sie sich füllen.",
+        "Links, die auf eine andere Seite innerhalb des PDFs springen, werden aus dem Ergebnis entfernt, weil sie auf nicht mehr vorhandene Seiten zeigen würden; Links zu Webseiten funktionieren weiter."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Werden meine Dateien hochgeladen?",
+      "a": "Nein. Das PDF wird im Tab Ihres Browsers geöffnet, bearbeitet und gespeichert; es erreicht nie einen Server."
+    },
+    {
+      "q": "Ist das kostenlos?",
+      "a": "Ja. Keine Anmeldung, kein Wasserzeichen im gespeicherten PDF und von unserer Seite keine Seitenbegrenzung."
+    },
+    {
+      "q": "Funktioniert es offline?",
+      "a": "Ja, sobald die Seite geladen ist. Sie können die Verbindung trennen und im selben Tab weiter PDFs bearbeiten."
+    },
+    {
+      "q": "Verringert das Drehen einer Seite die Qualität?",
+      "a": "Nein. Das Drehen ändert nur die Drehungseinstellung der Seite im PDF; Text, Bilder und Zeichnungen werden weder neu gezeichnet noch neu komprimiert."
+    },
+    {
+      "q": "Kann ich eine gelöschte Seite zurückholen?",
+      "a": "Ja, bis Sie speichern: Klicken Sie bei der ausgegrauten Seite auf „Wiederherstellen“ oder auf „Alles zurücksetzen“, um neu zu beginnen. Die Originaldatei wird nie verändert, Sie können sie also auch neu laden."
+    }
+  ],
+  "related": [
+    "split-pdf",
+    "merge-pdf",
+    "jpg-to-pdf"
+  ]
+}
