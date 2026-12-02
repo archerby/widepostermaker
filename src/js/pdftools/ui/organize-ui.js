@@ -13,24 +13,41 @@ export function mountOrganize(shell) {
   let srcSize = 0;
   let pages = [];
   let thumbs = null;
+  let generation = 0;
 
   const fresh = () => src.getPageIndices().map((index) => ({ index, rotate: 0, deleted: false }));
 
+  async function dropThumbs() {
+    const old = thumbs;
+    thumbs = null;
+    await old?.destroy().catch(() => {});
+  }
+
   shell.onFiles(async (files) => {
+    // a newer file (or Start over) makes this one stale: it must neither render nor keep its thumbnailer
+    const mine = ++generation;
     const f = files[0];
     if (files.length > 1) shell.addNotice(t('onePdfOnly', { name: f.name }));
-    await thumbs?.destroy();
-    thumbs = null;
+    await dropThumbs();
     try {
       if (sniffKind(f.bytes, f.mime) !== 'pdf') throw new PdfToolError('unsupported');
-      src = await openPdf(f.bytes);
+      const doc = await openPdf(f.bytes);
+      if (mine !== generation) return;
+      els.files.replaceChildren(el('p', 'pt-file-info', t('readingPages')));
+      const reader = await createThumbnailer(f.bytes);
+      if (mine !== generation) {
+        await reader.destroy().catch(() => {});
+        return;
+      }
+      await dropThumbs();
+      src = doc;
       srcName = f.name;
       srcSize = f.bytes.length;
-      els.files.replaceChildren(el('p', 'pt-file-info', t('readingPages')));
-      thumbs = await createThumbnailer(f.bytes);
+      thumbs = reader;
       pages = fresh();
       render();
     } catch (err) {
+      if (mine !== generation) return;
       src = null;
       els.files.replaceChildren();
       shell.setStatus(shell.describeError(err, f.name), 'error');
@@ -38,8 +55,8 @@ export function mountOrganize(shell) {
     }
   });
   shell.onReset(async () => {
-    await thumbs?.destroy();
-    thumbs = null;
+    generation += 1;
+    await dropThumbs();
     src = null;
     pages = [];
   });

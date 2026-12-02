@@ -17,13 +17,17 @@ export function mountSplit(shell) {
   let pageCount = 0;
   const state = { mode: 'ranges', ranges: '', out: 'perRange', n: 1, mb: 10 };
   let rangesUi = null;
+  let generation = 0;
 
   shell.onFiles(async (files) => {
+    const mine = ++generation; // a newer file or Start over wins over this one
     const f = files[0];
     if (files.length > 1) shell.addNotice(t('onePdfOnly', { name: f.name }));
     try {
       if (sniffKind(f.bytes, f.mime) !== 'pdf') throw new PdfToolError('unsupported');
-      src = await openPdf(f.bytes);
+      const doc = await openPdf(f.bytes);
+      if (mine !== generation) return;
+      src = doc;
       srcName = f.name;
       pageCount = src.getPageCount();
       const info = pageCount === 1 ? t('onePage') : t('pages', { n: pageCount });
@@ -33,6 +37,7 @@ export function mountSplit(shell) {
       state.ranges = pageCount > 1 ? `1-${Math.ceil(pageCount / 2)}, ${Math.ceil(pageCount / 2) + 1}-` : '1';
       renderOptions();
     } catch (err) {
+      if (mine !== generation) return;
       src = null;
       els.files.replaceChildren();
       els.options.replaceChildren();
@@ -41,6 +46,7 @@ export function mountSplit(shell) {
     }
   });
   shell.onReset(async () => {
+    generation += 1;
     src = null;
   });
 

@@ -34,6 +34,7 @@ export function createShell(root, strings) {
   let controller = null;
   let runStartedAt = 0;
   let queuedBytes = () => 0;
+  let intake = 0;
   let notices = [];
   let urls = [];
 
@@ -66,23 +67,38 @@ export function createShell(root, strings) {
     }
   }
 
+  async function readFile(file) {
+    try {
+      return { name: file.name, mime: file.type, bytes: new Uint8Array(await file.arrayBuffer()) };
+    } catch {
+      return { name: file.name, unreadable: true }; // e.g. a dropped folder
+    }
+  }
+
   async function accept(fileList) {
     const list = [...(fileList || [])];
     // files offered while a run is in progress are ignored (the run works on what was loaded)
     if (!list.length || controller) return;
-    const files = await Promise.all(
-      list.map(async (file) => ({ name: file.name, mime: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })),
-    );
-    if (controller) return;
+    const ticket = ++intake;
+    const read = await Promise.all(list.map(readFile));
+    // a newer intake (two quick drops) or a run that started meanwhile wins over this one
+    if (ticket !== intake || controller) return;
     els.dropzone.hidden = true;
     els.workspace.hidden = false;
     clearResults();
     clearNotices();
     setStatus('');
+    for (const f of read) if (f.unreadable) addNotice(t('errUnsupported', { name: f.name }));
+    const files = read.filter((f) => !f.unreadable);
+    if (!files.length) return;
     // merge keeps adding to its queue, so the warning is about everything that will be processed together
     const total = queuedBytes() + files.reduce((n, f) => n + f.bytes.length, 0);
     if (total > LARGE_BYTES) addNotice(t('warnLarge', { size: formatBytes(total, lang) }));
-    await filesCb(files);
+    try {
+      await filesCb(files);
+    } catch (err) {
+      setStatus(describeError(err, files[0].name), 'error');
+    }
   }
 
   function setProgress(done, total) {
@@ -144,10 +160,10 @@ export function createShell(root, strings) {
     els.results.hidden = false;
   }
 
-  els.input.addEventListener('change', async () => {
-    const files = els.input.files;
-    await accept(files);
+  els.input.addEventListener('change', () => {
+    const files = [...els.input.files];
     els.input.value = '';
+    accept(files);
   });
   for (const ev of ['dragenter', 'dragover']) {
     els.dropzone.addEventListener(ev, (e) => {
@@ -199,6 +215,7 @@ export function createShell(root, strings) {
   });
 
   els.reset.addEventListener('click', async () => {
+    intake += 1; // files still being read are dropped
     clearResults();
     clearNotices();
     setStatus('');
