@@ -11,7 +11,7 @@
   "title": "Comprimir PDF sin subir archivos — gratis y sin conexión",
   "description": "Reduce el tamaño de un PDF en tu navegador: las imágenes se recomprimen en tu dispositivo y no se sube nada. Cuatro niveles y tamaño antes → después.",
   "h1": "Comprimir un PDF sin subirlo",
-  "lead": "Para comprimir un PDF sin subir el archivo a ningún servidor, usa esta herramienta: reduce el tamaño de escaneos y PDF con muchas fotos hasta que quepan en un correo o en un portal de carga. El PDF se comprime dentro de la pestaña de tu navegador: no se sube nada, no hay registro ni marca de agua, y el texto sigue siendo seleccionable en todos los niveles salvo en Máxima.",
+  "lead": "Comprime un PDF sin subirlo a ningún servidor: la herramienta reduce el tamaño de escaneos y PDF con muchas fotos para que quepan en un correo o en un portal de carga. El PDF se comprime dentro de la pestaña de tu navegador: no se sube nada, no hay registro ni marca de agua, y el texto sigue siendo seleccionable en todos los niveles salvo en «Máxima».",
   "sections": [
     {
       "heading": "Cómo reducir el tamaño de un PDF",
@@ -67,7 +67,7 @@
       "heading": "Qué se reduce y qué no",
       "paragraphs": [
         "Los escaneos y los PDF de fotos son los que más se reducen. Una página escaneada a 300 ppp y guardada con «Recomendada» conserva aproximadamente (110 ÷ 300)² ≈ 13 % de sus píxeles, así que un escaneo de 20 MB suele quedar en unos pocos megabytes. Las imágenes que ya tienen la resolución de destino o menos solo se recodifican, y una imagen se sustituye únicamente si la nueva versión pesa al menos un 10 % menos.",
-        "Los PDF que solo contienen texto —informes, facturas, libros electrónicos exportados desde un procesador de textos— apenas tienen nada que comprimir. Si el resultado no fuera al menos un 1 % más pequeño, la herramienta avisa de que el archivo ya está optimizado y no ofrece descarga, de modo que nunca obtienes un archivo más grande.",
+        "Los PDF que solo contienen texto —informes, facturas, libros electrónicos exportados desde un procesador de textos— tienen poco que comprimir. Si el resultado no fuera al menos un 1 % más pequeño, la herramienta avisa de que el archivo ya está optimizado y no ofrece descarga, de modo que nunca obtienes un archivo más grande.",
         "Algunos tipos de imagen se dejan intactos a propósito: los escaneos en blanco y negro guardados como JBIG2 o CCITT (ya son muy pequeños), JPEG 2000, CMYK y otros espacios de color de impresión, las imágenes de 16 bits y las máscaras que definen la transparencia. Se eliminan las miniaturas de página que incrustan algunos escáneres y los restos de ediciones anteriores."
       ]
     },
@@ -95,7 +95,7 @@
       "a": "Sí. Sin registro, sin marca de agua y sin límite de archivos ni de páginas por nuestra parte."
     },
     {
-      "q": "¿Se podrá seguir buscando en el texto?",
+      "q": "¿Seguirá siendo posible buscar en el texto?",
       "a": "Sí, con «Ligera», «Recomendada» y «Fuerte»: solo cambian las imágenes. Con «Máxima» cada página pasa a ser una imagen, así que el texto ya no se puede seleccionar ni buscar, y se pierden los enlaces y los campos de formulario."
     },
     {
