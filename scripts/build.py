@@ -547,6 +547,7 @@ def pdftool_tokens(page: dict, i18n: dict, loc_pages: dict[str, dict]) -> dict[s
             "PT_MULTIPLE": " multiple" if many else "",
             "PT_RUN": esc(s["run"][variant]),
             "PT_START_OVER": esc(s["startOver"]),
+            "PT_PROGRESS_ARIA": esc(s["progressAria"]),
         }
     )
     return tokens

@@ -9,6 +9,8 @@ import { el, button } from './dom.js';
 export const LARGE_BYTES = 300 * 1024 * 1024;
 /** Clicks on Run this soon after it started are the second half of a double-click, not a cancel. */
 const CANCEL_GRACE_MS = 400;
+/** The status line is a polite live region: say "Working… n of m" at most this often (or per 10 %). */
+const PROGRESS_STATUS_MS = 500;
 
 export function createShell(root, strings) {
   const $ = (id) => root.querySelector(`#${id}`);
@@ -35,6 +37,7 @@ export function createShell(root, strings) {
   let runStartedAt = 0;
   let queuedBytes = () => 0;
   let intake = 0;
+  let lastProgress = { at: 0, share: 0 };
   let notices = [];
   let urls = [];
 
@@ -104,7 +107,12 @@ export function createShell(root, strings) {
   function setProgress(done, total) {
     els.progress.max = Math.max(1, total);
     els.progress.value = done;
-    setStatus(t('working', { done, total }));
+    const now = performance.now();
+    const share = done / Math.max(1, total);
+    if (done >= total || now - lastProgress.at >= PROGRESS_STATUS_MS || share - lastProgress.share >= 0.1) {
+      lastProgress = { at: now, share };
+      setStatus(t('working', { done, total }));
+    }
   }
 
   function urlFor(bytesOrParts, type) {
@@ -199,6 +207,7 @@ export function createShell(root, strings) {
     clearResults();
     els.progress.hidden = false;
     els.progress.value = 0;
+    lastProgress = { at: 0, share: 0 };
     const started = runStartedAt;
     try {
       const result = await runHandler({ signal: controller.signal, progress: setProgress });

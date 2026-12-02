@@ -106,10 +106,25 @@ export function inputField(id, label, { type = 'text', value = '', placeholder =
   if (step !== '') input.step = String(step);
   input.addEventListener('input', () => onInput(input.value));
   wrap.append(lab, input);
-  if (hint) wrap.append(el('p', 'field-hint', hint));
+  const hintId = hint ? `${id}-hint` : '';
+  if (hint) {
+    const p = el('p', 'field-hint', hint);
+    p.id = hintId;
+    wrap.append(p);
+  }
   const error = el('p', 'field-error');
   error.id = `${id}-error`;
-  error.hidden = true;
   wrap.append(error);
-  return { wrap, input, error };
+  /** Show (or with '' clear) the field's error; the input is marked invalid and described by it. */
+  function setError(message) {
+    error.textContent = message || '';
+    error.hidden = !message;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    const describedBy = [hintId, message ? error.id : ''].filter(Boolean).join(' ');
+    if (describedBy) input.setAttribute('aria-describedby', describedBy);
+    else input.removeAttribute('aria-describedby');
+  }
+  setError('');
+  return { wrap, input, error, setError };
 }

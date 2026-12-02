@@ -82,12 +82,11 @@ export function mountSplit(shell) {
   function validate() {
     let ok = Boolean(src);
     if (rangesUi) {
-      rangesUi.error.hidden = true;
+      rangesUi.setError('');
       if (state.mode === 'ranges') {
         const parsed = parseRanges(state.ranges, pageCount);
         if (!parsed.ok) {
-          rangesUi.error.textContent = t(RANGE_MESSAGES[parsed.code], { token: parsed.token, n: pageCount });
-          rangesUi.error.hidden = false;
+          rangesUi.setError(t(RANGE_MESSAGES[parsed.code], { token: parsed.token, n: pageCount }));
           ok = false;
         }
       }
